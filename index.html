@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bảo Tàng Lịch Sử Ảo 3D — Cách Mạng Tháng Tám 1945 đến Nay</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237a1419' stroke='%23c69c47' stroke-width='4'/%3E%3Cpolygon points='32,12 37.9,25.4 52.4,26.8 41.4,36.4 44.6,50.6 32,43.1 19.4,50.6 22.6,36.4 11.6,26.8 26.1,25.4' fill='%23f2c94c'/%3E%3C/svg%3E" />
+  <meta name="description" content="Bảo tàng lịch sử ảo 3D tái hiện hành trình Cách mạng tháng Tám năm 1945, Chiến tranh giải phóng dân tộc và Chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam từ tháng 8/1945 đến nay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- WebGL 3D Canvas -->
+  <canvas id="museum-canvas" aria-label="Không gian 3D Bảo tàng Lịch sử Việt Nam"></canvas>
+
+  <!-- Smooth Fade Transition Layer -->
+  <div id="transition-fade" class="transition-fade" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LOADING SCREEN -->
+  <!-- ===================================================================== -->
+  <section id="loading-screen" class="fullscreen-overlay loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="emblem-star" aria-hidden="true">★</div>
+      <p class="eyebrow">BẢO TÀNG LỊCH SỬ ẢO 3D</p>
+      <h1 class="loading-title">Lịch Sử Việt Nam Hiện Đại (1945 – Nay)</h1>
+      <div class="loading-bar-track">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <p id="loading-status" class="loading-status">Đang khởi tạo không gian bảo tàng...</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTRO / WELCOME SCREEN -->
+  <!-- ===================================================================== -->
+  <section id="intro-screen" class="fullscreen-overlay intro-screen hidden" aria-label="Giới thiệu bảo tàng">
+    <div class="intro-container">
+      <div class="intro-header">
+        <div class="emblem-badge">
+          <span class="emblem-star-sm">★</span>
+          <span>TRƯNG BÀY CHUYÊN ĐỀ LỊCH SỬ VIỆT NAM · 3D WEBGL</span>
+        </div>
+        <h1 class="intro-title">
+          Cách Mạng Tháng Tám Năm 1945,<br />
+          Chiến Tranh Giải Phóng Dân Tộc<br />
+          và Chiến Tranh Bảo Vệ Tổ Quốc
+        </h1>
+        <p class="intro-subtitle">
+          Hành trình lịch sử dân tộc Việt Nam từ tháng 8 năm 1945 đến nay qua 5 khu triển lãm chuyên đề,
+          tư liệu lưu trữ lịch sử xác thực và hệ thống mô hình hiện vật 3D tái dựng.
+        </p>
+      </div>
+
+      <div class="intro-zones-grid">
+        <button type="button" class="intro-zone-chip" data-start-zone="zone1">
+          <span class="chip-num">KHU I · 1945</span>
+          <strong>Cách mạng tháng Tám</strong>
+        </button>
+        <button type="button" class="intro-zone-chip" data-start-zone="zone2">
+          <span class="chip-num">KHU II · 1945–1954</span>
+          <strong>Kháng chiến chống Pháp</strong>
+        </button>
+        <button type="button" class="intro-zone-chip" data-start-zone="zone3">
+          <span class="chip-num">KHU III · 1954–1975</span>
+          <strong>Kháng chiến chống Mỹ</strong>
+        </button>
+        <button type="button" class="intro-zone-chip" data-start-zone="zone4">
+          <span class="chip-num">KHU IV · SAU 1975</span>
+          <strong>Bảo vệ Tổ quốc</strong>
+        </button>
+        <button type="button" class="intro-zone-chip" data-start-zone="zone5">
+          <span class="chip-num">KHU V · 1986–NAY</span>
+          <strong>Đổi mới & Hội nhập</strong>
+        </button>
+      </div>
+
+      <div class="intro-controls-strip">
+        <div><strong>Máy tính:</strong> WASD di chuyển · Chuột xoay góc nhìn · <b>E</b> tương tác · <b>ESC</b> tạm dừng</div>
+        <div><strong>Điện thoại:</strong> Joystick di chuyển · Vuốt phải xoay góc nhìn · Nút xem hiện vật</div>
+      </div>
+
+      <div class="intro-actions">
+        <button type="button" id="intro-start-btn" class="btn-primary btn-lg">
+          Bắt đầu tham quan từ Sảnh chính
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTWEIGHT IN-WORLD HUD -->
+  <!-- ===================================================================== -->
+  <div id="hud-root" class="hud-root hidden">
+    <!-- Top Bar -->
+    <header class="hud-top">
+      <div class="hud-location">
+        <span id="hud-zone-badge" class="zone-badge">SẢNH CHÍNH · 1945 — NAY</span>
+        <h2 id="hud-zone-title" class="zone-title">Sảnh Chính — Khởi Nguồn Lịch Sử</h2>
+        <p id="hud-zone-guide" class="zone-guide"></p>
+      </div>
+
+      <nav class="hud-actions" aria-label="Công cụ hỗ trợ tham quan">
+        <button type="button" id="hud-map-btn" class="hud-btn" title="Mở bản đồ bảo tàng (M)">Bản đồ [M]</button>
+        <button type="button" id="hud-timeline-btn" class="hud-btn" title="Mở dòng thời gian lịch sử (T)">Dòng thời gian [T]</button>
+        <button type="button" id="hud-audio-btn" class="hud-btn" title="Bật/tắt âm thanh">🔊 Âm thanh</button>
+        <button type="button" id="hud-pause-btn" class="hud-btn hud-btn-accent" title="Menu tạm dừng (ESC)">Menu [ESC]</button>
+      </nav>
+    </header>
+
+    <!-- Pointer lock gentle hint (desktop only, auto-hides when locked) -->
+    <div id="pointer-hint" class="pointer-hint hidden">
+      Nhấp khung 3D để xoay chuột · WASD di chuyển · E xem hiện vật
+    </div>
+
+    <!-- Center Hairline Reticle -->
+    <div id="reticle" class="reticle" aria-hidden="true"></div>
+
+    <!-- Zone Entry Announcement Banner -->
+    <div id="zone-banner" class="zone-banner" aria-live="polite">
+      <span id="zone-banner-era" class="zone-banner-era"></span>
+      <strong id="zone-banner-title" class="zone-banner-title"></strong>
+      <span id="zone-banner-sub" class="zone-banner-sub"></span>
+    </div>
+
+    <!-- Artifact Interaction Prompt -->
+    <div id="interact-prompt" class="interact-prompt hidden" role="status">
+      <span class="prompt-key">E</span>
+      <div class="prompt-text">
+        <strong id="interact-prompt-title">Tên hiện vật</strong>
+        <span id="interact-prompt-sub">Nhấn E hoặc nhấp chuột để xem tư liệu</span>
+      </div>
+    </div>
+
+    <!-- Corner Architectural Minimap -->
+    <aside class="minimap-widget" aria-label="Bản đồ thu nhỏ">
+      <canvas id="minimap-canvas" width="210" height="148" title="Nhấp để mở rộng bản đồ bảo tàng"></canvas>
+      <span class="minimap-caption">Bản đồ · Nhấp để mở rộng</span>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="hud-toast" class="hud-toast" role="status" aria-live="polite"></div>
+
+    <!-- Mobile Touch Controls (auto-shown on touch devices) -->
+    <div id="mobile-controls" class="mobile-controls hidden">
+      <div id="touch-look-zone" class="touch-look-zone" aria-label="Vuốt để xoay góc nhìn"></div>
+      <div id="joystick-base" class="joystick-base" aria-label="Cần điều khiển di chuyển">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+      <button type="button" id="mobile-interact-btn" class="mobile-interact-btn" aria-label="Xem hiện vật">
+        Xem hiện vật
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ARTIFACT / EXHIBIT INSPECTION MODAL -->
+  <!-- ===================================================================== -->
+  <div id="exhibit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exhibit-title">
+    <div class="modal-panel exhibit-panel">
+      <button type="button" id="exhibit-close-btn" class="modal-close" aria-label="Đóng bảng thông tin">✕</button>
+
+      <div class="exhibit-layout">
+        <!-- Left Media Stage: Zoomable Historical Image OR Rotatable 3D Model Viewer -->
+        <div class="exhibit-stage-col">
+          <div class="stage-viewport">
+            <div id="exhibit-image-stage" class="image-stage">
+              <img id="exhibit-img" alt="" draggable="false" />
+              <div id="exhibit-img-error" class="image-error hidden">
+                <strong>Không tải được hình ảnh tư liệu</strong>
+                <p>Vui lòng kiểm tra kết nối hoặc xem thông tin lịch sử đầy đủ ở bảng bên phải.</p>
+              </div>
+            </div>
+
+            <div id="exhibit-model-stage" class="model-stage hidden">
+              <canvas id="exhibit-model-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="stage-toolbar">
+            <span id="stage-hint" class="stage-hint">Cuộn hoặc bấm nút để phóng to</span>
+            <div class="stage-controls">
+              <button type="button" id="stage-zoom-out" class="tool-btn" title="Thu nhỏ">−</button>
+              <button type="button" id="stage-zoom-in" class="tool-btn" title="Phóng to">+</button>
+              <button type="button" id="stage-reset" class="tool-btn" title="Đặt lại góc nhìn">1:1</button>
+              <button type="button" id="stage-autorotate" class="tool-btn hidden" title="Bật/tắt tự xoay mô hình 3D">↻ Tự xoay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Curatorial Metadata Column -->
+        <div class="exhibit-info-col">
+          <div class="exhibit-tags">
+            <span id="exhibit-authenticity" class="authenticity-badge"></span>
+            <span id="exhibit-category" class="category-tag"></span>
+          </div>
+
+          <h2 id="exhibit-title" class="exhibit-title"></h2>
+
+          <dl class="exhibit-meta">
+            <div>
+              <dt>Niên đại</dt>
+              <dd id="exhibit-date"></dd>
+            </div>
+            <div>
+              <dt>Nguồn gốc & Lưu trữ</dt>
+              <dd id="exhibit-origin"></dd>
+            </div>
+            <div>
+              <dt>Giấy phép tư liệu</dt>
+              <dd>
+                <span id="exhibit-license"></span>
+                <a id="exhibit-source-link" class="source-link hidden" target="_blank" rel="noopener noreferrer">Xem hồ sơ gốc ↗</a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="exhibit-section">
+            <h3>Nội dung & Bối cảnh lịch sử</h3>
+            <p id="exhibit-description"></p>
+          </div>
+
+          <div class="exhibit-section">
+            <h3>Ý nghĩa lịch sử</h3>
+            <p id="exhibit-significance"></p>
+          </div>
+
+          <div class="exhibit-narration-box">
+            <div class="narration-head">
+              <h3>Thuyết minh bảo tàng</h3>
+              <button type="button" id="exhibit-speak-btn" class="btn-secondary btn-sm">▶ Nghe thuyết minh</button>
+            </div>
+            <p id="exhibit-narration-text"></p>
+          </div>
+
+          <div class="exhibit-footer">
+            <button type="button" id="exhibit-continue-btn" class="btn-primary">Đóng & Tiếp tục tham quan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE EXPANDED MAP MODAL -->
+  <!-- ===================================================================== -->
+  <div id="map-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sơ đồ bảo tàng 3D">
+    <div class="modal-panel map-panel">
+      <button type="button" id="map-modal-close" class="modal-close" aria-label="Đóng bản đồ">✕</button>
+      <div class="modal-header">
+        <span class="eyebrow">HỆ THỐNG HỖ TRỢ THAM QUAN</span>
+        <h2>Sơ Đồ Kiến Trúc & Điều Hướng Bảo Tàng</h2>
+        <p>Nhấp trực tiếp vào bất kỳ khu vực nào trên sơ đồ hoặc danh sách bên dưới để di chuyển nhanh.</p>
+      </div>
+      <div class="full-map-wrap">
+        <canvas id="full-map-canvas" width="760" height="500"></canvas>
+      </div>
+      <div class="map-legend">
+        <span><i class="legend-dot player"></i> Vị trí hiện tại</span>
+        <span><i class="legend-dot model"></i> Mô hình 3D tái dựng</span>
+        <span><i class="legend-dot frame"></i> Tư liệu ảnh / Văn bản / Bản đồ</span>
+      </div>
+      <div id="map-zone-buttons" class="map-zone-buttons"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE HISTORICAL TIMELINE MODAL -->
+  <!-- ===================================================================== -->
+  <div id="timeline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dòng thời gian lịch sử">
+    <div class="modal-panel timeline-panel">
+      <button type="button" id="timeline-close-btn" class="modal-close" aria-label="Đóng dòng thời gian">✕</button>
+      <div class="modal-header">
+        <span class="eyebrow">BIÊN NIÊN LỊCH SỬ VIỆT NAM HIỆN ĐẠI</span>
+        <h2>Dòng Thời Gian Tương Tác (1945 – Nay)</h2>
+        <p>Chọn giai đoạn lịch sử để lọc sự kiện, di chuyển đến khu trưng bày hoặc mở trực tiếp tư liệu gốc.</p>
+      </div>
+      <div id="timeline-filters" class="timeline-filters"></div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAUSE MENU (ESC) -->
+  <!-- ===================================================================== -->
+  <div id="pause-menu" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Menu tạm dừng">
+    <div class="modal-panel pause-panel">
+      <div class="modal-header">
+        <span class="eyebrow">TẠM DỪNG THAM QUAN</span>
+        <h2>Bảo Tàng Lịch Sử Ảo 3D</h2>
+      </div>
+
+      <div class="pause-primary-actions">
+        <button type="button" id="pause-resume-btn" class="btn-primary">Tiếp tục tham quan</button>
+        <button type="button" id="pause-home-btn" class="btn-secondary">Quay về Sảnh chính</button>
+      </div>
+
+      <div class="pause-section">
+        <h3>Chuyển nhanh tới các Khu triển lãm</h3>
+        <div id="pause-zone-jumps" class="pause-zone-jumps"></div>
+      </div>
+
+      <div class="pause-section pause-settings">
+        <h3>Âm thanh & Hiển thị</h3>
+        <div class="setting-row">
+          <label for="pause-mute-toggle">Âm thanh bảo tàng</label>
+          <button type="button" id="pause-mute-toggle" class="btn-secondary btn-sm">Đang bật âm thanh</button>
+        </div>
+        <div class="setting-row">
+          <label for="pause-volume-slider">Âm lượng không gian</label>
+          <div class="slider-wrap">
+            <input type="range" id="pause-volume-slider" min="0" max="100" value="38" />
+            <span id="pause-volume-val">38%</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label for="pause-quality-select">Chất lượng đồ họa 3D</label>
+          <select id="pause-quality-select" class="select-input">
+            <option value="high">Cao (Bóng đổ & Độ phân giải cao)</option>
+            <option value="medium">Trung bình (Tối ưu mượt trên thiết bị yếu)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pause-controls-help">
+        <strong>Hướng dẫn phím tắt:</strong> WASD / Mũi tên di chuyển · Chuột xoay góc nhìn · E xem hiện vật · M bản đồ · T dòng thời gian · ESC tạm dừng.
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
