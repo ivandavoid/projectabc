@@ -110,6 +110,7 @@
       </div>
 
       <nav class="hud-actions" aria-label="Công cụ hỗ trợ tham quan">
+        <button type="button" id="hud-narrate-btn" class="hud-btn" title="Nghe thuyết minh giới thiệu khu vực hiện tại">🎙 Thuyết minh</button>
         <button type="button" id="hud-map-btn" class="hud-btn" title="Mở bản đồ bảo tàng (M)">Bản đồ [M]</button>
         <button type="button" id="hud-timeline-btn" class="hud-btn" title="Mở dòng thời gian lịch sử (T)">Dòng thời gian [T]</button>
         <button type="button" id="hud-audio-btn" class="hud-btn" title="Bật/tắt âm thanh">🔊 Âm thanh</button>
@@ -318,8 +319,15 @@
         <div class="setting-row">
           <label for="pause-volume-slider">Âm lượng không gian</label>
           <div class="slider-wrap">
-            <input type="range" id="pause-volume-slider" min="0" max="100" value="38" />
-            <span id="pause-volume-val">38%</span>
+            <input type="range" id="pause-volume-slider" min="0" max="100" value="35" />
+            <span id="pause-volume-val">35%</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label for="pause-narration-slider">Âm lượng thuyết minh</label>
+          <div class="slider-wrap">
+            <input type="range" id="pause-narration-slider" min="0" max="100" value="95" />
+            <span id="pause-narration-val">95%</span>
           </div>
         </div>
         <div class="setting-row">

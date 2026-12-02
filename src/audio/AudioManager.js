@@ -1,6 +1,8 @@
 /**
- * Procedural museum soundscape (Web Audio API) + Vietnamese text-to-speech narration
- * (Web Speech API) with independent mute/volume controls and zero external audio dependencies.
+ * Museum Audio Engine:
+ * - Procedural solemn museum ambient soundscape & subtle UI/footstep sound effects (Web Audio API).
+ * - High-clarity pre-recorded Vietnamese neural voice narration (MP3 via HTMLAudioElement) for all
+ *   52 exhibits and 6 exhibition zones, with automatic ambient ducking and Web Speech API fallback.
  */
 export class AudioManager {
   constructor() {
@@ -10,10 +12,45 @@ export class AudioManager {
     this.ambientRunning = false;
 
     this.muted = false;
-    this.ambientVolume = 0.38;
-    this.narrationEnabled = true;
+    this.ambientVolume = 0.35;
+    this.narrationVolume = 0.95;
+
     this.isSpeaking = false;
-    this.onSpeechStateChange = null;
+    this.currentNarrationId = null;
+    this.speechStatus = 'idle'; // 'idle' | 'loading' | 'playing' | 'error'
+
+    this._narrationToken = 0;
+    this._narrationAudio = null;
+    this._speechFallbackTimer = null;
+    this._speechListeners = new Set();
+    this._muteListeners = new Set();
+
+    // Warm up speechSynthesis voice list if available (used only as offline fallback)
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.getVoices();
+      } catch (_) {}
+    }
+  }
+
+  addSpeechStateListener(fn) {
+    if (typeof fn === 'function') this._speechListeners.add(fn);
+  }
+
+  addMuteListener(fn) {
+    if (typeof fn === 'function') this._muteListeners.add(fn);
+  }
+
+  _emitSpeechState(speaking, narrationId = this.currentNarrationId, status = speaking ? 'playing' : 'idle') {
+    this.isSpeaking = speaking;
+    this.currentNarrationId = speaking || status === 'loading' ? narrationId : null;
+    this.speechStatus = status;
+    this._updateAmbientGain();
+    for (const fn of this._speechListeners) {
+      try {
+        fn(this.isSpeaking, this.currentNarrationId, this.speechStatus);
+      } catch (_) {}
+    }
   }
 
   _ensureContext() {
@@ -36,6 +73,14 @@ export class AudioManager {
     }
   }
 
+  _updateAmbientGain() {
+    if (!this.ambientGain || !this.ctx) return;
+    // Duck ambient soundscape smoothly while Vietnamese voice narration is speaking
+    const duckFactor = this.isSpeaking ? 0.14 : 1.0;
+    const target = Math.max(0.0001, this.ambientVolume * 0.42 * duckFactor);
+    this.ambientGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.18);
+  }
+
   startAmbient() {
     if (this.ambientRunning || !this._ensureContext()) return;
     this.ambientRunning = true;
@@ -44,7 +89,7 @@ export class AudioManager {
     this.ambientGain.gain.value = 0.001;
     this.ambientGain.connect(this.masterGain);
 
-    // Warm solemn museum ambient chord (D2 + A2 + F#3 filtered softly)
+    // Warm solemn museum ambient chord (D2 + A2 + D3 + A3 filtered softly)
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = 260;
@@ -63,27 +108,38 @@ export class AudioManager {
     });
 
     this.ambientGain.gain.exponentialRampToValueAtTime(
-      Math.max(0.01, this.ambientVolume * 0.45),
-      this.ctx.currentTime + 2.2
+      Math.max(0.01, this.ambientVolume * 0.42),
+      this.ctx.currentTime + 2.0
     );
   }
 
   setMuted(muted) {
-    this.muted = muted;
+    this.muted = Boolean(muted);
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, 0.08);
+      this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1, this.ctx.currentTime, 0.08);
     }
-    if (muted) this.stopNarration();
+    if (this._narrationAudio) {
+      this._narrationAudio.muted = this.muted;
+    }
+    if (this.muted) {
+      this.stopNarration();
+    }
+    for (const fn of this._muteListeners) {
+      try {
+        fn(this.muted);
+      } catch (_) {}
+    }
   }
 
   setAmbientVolume(v) {
     this.ambientVolume = Math.max(0, Math.min(1, v));
-    if (this.ambientGain && this.ctx) {
-      this.ambientGain.gain.setTargetAtTime(
-        Math.max(0.0001, this.ambientVolume * 0.45),
-        this.ctx.currentTime,
-        0.12
-      );
+    this._updateAmbientGain();
+  }
+
+  setNarrationVolume(v) {
+    this.narrationVolume = Math.max(0, Math.min(1, v));
+    if (this._narrationAudio) {
+      this._narrationAudio.volume = this.narrationVolume;
     }
   }
 
@@ -118,48 +174,171 @@ export class AudioManager {
     osc.stop(now + 0.45);
   }
 
-  speakNarration(text) {
-    if (!text) return false;
-    if (!('speechSynthesis' in window)) return false;
+  /**
+   * Play pre-recorded Vietnamese neural narration MP3 for an exhibit or zone,
+   * automatically falling back to Web Speech API if the audio asset cannot play.
+   */
+  async playNarration(audioId, fallbackText = '') {
+    if (!audioId && !fallbackText) return false;
+
+    // If visitor explicitly presses Listen while muted, unmute so narration is audible immediately
+    if (this.muted) {
+      this.setMuted(false);
+    }
+    this._ensureContext();
 
     this.stopNarration();
+    const token = ++this._narrationToken;
+
+    if (!audioId) {
+      return this._speakWithWebSpeech(fallbackText, 'speech', token);
+    }
+
+    this._emitSpeechState(false, audioId, 'loading');
+
     try {
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'vi-VN';
-      utter.rate = 0.96;
-      utter.pitch = 1.0;
+      const audio = new Audio(`./assets/audio/${encodeURIComponent(audioId)}.mp3`);
+      audio.preload = 'auto';
+      audio.volume = this.narrationVolume;
+      audio.muted = this.muted;
+      this._narrationAudio = audio;
 
-      const voices = window.speechSynthesis.getVoices();
-      const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('vi'));
-      if (viVoice) utter.voice = viVoice;
+      const played = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
 
-      utter.onstart = () => {
-        this.isSpeaking = true;
-        if (this.onSpeechStateChange) this.onSpeechStateChange(true);
-      };
-      utter.onend = () => {
-        this.isSpeaking = false;
-        if (this.onSpeechStateChange) this.onSpeechStateChange(false);
-      };
-      utter.onerror = () => {
-        this.isSpeaking = false;
-        if (this.onSpeechStateChange) this.onSpeechStateChange(false);
-      };
+        audio.addEventListener('playing', () => {
+          if (token !== this._narrationToken) return;
+          this._emitSpeechState(true, audioId, 'playing');
+          finish(true);
+        });
 
-      window.speechSynthesis.speak(utter);
+        audio.addEventListener('ended', () => {
+          if (token !== this._narrationToken) return;
+          this._narrationAudio = null;
+          this._emitSpeechState(false, null, 'idle');
+        });
+
+        audio.addEventListener('error', () => {
+          if (token !== this._narrationToken) return;
+          finish(false);
+        });
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              if (token !== this._narrationToken) return;
+              this._emitSpeechState(true, audioId, 'playing');
+              finish(true);
+            })
+            .catch(() => {
+              finish(false);
+            });
+        }
+      });
+
+      if (token !== this._narrationToken) {
+        audio.pause();
+        return false;
+      }
+
+      if (played) return true;
+    } catch (_) {
+      // Fall through to Web Speech API fallback
+    }
+
+    if (token !== this._narrationToken) return false;
+    this._narrationAudio = null;
+
+    if (fallbackText) {
+      return this._speakWithWebSpeech(fallbackText, audioId, token);
+    }
+
+    this._emitSpeechState(false, null, 'error');
+    return false;
+  }
+
+  /** Backward-compatible alias */
+  speakNarration(text, audioId = null) {
+    return this.playNarration(audioId, text);
+  }
+
+  _speakWithWebSpeech(text, narrationId, token) {
+    if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      this._emitSpeechState(false, null, 'error');
+      return false;
+    }
+
+    try {
+      window.speechSynthesis.cancel();
+      // Small delay prevents Chrome/Chromium bug where speak() right after cancel() is dropped silently
+      this._speechFallbackTimer = setTimeout(() => {
+        if (token !== this._narrationToken) return;
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'vi-VN';
+          utter.rate = 0.95;
+          utter.pitch = 1.0;
+          utter.volume = this.narrationVolume;
+
+          const voices = window.speechSynthesis.getVoices() || [];
+          const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('vi'));
+          if (viVoice) utter.voice = viVoice;
+
+          utter.onstart = () => {
+            if (token !== this._narrationToken) return;
+            this._emitSpeechState(true, narrationId, 'playing');
+          };
+          utter.onend = () => {
+            if (token !== this._narrationToken) return;
+            this._emitSpeechState(false, null, 'idle');
+          };
+          utter.onerror = () => {
+            if (token !== this._narrationToken) return;
+            this._emitSpeechState(false, null, 'error');
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          this._emitSpeechState(false, null, 'error');
+        }
+      }, 65);
       return true;
     } catch (_) {
+      this._emitSpeechState(false, null, 'error');
       return false;
     }
   }
 
   stopNarration() {
-    if ('speechSynthesis' in window) {
+    this._narrationToken++;
+
+    if (this._speechFallbackTimer) {
+      clearTimeout(this._speechFallbackTimer);
+      this._speechFallbackTimer = null;
+    }
+
+    if (this._narrationAudio) {
+      try {
+        this._narrationAudio.pause();
+        this._narrationAudio.currentTime = 0;
+        this._narrationAudio.removeAttribute('src');
+        this._narrationAudio.load();
+      } catch (_) {}
+      this._narrationAudio = null;
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
       } catch (_) {}
     }
-    this.isSpeaking = false;
-    if (this.onSpeechStateChange) this.onSpeechStateChange(false);
+
+    this._emitSpeechState(false, null, 'idle');
   }
 }

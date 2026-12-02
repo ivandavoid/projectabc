@@ -15,6 +15,8 @@ export class PauseMenu {
     this.muteToggle = document.getElementById('pause-mute-toggle');
     this.volumeSlider = document.getElementById('pause-volume-slider');
     this.volumeVal = document.getElementById('pause-volume-val');
+    this.narrationSlider = document.getElementById('pause-narration-slider');
+    this.narrationVal = document.getElementById('pause-narration-val');
     this.qualitySelect = document.getElementById('pause-quality-select');
     this.zoneJumpWrap = document.getElementById('pause-zone-jumps');
 
@@ -71,6 +73,13 @@ export class PauseMenu {
         if (this.volumeVal) this.volumeVal.textContent = `${Math.round(val * 100)}%`;
       });
     }
+    if (this.narrationSlider) {
+      this.narrationSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value) / 100;
+        this.audioManager.setNarrationVolume(val);
+        if (this.narrationVal) this.narrationVal.textContent = `${Math.round(val * 100)}%`;
+      });
+    }
     if (this.qualitySelect) {
       this.qualitySelect.addEventListener('change', (e) => {
         if (this.callbacks.onQualityChange) this.callbacks.onQualityChange(e.target.value);
@@ -88,6 +97,12 @@ export class PauseMenu {
     }
     if (this.volumeVal) {
       this.volumeVal.textContent = `${Math.round(this.audioManager.ambientVolume * 100)}%`;
+    }
+    if (this.narrationSlider) {
+      this.narrationSlider.value = String(Math.round(this.audioManager.narrationVolume * 100));
+    }
+    if (this.narrationVal) {
+      this.narrationVal.textContent = `${Math.round(this.audioManager.narrationVolume * 100)}%`;
     }
   }
 

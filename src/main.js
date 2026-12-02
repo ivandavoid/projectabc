@@ -141,6 +141,11 @@ class MuseumApp {
     });
 
     // Top HUD buttons
+    const hudNarrateBtn = document.getElementById('hud-narrate-btn');
+    if (hudNarrateBtn) {
+      hudNarrateBtn.addEventListener('click', () => this._toggleZoneNarration());
+    }
+
     const hudMapBtn = document.getElementById('hud-map-btn');
     if (hudMapBtn) hudMapBtn.addEventListener('click', () => this._toggleMinimap());
 
@@ -157,6 +162,12 @@ class MuseumApp {
 
     const hudPauseBtn = document.getElementById('hud-pause-btn');
     if (hudPauseBtn) hudPauseBtn.addEventListener('click', () => this._openPauseMenu());
+
+    // Keep HUD audio & narration buttons synchronized with AudioManager state
+    this.audio.addMuteListener(() => this._syncHudAudioBtn());
+    this.audio.addSpeechStateListener((speaking, narrationId, status) => {
+      this._syncHudNarrateBtn(speaking, narrationId, status);
+    });
 
     // Modals
     this.minimap = new Minimap((zoneId) => this.teleportToZone(zoneId));
@@ -193,6 +204,37 @@ class MuseumApp {
     if (!btn) return;
     btn.textContent = this.audio.muted ? '🔇 Tắt tiếng' : '🔊 Âm thanh';
     btn.classList.toggle('muted', this.audio.muted);
+  }
+
+  _syncHudNarrateBtn(speaking, narrationId, status) {
+    const btn = document.getElementById('hud-narrate-btn');
+    if (!btn) return;
+    const isZoneNarration = typeof narrationId === 'string' && narrationId.startsWith('zone_');
+    if (isZoneNarration && status === 'loading') {
+      btn.textContent = '⏳ Đang tải...';
+      btn.classList.remove('speaking');
+    } else if (isZoneNarration && speaking) {
+      btn.textContent = '■ Dừng thuyết minh';
+      btn.classList.add('speaking');
+    } else {
+      btn.textContent = '🎙 Thuyết minh';
+      btn.classList.remove('speaking');
+    }
+  }
+
+  async _toggleZoneNarration() {
+    const zone = ZONE_MAP[this.currentZoneId];
+    if (!zone) return;
+    const audioId = `zone_${zone.id}`;
+    if (this.audio.isSpeaking && this.audio.currentNarrationId === audioId) {
+      this.audio.stopNarration();
+      return;
+    }
+    const fallbackText = `${zone.title}. ${(zone.introBody || []).join(' ')}`;
+    const ok = await this.audio.playNarration(audioId, fallbackText);
+    if (!ok) {
+      this.hud.showToast('Không thể phát âm thanh thuyết minh khu vực lúc này.');
+    }
   }
 
   async _startTour(targetZoneId = 'hall') {
@@ -301,6 +343,7 @@ class MuseumApp {
     const zone = ZONE_MAP[zoneId];
     if (!zone) return;
     this.controls.setEnabled(false);
+    this.audio.stopNarration();
 
     await this.hud.runFadeTransition(async () => {
       this.controls.setPose(zone.spawn.x, zone.spawn.z, zone.spawn.yaw, 0);

@@ -81,26 +81,36 @@ export class ExhibitModal {
     }
 
     if (this.speakBtn) {
-      this.speakBtn.addEventListener('click', () => {
+      this.speakBtn.addEventListener('click', async () => {
         if (!this.currentExhibit) return;
-        if (this.audioManager.isSpeaking) {
+        const exhibitId = this.currentExhibit.id;
+        if (this.audioManager.isSpeaking && this.audioManager.currentNarrationId === exhibitId) {
           this.audioManager.stopNarration();
         } else {
           const text = this.currentExhibit.narration || this.currentExhibit.description;
-          const ok = this.audioManager.speakNarration(text);
-          if (!ok) {
-            this.speakBtn.textContent = 'Trình duyệt không hỗ trợ đọc giọng nói';
+          const ok = await this.audioManager.playNarration(exhibitId, text);
+          if (!ok && this.currentExhibit && this.currentExhibit.id === exhibitId) {
+            this.speakBtn.textContent = 'Không thể phát âm thanh';
+            this.speakBtn.classList.remove('speaking');
           }
         }
       });
     }
 
-    this.audioManager.onSpeechStateChange = (speaking) => {
-      if (this.speakBtn) {
-        this.speakBtn.textContent = speaking ? '■ Dừng thuyết minh' : '▶ Nghe thuyết minh';
-        this.speakBtn.classList.toggle('speaking', speaking);
+    this.audioManager.addSpeechStateListener((speaking, narrationId, status) => {
+      if (!this.speakBtn || !this.currentExhibit) return;
+      const isThisExhibit = narrationId === this.currentExhibit.id;
+      if (isThisExhibit && status === 'loading') {
+        this.speakBtn.textContent = '⏳ Đang tải thuyết minh...';
+        this.speakBtn.classList.remove('speaking');
+      } else if (isThisExhibit && speaking) {
+        this.speakBtn.textContent = '■ Dừng thuyết minh';
+        this.speakBtn.classList.add('speaking');
+      } else {
+        this.speakBtn.textContent = '▶ Nghe thuyết minh';
+        this.speakBtn.classList.remove('speaking');
       }
-    };
+    });
 
     // Zoom & Reset buttons (work for both Image and 3D Viewer)
     if (this.zoomInBtn) {
