@@ -51,6 +51,26 @@ export const EXHIBITS = [
     narration:
       'Sa bàn nổi tại Sảnh chính tái hiện toàn vẹn lãnh thổ Việt Nam từ đất liền đến hai quần đảo Hoàng Sa và Trường Sa, đồng thời định hướng lộ trình tham quan 5 khu triển lãm lịch sử.',
   },
+  {
+    id: 'model_trong_dong',
+    zoneId: 'hall',
+    kind: 'model3d',
+    modelType: 'trong_dong',
+    category: 'Biểu tượng văn hiến tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Trống đồng Đông Sơn – Ngọc Lũ (Mô hình 3D tái dựng)',
+    date: 'Văn hóa Đông Sơn (thế kỷ III – I TCN) · Biểu tượng văn hiến dân tộc',
+    origin: 'Tái dựng minh họa Bảo vật Quốc gia Trống đồng Ngọc Lũ tại Sảnh chính',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 5.2, y: 0, z: -0.4, rotY: 0, pedestalW: 1.5, pedestalD: 1.5, pedestalH: 0.88 },
+    description:
+      'Mô hình 3D tái hiện dáng trống đồng Đông Sơn với ngôi sao mặt trời nhiều tia ở chính giữa mặt trống cùng các vòng hoa văn đồng tâm đặc trưng của nền văn minh sông Hồng.',
+    significance:
+      'Đặt tại Sảnh chính để kết nối mạch nguồn nghìn năm dựng nước và giữ nước của dân tộc Việt Nam với chặng đường lịch sử hào hùng từ Cách mạng tháng Tám năm 1945 đến nay.',
+    narration:
+      'Trống đồng Đông Sơn đặt tại Sảnh chính là biểu tượng thiêng liêng của nền văn hiến hàng nghìn năm dựng nước và giữ nước, khởi nguồn sức mạnh đại đoàn kết dân tộc Việt Nam trong thời đại mới.',
+  },
 
   // =========================================================================
   // KHU 1: CÁCH MẠNG THÁNG TÁM NĂM 1945
@@ -220,6 +240,46 @@ export const EXHIBITS = [
       'Minh chứng cho cuộc chuyển giao quyền lực hòa bình từ chế độ quân chủ sang nền cộng hòa dân chủ nhân dân trong Cách mạng tháng Tám.',
     narration:
       'Mô hình 3D tái dựng chiếc ấn vàng và thanh bảo kiếm được Vua Bảo Đại trao lại cho đại diện Chính phủ Lâm thời tại Ngọ Môn Huế ngày 30 tháng 8 năm 1945.',
+  },
+  {
+    id: 'model_co_do_sao_vang',
+    zoneId: 'zone1',
+    kind: 'model3d',
+    modelType: 'co_do_sao_vang',
+    category: 'Biểu tượng cách mạng tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Quốc kỳ Cờ Đỏ Sao Vàng Cách mạng tháng Tám (Mô hình 3D tái dựng)',
+    date: 'Tháng 8/1945 (Quốc dân Đại hội Tân Trào 16/08/1945)',
+    origin: 'Tái dựng minh họa lá cờ đỏ sao vàng năm cánh được quy định là Quốc kỳ nước Việt Nam mới',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: -31.8, y: 0, z: 5.2, rotY: 0.65, pedestalW: 1.4, pedestalD: 1.4, pedestalH: 0.72 },
+    description:
+      'Tại Quốc dân Đại hội Tân Trào (16–17/8/1945), lá cờ đỏ sao vàng năm cánh của Mặt trận Việt Minh được chính thức chọn làm Quốc kỳ nước Việt Nam Dân chủ Cộng hòa và tung bay rực rỡ trong các cuộc mít tinh giành chính quyền tại Hà Nội, Huế, Sài Gòn.',
+    significance:
+      'Biểu tượng thiêng liêng của hồn nước, lòng dân và ý chí độc lập tự cường của toàn thể dân tộc Việt Nam kể từ mùa Thu lịch sử năm 1945.',
+    narration:
+      'Mô hình 3D tái dựng lá cờ đỏ sao vàng trên cột cờ nghi lễ. Tại Quốc dân Đại hội Tân Trào tháng 8 năm 1945, lá cờ đỏ sao vàng chính thức được chọn làm Quốc kỳ của nước Việt Nam độc lập.',
+  },
+  {
+    id: 'model_may_in_cuu_quoc',
+    zoneId: 'zone1',
+    kind: 'model3d',
+    modelType: 'may_in_cuu_quoc',
+    category: 'Hiện vật báo chí cách mạng tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Máy in Báo Cứu Quốc — Cơ quan ngôn luận Mặt trận Việt Minh (Mô hình 3D tái dựng)',
+    date: 'Giai đoạn 1942 – Tháng 8/1945',
+    origin: 'Tái dựng minh họa máy in thủ công bí mật in truyền đơn và Báo Cứu Quốc năm 1945',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: -23.2, y: 0, z: 5.4, rotY: -2.4, pedestalW: 1.65, pedestalD: 1.25, pedestalH: 0.76 },
+    description:
+      'Trong những ngày tiền khởi nghĩa tháng 8/1945, các cơ sở in bí mật đã ngày đêm in ấn Báo Cứu Quốc, Quân lệnh số 1 của Ủy ban Khởi nghĩa toàn quốc và hàng vạn truyền đơn kêu gọi đồng bào đứng lên giành chính quyền.',
+    significance:
+      'Khẳng định vai trò xung kích của báo chí cách mạng trong việc tập hợp, cổ vũ quần chúng biến thời cơ lịch sử thành thắng lợi trọn vẹn của Cách mạng tháng Tám.',
+    narration:
+      'Mô hình 3D tái dựng bàn in thủ công Báo Cứu Quốc của Mặt trận Việt Minh — công cụ truyền bá đường lối cứu nước, Quân lệnh số 1 và tin thắng lợi Tổng khởi nghĩa tháng 8 năm 1945.',
   },
 
   // =========================================================================
@@ -391,6 +451,46 @@ export const EXHIBITS = [
     narration:
       'Mô hình 3D tái dựng chiếc xe đạp thồ với tay ngai bằng tre và những bao gạo nặng hàng trăm kilôgam — biểu tượng kỳ diệu của lực lượng dân công hỏa tuyến chi viện cho mặt trận Điện Biên Phủ.',
   },
+  {
+    id: 'model_bom_ba_cang',
+    zoneId: 'zone2',
+    kind: 'model3d',
+    modelType: 'bom_ba_cang',
+    category: 'Hiện vật quân sự tái dựng 3D trong tủ kính',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Bom ba càng Cảm tử quân Hà Nội 1946 (Mô hình 3D tái dựng)',
+    date: 'Mùa đông 1946 – đầu năm 1947',
+    origin: 'Tái dựng minh họa vũ khí đánh xe tăng của Trung đoàn Thủ đô trong 60 ngày đêm bảo vệ Hà Nội',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: -31.8, y: 0, z: -22.8, rotY: 0.75, pedestalW: 1.5, pedestalD: 1.1, pedestalH: 0.92, glassCase: true },
+    description:
+      'Mô hình 3D tái dựng quả bom ba càng gồm khối thuốc nổ lõm hình nón có ba ngạnh tiếp xúc gắn trên cán gỗ dài, vũ khí chống tăng đặc trưng của các chiến sĩ Cảm tử quân Hà Nội trong những ngày đầu Toàn quốc kháng chiến.',
+    significance:
+      'Biểu tượng bất diệt về tinh thần "Quyết tử để Tổ quốc quyết sinh" của quân và dân Thủ đô trước kẻ thù có trang bị cơ giới vượt trội.',
+    narration:
+      'Mô hình 3D tái dựng bom ba càng đặt trong tủ kính — vũ khí gắn liền với hình ảnh các chiến sĩ Cảm tử quân Hà Nội quả cảm đánh xe tăng địch trong 60 ngày đêm bảo vệ Thủ đô cuối năm 1946.',
+  },
+  {
+    id: 'model_sa_ban_dbp',
+    zoneId: 'zone2',
+    kind: 'model3d',
+    modelType: 'sa_ban_dbp',
+    category: 'Sa bàn địa hình quân sự 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Sa bàn Địa hình Lòng chảo Điện Biên Phủ (Mô hình 3D tái dựng)',
+    date: '13/03 – 07/05/1954',
+    origin: 'Tái dựng địa hình lòng chảo Mường Thanh, sông Nậm Rốm và hệ thống cứ điểm Điện Biên Phủ',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: -22.2, y: 0, z: -33.0, rotY: -0.35, pedestalW: 2.3, pedestalD: 1.8, pedestalH: 0.85 },
+    description:
+      'Sa bàn 3D mô phỏng thung lũng Mường Thanh được bao bọc bởi núi cao trùng điệp, dòng sông Nậm Rốm uốn lượn, sân bay Mường Thanh cùng các điểm cao quyết chiến như Him Lam, Độc Lập, Đồi A1 và hầm chỉ huy tướng De Castries.',
+    significance:
+      'Giúp người xem hình dung trực quan thế trận bao vây tiến công 56 ngày đêm đã nghiền nát "pháo đài bất khả xâm phạm" của quân đội viễn chinh Pháp.',
+    narration:
+      'Sa bàn địa hình 3D tái hiện toàn cảnh lòng chảo Điện Biên Phủ với dãy núi bao quanh, sân bay Mường Thanh và các cứ điểm trọng yếu Him Lam, Độc Lập, Đồi A1 trong 56 ngày đêm lịch sử năm 1954.',
+  },
 
   // =========================================================================
   // KHU 3: KHÁNG CHIẾN CHỐNG MỸ, CỨU NƯỚC (1954–1975)
@@ -560,6 +660,46 @@ export const EXHIBITS = [
       'Khẳng định trí tuệ, bản lĩnh làm chủ vũ khí hiện đại của Quân chủng Phòng không – Không quân trong cuộc bảo vệ hậu phương lớn miền Bắc.',
     narration:
       'Mô hình 3D tái dựng bệ phóng tên lửa phòng không SAM-2 — lực lượng nòng cốt của bộ đội Phòng không Việt Nam đã sáng tạo cách đánh vạch nhiễu tìm thù, bắn rơi hàng chục siêu pháo đài bay B-52 tháng 12 năm 1972.',
+  },
+  {
+    id: 'model_xe_tai_truong_son',
+    zoneId: 'zone3',
+    kind: 'model3d',
+    modelType: 'xe_tai_truong_son',
+    category: 'Hiện vật vận tải quân sự tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Xe tải vận tải quân sự Trường Sơn ZIL-157 (Mô hình 3D tái dựng)',
+    date: 'Giai đoạn 1965 – 1975',
+    origin: 'Tái dựng minh họa xe vận tải quân sự 3 cầu của Bộ đội Trường Sơn – Đoàn 559',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: -5.2, y: 0, z: -22.6, rotY: 2.55, pedestalW: 2.5, pedestalD: 1.5, pedestalH: 0.68 },
+    description:
+      'Mô hình 3D tái dựng chiếc xe tải quân sự ba cầu chủ động mang khung bạt dã chiến — phương tiện chủ lực của hàng vạn chiến sĩ lái xe Trường Sơn vượt mưa bom bão đạn, đèo dốc hiểm trở vận chuyển vũ khí, đạn dược và lương thực vào chiến trường miền Nam.',
+    significance:
+      'Gắn liền với hình tượng bất hủ trong thơ ca kháng chiến về "Tiểu đội xe không kính" và ý chí thép "Xẻ dọc Trường Sơn đi cứu nước".',
+    narration:
+      'Mô hình 3D tái dựng xe tải quân sự ZIL-157 của Bộ đội Trường Sơn. Hàng nghìn chuyến xe như thế này đã ngày đêm vượt trọng điểm bom đạn, giữ vững mạch máu chi viện từ hậu phương miền Bắc vào tiền tuyến miền Nam.',
+  },
+  {
+    id: 'model_mig21_4324',
+    zoneId: 'zone3',
+    kind: 'model3d',
+    modelType: 'mig21_4324',
+    category: 'Hiện vật không quân tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Máy bay tiêm kích MiG-21 số hiệu 4324 (Mô hình 3D tái dựng)',
+    date: 'Giai đoạn 1967 – 1972',
+    origin: 'Tái dựng minh họa Bảo vật Quốc gia máy bay MiG-21 số hiệu 4324 của Trung đoàn Không quân 921',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 5.2, y: 0, z: -33.2, rotY: -2.4, pedestalW: 2.4, pedestalD: 1.9, pedestalH: 0.68 },
+    description:
+      'Mô hình 3D tái dựng máy bay tiêm kích cánh tam giác siêu âm MiG-21 trong tư thế xuất kích bảo vệ bầu trời. Chiếc MiG-21 số hiệu 4324 nguyên mẫu đã được 9 phi công Việt Nam điều khiển xuất kích lập công bắn rơi 14 máy bay Mỹ và được công nhận là Bảo vật Quốc gia.',
+    significance:
+      'Biểu tượng cho trí tuệ, lòng quả cảm và nghệ thuật không chiến sáng tạo của Không quân nhân dân Việt Nam trong chiến tranh bảo vệ miền Bắc.',
+    narration:
+      'Mô hình 3D tái dựng máy bay tiêm kích MiG-21 số hiệu 4324 của Trung đoàn Không quân 921. Chiếc máy bay nguyên mẫu đã cùng các phi công anh hùng lập chiến công bắn rơi 14 máy bay địch bảo vệ bầu trời Tổ quốc.',
   },
 
   // =========================================================================
@@ -731,6 +871,46 @@ export const EXHIBITS = [
     narration:
       'Mô hình 3D tái dựng cột mốc chủ quyền biên giới quốc gia bằng đá hoa cương, biểu tượng cho từng tấc đất biên cương thiêng liêng đã được quân và dân ta kiên cường gìn giữ.',
   },
+  {
+    id: 'model_nha_gian_dk1',
+    zoneId: 'zone4',
+    kind: 'model3d',
+    modelType: 'nha_gian_dk1',
+    category: 'Công trình biển đảo tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Nhà giàn DK1 trên thềm lục địa phía Nam (Mô hình 3D tái dựng)',
+    date: 'Xây dựng từ tháng 07/1989',
+    origin: 'Tái dựng minh họa Cụm Kinh tế – Khoa học – Dịch vụ DK1 trên các bãi đá ngầm thềm lục địa phía Nam',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 31.6, y: 0, z: -22.8, rotY: -2.4, pedestalW: 1.9, pedestalD: 1.7, pedestalH: 0.72 },
+    description:
+      'Mô hình 3D tái dựng công trình Nhà giàn DK1 đứng vững trên các chân đế thép giữa trùng khơi Biển Đông, gồm khu nhà chỉ huy, sân đỗ trực thăng và cột cờ Tổ quốc. Kể từ năm 1989, các thế hệ cán bộ chiến sĩ Tiểu đoàn DK1 đã bám trụ kiên cường trước bão tố để bảo vệ thềm lục địa phía Nam.',
+    significance:
+      'Những "cột mốc sống" bằng thép và ý chí con người khẳng định chủ quyền, quyền chủ quyền của Việt Nam trên thềm lục địa phía Nam Tổ quốc.',
+    narration:
+      'Mô hình 3D tái dựng Nhà giàn DK1 hiên ngang giữa Biển Đông. Từ năm 1989 đến nay, hệ thống nhà giàn DK1 luôn là những cột mốc thép vững chãi khẳng định chủ quyền Việt Nam trên thềm lục địa phía Nam.',
+  },
+  {
+    id: 'model_gac_ma_monument',
+    zoneId: 'zone4',
+    kind: 'model3d',
+    modelType: 'gac_ma_monument',
+    category: 'Công trình tưởng niệm tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Tượng đài "Vòng tròn bất tử" Gạc Ma 14/3/1988 (Mô hình 3D tái dựng)',
+    date: 'Tưởng niệm sự kiện ngày 14/03/1988',
+    origin: 'Tái dựng minh họa cụm tượng đài tưởng niệm 64 liệt sĩ Hải quân nhân dân Việt Nam tại đảo Gạc Ma',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 22.4, y: 0, z: -22.8, rotY: 0.8, pedestalW: 1.8, pedestalD: 1.8, pedestalH: 0.72 },
+    description:
+      'Mô hình 3D tái hiện hình tượng các chiến sĩ Hải quân đứng thành vòng tròn ôm lấy lá cờ Tổ quốc dưới vòm đài tưởng niệm trắng, khắc ghi khí phách bất khuất của 64 anh hùng liệt sĩ hy sinh tại bãi đá Gạc Ma thuộc quần đảo Trường Sa ngày 14/3/1988.',
+    significance:
+      'Bản anh hùng ca bất tử giáo dục truyền thống yêu nước và trách nhiệm bảo vệ chủ quyền biển đảo thiêng liêng cho mọi thế hệ người Việt Nam.',
+    narration:
+      'Mô hình 3D tái dựng Tượng đài Vòng tròn bất tử Gạc Ma, tưởng nhớ 64 cán bộ chiến sĩ Hải quân nhân dân Việt Nam đã anh dũng hy sinh ngày 14 tháng 3 năm 1988 để bảo vệ lá cờ Tổ quốc trên đảo Gạc Ma.',
+  },
 
   // =========================================================================
   // KHU 5: VIỆT NAM TỪ NĂM 1986 ĐẾN NAY
@@ -879,6 +1059,46 @@ export const EXHIBITS = [
       'Khép lại hành trình bảo tàng với niềm tin vào tương lai hòa bình, độc lập, thịnh vượng và vị thế ngày càng cao của Việt Nam trên thế giới.',
     narration:
       'Mô hình biểu tượng Đổi mới và Hội nhập Quốc tế kết hợp hình tượng đài sen truyền thống và các vòng kết nối toàn cầu, khẳng định khát vọng phát triển phồn vinh của Việt Nam trong thế kỷ hai mươi mốt.',
+  },
+  {
+    id: 'model_cau_nhat_tan',
+    zoneId: 'zone5',
+    kind: 'model3d',
+    modelType: 'cau_nhat_tan',
+    category: 'Công trình hạ tầng tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Cầu dây văng 5 trụ tháp Nhật Tân (Mô hình 3D tái dựng)',
+    date: 'Khánh thành tháng 01/2015',
+    origin: 'Tái dựng minh họa công trình cầu dây văng Nhật Tân bắc qua sông Hồng, Hà Nội',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 31.4, y: 0, z: -4.6, rotY: -Math.PI / 2, pedestalW: 2.7, pedestalD: 1.15, pedestalH: 0.84, glassCase: true },
+    description:
+      'Mô hình 3D tái hiện kết cấu cầu dây văng nhiều nhịp với 5 trụ tháp hình thoi thanh thoát bắc qua sông Hồng — công trình giao thông trọng điểm kết nối Thủ đô với cửa ngõ hàng không quốc tế.',
+    significance:
+      'Biểu tượng kiến trúc hiện đại cho bước tiến vượt bậc về xây dựng kết cấu hạ tầng giao thông quốc gia trong công cuộc Đổi mới.',
+    narration:
+      'Mô hình 3D tái dựng Cầu Nhật Tân với năm trụ tháp dây văng vươn cao qua sông Hồng, biểu tượng kiến trúc hiện đại cho thành tựu phát triển hạ tầng giao thông thời kỳ Đổi mới.',
+  },
+  {
+    id: 'model_tau_ngam_kilo',
+    zoneId: 'zone5',
+    kind: 'model3d',
+    modelType: 'tau_ngam_kilo',
+    category: 'Mô hình khí tài hiện đại 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Tàu ngầm Kilo 636 số hiệu 182 Hà Nội (Mô hình 3D tái dựng)',
+    date: 'Thượng cờ biên chế Hải quân nhân dân Việt Nam năm 2014',
+    origin: 'Tái dựng minh họa tàu ngầm diesel-điện lớp Kilo 636 của Lữ đoàn Tàu ngầm 189 Hải quân',
+    license: 'Mô hình 3D tái dựng của bảo tàng ảo',
+    sourceUrl: '',
+    placement: { x: 31.2, y: 0, z: 5.2, rotY: -2.4, pedestalW: 2.6, pedestalD: 1.1, pedestalH: 0.82, glassCase: true },
+    description:
+      'Mô hình 3D tái dựng tàu ngầm tấn công lớp Kilo 636 với thân vỏ thủy động lực học tối ưu độ ồn thấp, đài chỉ huy tích hợp kính tiềm vọng và hệ thống chân vịt hiện đại. Tàu 182 Hà Nội là chiếc đầu tiên trong biên đội 6 tàu ngầm Kilo bảo vệ vùng biển Việt Nam.',
+    significance:
+      'Khẳng định bước phát triển nhảy vọt về xây dựng Hải quân nhân dân Việt Nam hiện đại, củng cố sức mạnh răn đe hòa bình và bảo vệ vững chắc chủ quyền biển đảo.',
+    narration:
+      'Mô hình 3D tái dựng tàu ngầm Kilo 636 số hiệu 182 Hà Nội của Lữ đoàn Tàu ngầm 189 — dấu mốc quan trọng trong tiến trình hiện đại hóa Hải quân nhân dân Việt Nam bảo vệ vững chắc chủ quyền biển đảo.',
   },
 ];
 
