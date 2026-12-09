@@ -17,9 +17,11 @@ Bảo tàng được thiết kế theo bố cục liên hoàn gồm **Sảnh ch�
 
 ## Điều khiển & Tương tác
 
-- **Máy tính**: `WASD` hoặc phím mũi tên để di chuyển · Chuột (nhấp vào khung 3D hoặc giữ kéo chuột) để xoay góc nhìn · `E` hoặc nhấp vào hiện vật để xem chi tiết · `M` mở bản đồ · `T` mở dòng thời gian · `ESC` mở menu tạm dừng.
+- **Máy tính**: `WASD` hoặc phím mũi tên để di chuyển · Chuột (nhấp vào khung 3D hoặc giữ kéo chuột) để xoay góc nhìn · `E` hoặc nhấp vào hiện vật để xem chi tiết · `F` hoặc `/` tìm kiếm nội dung · `Q` mở khu vực ôn tập & trắc nghiệm · `M` mở bản đồ · `T` mở dòng thời gian · `ESC` mở menu tạm dừng.
 - **Điện thoại / Máy tính bảng**: Joystick ảo bên trái để di chuyển · Vuốt nửa phải màn hình để xoay góc nhìn · Nút **Xem hiện vật** để tương tác.
 - **Tương tác hiện vật & Thuyết minh âm thanh**: Phóng to/kéo ảnh tư liệu gốc, xoay 360° toàn bộ 22 mô hình 3D tái dựng, nghe thuyết minh giọng tiếng Việt dựng sẵn (58 tệp âm thanh MP3 cho toàn bộ 52 hiện vật và 6 khu triển lãm trong `assets/audio/`, tự động giảm nhỏ nhạc nền khi đọc thuyết minh).
+- **Hệ thống Học tập & Trắc nghiệm (`[Q]`)**: Khu vực ôn tập kiến thức riêng với ngân hàng 40 câu hỏi lịch sử xác thực phủ đều 5 giai đoạn (gồm câu hỏi chọn 1 đáp án và chọn nhiều đáp án), phân loại theo giai đoạn, chủ đề và độ khó, hỗ trợ chế độ ôn tập từng chuyên đề và bài kiểm tra tổng hợp, hiển thị ngay đáp án đúng, giải thích ngắn gọn, nguồn tư liệu liên kết trực tiếp hiện vật và bảng tổng kết điểm số / ôn lại câu sai.
+- **Hệ thống Tìm kiếm Nội dung (`[F]`)**: Thanh tìm kiếm nhanh trên HUD và bảng tra cứu nâng cao trên dữ liệu thật (52 hiện vật & mô hình 3D, 13 mốc thời gian, nhân vật, địa danh và văn kiện), hỗ trợ gõ tiếng Việt có dấu/không dấu, lọc theo 5 giai đoạn và loại nội dung, gợi ý từ khóa, xem chi tiết hoặc định vị trực tiếp tới vị trí hiện vật trong không gian 3D kèm tín hiệu dẫn đường.
 
 ## Nguồn tư liệu & Giấy phép
 

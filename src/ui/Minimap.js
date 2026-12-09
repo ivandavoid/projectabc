@@ -18,6 +18,8 @@ export class Minimap {
     this.zoneButtonsWrap = document.getElementById('map-zone-buttons');
 
     this.isExpanded = false;
+    this.locatedExhibit = null;
+    this.locatedUntil = 0;
     this.worldMinX = -40;
     this.worldMaxX = 40;
     this.worldMinZ = -42;
@@ -129,6 +131,11 @@ export class Minimap {
     };
   }
 
+  setLocatedExhibit(exhibit, durationMs = 12000) {
+    this.locatedExhibit = exhibit || null;
+    this.locatedUntil = exhibit ? performance.now() + durationMs : 0;
+  }
+
   render(playerX, playerZ, playerYaw, activeZoneId) {
     if (this.miniCtx) {
       this._drawMap(this.miniCtx, this.miniCanvas.width, this.miniCanvas.height, playerX, playerZ, playerYaw, activeZoneId, false);
@@ -204,6 +211,28 @@ export class Minimap {
         ctx.arc(ep.x, ep.y, ex.kind === 'model3d' ? 3.5 : 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+
+    // Highlight located exhibit with pulsing beacon ring on both mini & detailed maps
+    if (this.locatedExhibit && performance.now() < this.locatedUntil) {
+      const lp = this._worldToCanvas(
+        this.locatedExhibit.placement.x,
+        this.locatedExhibit.placement.z,
+        cw,
+        ch
+      );
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
+      const r = (detailed ? 9 : 6) + pulse * (detailed ? 6 : 4);
+      ctx.strokeStyle = `rgba(242, 201, 76, ${0.95 - pulse * 0.45})`;
+      ctx.lineWidth = detailed ? 2.4 : 1.8;
+      ctx.beginPath();
+      ctx.arc(lp.x, lp.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#e04f4f';
+      ctx.beginPath();
+      ctx.arc(lp.x, lp.y, detailed ? 4.5 : 3.2, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // Draw player viewing cone + position dot

@@ -12,6 +12,8 @@ export class PauseMenu {
     this.overlay = document.getElementById('pause-menu');
     this.resumeBtn = document.getElementById('pause-resume-btn');
     this.homeBtn = document.getElementById('pause-home-btn');
+    this.searchBtn = document.getElementById('pause-search-btn');
+    this.quizBtn = document.getElementById('pause-quiz-btn');
     this.muteToggle = document.getElementById('pause-mute-toggle');
     this.volumeSlider = document.getElementById('pause-volume-slider');
     this.volumeVal = document.getElementById('pause-volume-val');
@@ -56,6 +58,18 @@ export class PauseMenu {
       this.homeBtn.addEventListener('click', () => {
         this.close(false);
         if (this.callbacks.onJumpToZone) this.callbacks.onJumpToZone('hall');
+      });
+    }
+    if (this.searchBtn) {
+      this.searchBtn.addEventListener('click', () => {
+        this.close(false);
+        if (this.callbacks.onOpenSearch) this.callbacks.onOpenSearch();
+      });
+    }
+    if (this.quizBtn) {
+      this.quizBtn.addEventListener('click', () => {
+        this.close(false);
+        if (this.callbacks.onOpenQuiz) this.callbacks.onOpenQuiz();
       });
     }
     if (this.muteToggle) {

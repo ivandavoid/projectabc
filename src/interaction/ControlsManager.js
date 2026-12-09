@@ -90,10 +90,19 @@ export class ControlsManager {
 
   _bindDesktopEvents() {
     this._onKeyDown = (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
       if (e.code === 'Escape') {
+        if (isTyping && document.activeElement.id === 'hud-search-input') {
+          document.activeElement.blur();
+          return;
+        }
         if (this.callbacks.onEscape) this.callbacks.onEscape();
         return;
       }
+
+      if (isTyping) return;
       if (!this.enabled) return;
 
       if (e.code === 'KeyE') {
@@ -106,6 +115,15 @@ export class ControlsManager {
       }
       if (e.code === 'KeyM') {
         if (this.callbacks.onToggleMinimap) this.callbacks.onToggleMinimap();
+        return;
+      }
+      if (e.code === 'KeyQ') {
+        if (this.callbacks.onToggleQuiz) this.callbacks.onToggleQuiz();
+        return;
+      }
+      if (e.code === 'KeyF' || e.code === 'Slash') {
+        e.preventDefault();
+        if (this.callbacks.onToggleSearch) this.callbacks.onToggleSearch();
         return;
       }
 

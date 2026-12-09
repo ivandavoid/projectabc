@@ -93,6 +93,9 @@
         <button type="button" id="intro-start-btn" class="btn-primary btn-lg">
           Bắt đầu tham quan từ Sảnh chính
         </button>
+        <button type="button" id="intro-quiz-btn" class="btn-secondary btn-lg">
+          Ôn tập & Trắc nghiệm Kiến thức
+        </button>
       </div>
     </div>
   </section>
@@ -110,6 +113,18 @@
       </div>
 
       <nav class="hud-actions" aria-label="Công cụ hỗ trợ tham quan">
+        <div class="hud-search-wrap" role="search">
+          <input
+            type="search"
+            id="hud-search-input"
+            class="hud-search-input"
+            placeholder="Tìm hiện vật, sự kiện, nhân vật... [F]"
+            aria-label="Tìm kiếm nội dung bảo tàng"
+            autocomplete="off"
+          />
+          <button type="button" id="hud-search-btn" class="hud-search-btn" title="Mở tìm kiếm nâng cao (F)">Tìm</button>
+        </div>
+        <button type="button" id="hud-quiz-btn" class="hud-btn hud-btn-gold" title="Khu vực ôn tập & trắc nghiệm kiến thức (Q)">Ôn tập [Q]</button>
         <button type="button" id="hud-narrate-btn" class="hud-btn" title="Nghe thuyết minh giới thiệu khu vực hiện tại">🎙 Thuyết minh</button>
         <button type="button" id="hud-map-btn" class="hud-btn" title="Mở bản đồ bảo tàng (M)">Bản đồ [M]</button>
         <button type="button" id="hud-timeline-btn" class="hud-btn" title="Mở dòng thời gian lịch sử (T)">Dòng thời gian [T]</button>
@@ -303,6 +318,8 @@
       <div class="pause-primary-actions">
         <button type="button" id="pause-resume-btn" class="btn-primary">Tiếp tục tham quan</button>
         <button type="button" id="pause-home-btn" class="btn-secondary">Quay về Sảnh chính</button>
+        <button type="button" id="pause-search-btn" class="btn-secondary">Tìm kiếm nội dung</button>
+        <button type="button" id="pause-quiz-btn" class="btn-secondary">Ôn tập & Trắc nghiệm</button>
       </div>
 
       <div class="pause-section">
@@ -340,8 +357,61 @@
       </div>
 
       <div class="pause-controls-help">
-        <strong>Hướng dẫn phím tắt:</strong> WASD / Mũi tên di chuyển · Chuột xoay góc nhìn · E xem hiện vật · M bản đồ · T dòng thời gian · ESC tạm dừng.
+        <strong>Hướng dẫn phím tắt:</strong> WASD / Mũi tên di chuyển · Chuột xoay góc nhìn · E xem hiện vật · F tìm kiếm · Q trắc nghiệm · M bản đồ · T dòng thời gian · ESC tạm dừng.
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENT SEARCH MODAL (F) -->
+  <!-- ===================================================================== -->
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tìm kiếm nội dung bảo tàng">
+    <div class="modal-panel search-panel">
+      <button type="button" id="search-close-btn" class="modal-close" aria-label="Đóng tìm kiếm">✕</button>
+      <div class="modal-header">
+        <span class="eyebrow">HỆ THỐNG TÌM KIẾM NỘI DUNG BẢO TÀNG</span>
+        <h2>Tra Cứu Hiện Vật, Nhân Vật, Sự Kiện & Địa Danh</h2>
+        <p>Tìm theo từ khóa (hỗ trợ gõ không dấu tiếng Việt), lọc theo 5 giai đoạn lịch sử, xem chi tiết tư liệu hoặc định vị trực tiếp trong không gian 3D.</p>
+      </div>
+
+      <div class="search-input-bar">
+        <input
+          type="text"
+          id="search-modal-input"
+          class="search-modal-input"
+          placeholder="Nhập từ khóa: ví dụ Điện Biên Phủ, Tuyên ngôn Độc lập, Xe tăng 843, Gạc Ma, 1975..."
+          autocomplete="off"
+        />
+        <button type="button" id="search-clear-btn" class="search-clear-btn hidden" title="Xóa từ khóa">✕</button>
+      </div>
+
+      <div class="search-suggestions-row">
+        <span class="search-row-label">Gợi ý từ khóa:</span>
+        <div id="search-suggestions" class="search-suggestions"></div>
+      </div>
+
+      <div class="search-filters-block">
+        <div id="search-zone-filters" class="timeline-filters"></div>
+        <div id="search-type-filters" class="search-type-filters"></div>
+      </div>
+
+      <div id="search-results-meta" class="search-results-meta"></div>
+      <div id="search-results-list" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LEARNING & HISTORICAL QUIZ MODAL (Q) -->
+  <!-- ===================================================================== -->
+  <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Ôn tập và trắc nghiệm lịch sử">
+    <div class="modal-panel quiz-panel">
+      <button type="button" id="quiz-close-btn" class="modal-close" aria-label="Đóng khu vực ôn tập">✕</button>
+      <div class="modal-header">
+        <span class="eyebrow">KHU VỰC ÔN TẬP KIẾN THỨC LỊCH SỬ</span>
+        <h2>Trắc Nghiệm Lịch Sử Việt Nam (1945 – Nay)</h2>
+        <p>Hệ thống câu hỏi chọn 1 đáp án và nhiều đáp án dựa trên tư liệu lịch sử xác thực tại 5 khu triển lãm, kèm giải thích và nguồn tư liệu sau mỗi câu.</p>
+      </div>
+      <div id="quiz-body" class="quiz-body"></div>
     </div>
   </div>
 

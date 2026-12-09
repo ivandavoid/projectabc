@@ -1,4 +1,5 @@
-import { ZONE_MAP, getZoneAtPosition } from './config/layout.js';
+import * as THREE from 'three';
+import { ZONE_MAP, PLAYER_EYE_HEIGHT, getZoneAtPosition } from './config/layout.js';
 import { EXHIBIT_MAP } from './data/exhibits.js';
 import { SceneManager } from './engine/SceneManager.js';
 import { TextureFactory } from './engine/TextureFactory.js';
@@ -14,6 +15,8 @@ import { Minimap } from './ui/Minimap.js';
 import { ExhibitModal } from './ui/ExhibitModal.js';
 import { TimelineModal } from './ui/TimelineModal.js';
 import { PauseMenu } from './ui/PauseMenu.js';
+import { QuizModal } from './ui/QuizModal.js';
+import { SearchModal } from './ui/SearchModal.js';
 
 /**
  * Main application coordinator for the 3D Virtual Museum of Modern Vietnamese History (1945 – Present).
@@ -28,6 +31,8 @@ class MuseumApp {
     this.currentZoneId = 'hall';
     this.lastTimestamp = performance.now();
     this.animatedModels = [];
+    this.locateBeacon = null;
+    this.locateBeaconUntil = 0;
 
     this._init();
   }
@@ -65,6 +70,7 @@ class MuseumApp {
       this.animatedModels = animatedModels;
 
       this.interaction = new InteractionSystem(this.sceneManager.camera, interactables);
+      this._createLocateBeacon();
       this._initUI();
       this._initControls();
 
@@ -104,6 +110,8 @@ class MuseumApp {
         onEscape: () => this._handleEscape(),
         onToggleTimeline: () => this._toggleTimeline(),
         onToggleMinimap: () => this._toggleMinimap(),
+        onToggleQuiz: () => this._toggleQuiz(),
+        onToggleSearch: () => this._toggleSearch(),
         onPointerLockChange: (locked) => {
           this.hud.setPointerLockHint(locked, this.controls.isTouchDevice);
         },
@@ -132,6 +140,18 @@ class MuseumApp {
       startBtn.addEventListener('click', () => this._startTour());
     }
 
+    const introQuizBtn = document.getElementById('intro-quiz-btn');
+    if (introQuizBtn) {
+      introQuizBtn.addEventListener('click', async () => {
+        this.hasStarted = true;
+        this.audio.startAmbient();
+        this.hud.hideIntroShowHUD(this.controls.isTouchDevice);
+        this.hud.setPointerLockHint(false, this.controls.isTouchDevice);
+        this.controls.setEnabled(false);
+        this.quizModal.open();
+      });
+    }
+
     // Intro quick-zone preview buttons
     document.querySelectorAll('[data-start-zone]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -141,6 +161,9 @@ class MuseumApp {
     });
 
     // Top HUD buttons
+    const hudQuizBtn = document.getElementById('hud-quiz-btn');
+    if (hudQuizBtn) hudQuizBtn.addEventListener('click', () => this._toggleQuiz());
+
     const hudNarrateBtn = document.getElementById('hud-narrate-btn');
     if (hudNarrateBtn) {
       hudNarrateBtn.addEventListener('click', () => this._toggleZoneNarration());
@@ -178,19 +201,31 @@ class MuseumApp {
 
     this.timelineModal = new TimelineModal({
       onJumpToZone: (zoneId) => this.teleportToZone(zoneId),
-      onInspectExhibit: (exhibitId) => {
-        const ex = EXHIBIT_MAP[exhibitId];
-        if (ex) {
-          this.teleportToZone(ex.zoneId, false).then(() => {
-            this._openExhibit(ex);
-          });
+      onInspectExhibit: (exhibitId) => this._inspectExhibitById(exhibitId),
+    });
+
+    this.quizModal = new QuizModal({
+      onClose: () => this._resumeExploration(),
+      onInspectExhibit: (exhibitId) => this._inspectExhibitById(exhibitId),
+    });
+
+    this.searchModal = new SearchModal({
+      onRequestOpen: (query) => this._openSearch(query),
+      onHudInputFocus: () => {
+        if (document.pointerLockElement) {
+          try { document.exitPointerLock(); } catch (_) {}
         }
       },
+      onClose: () => this._resumeExploration(),
+      onInspectExhibit: (exhibitId) => this._inspectExhibitById(exhibitId),
+      onLocateExhibit: (exhibitId) => this.locateExhibitIn3D(exhibitId),
     });
 
     this.pauseMenu = new PauseMenu(this.audio, {
       onResume: () => this._resumeExploration(),
       onJumpToZone: (zoneId) => this.teleportToZone(zoneId),
+      onOpenSearch: () => this._openSearch(''),
+      onOpenQuiz: () => this._toggleQuiz(),
       onAudioChanged: () => this._syncHudAudioBtn(),
       onQualityChange: (level) => {
         this.sceneManager.applyQuality(level);
@@ -256,7 +291,9 @@ class MuseumApp {
       this.exhibitModal.isOpen ||
       this.timelineModal.isOpen ||
       this.minimap.isExpanded ||
-      this.pauseMenu.isOpen
+      this.pauseMenu.isOpen ||
+      this.quizModal.isOpen ||
+      this.searchModal.isOpen
     );
   }
 
@@ -265,11 +302,48 @@ class MuseumApp {
     if (this.timelineModal.isOpen) this.timelineModal.close();
     if (this.minimap.isExpanded) this.minimap.close();
     if (this.pauseMenu.isOpen) this.pauseMenu.close(false);
+    if (this.quizModal.isOpen) this.quizModal.close();
+    if (this.searchModal.isOpen) this.searchModal.close();
   }
 
   _resumeExploration() {
-    if (!this.hasStarted) return;
+    if (!this.hasStarted || this._isAnyModalOpen()) return;
     this.controls.setEnabled(true);
+  }
+
+  _inspectExhibitById(exhibitId) {
+    const ex = EXHIBIT_MAP[exhibitId];
+    if (!ex) return;
+    this.locateExhibitIn3D(exhibitId, false).then(() => {
+      this._openExhibit(ex);
+    });
+  }
+
+  _toggleQuiz() {
+    if (!this.hasStarted) return;
+    if (this.quizModal.isOpen) {
+      this.quizModal.close();
+    } else {
+      this._closeAllModals();
+      this.controls.setEnabled(false);
+      this.quizModal.open(this.currentZoneId !== 'hall' ? this.currentZoneId : null);
+    }
+  }
+
+  _openSearch(initialQuery = '') {
+    if (!this.hasStarted) return;
+    this._closeAllModals();
+    this.controls.setEnabled(false);
+    this.searchModal.open(initialQuery);
+  }
+
+  _toggleSearch() {
+    if (!this.hasStarted) return;
+    if (this.searchModal.isOpen) {
+      this.searchModal.close();
+    } else {
+      this._openSearch('');
+    }
   }
 
   _handleInteract() {
@@ -322,6 +396,14 @@ class MuseumApp {
       this.exhibitModal.close();
       return;
     }
+    if (this.searchModal.isOpen) {
+      this.searchModal.close();
+      return;
+    }
+    if (this.quizModal.isOpen) {
+      this.quizModal.close();
+      return;
+    }
     if (this.timelineModal.isOpen) {
       this.timelineModal.close();
       this._resumeExploration();
@@ -337,6 +419,132 @@ class MuseumApp {
       return;
     }
     this._openPauseMenu();
+  }
+
+  _createLocateBeacon() {
+    const group = new THREE.Group();
+    const outerGeo = new THREE.RingGeometry(0.95, 1.18, 40);
+    const outerMat = new THREE.MeshBasicMaterial({
+      color: 0xf2c94c,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const outerRing = new THREE.Mesh(outerGeo, outerMat);
+    outerRing.rotation.x = -Math.PI / 2;
+    outerRing.position.y = 0.04;
+    group.add(outerRing);
+
+    const innerGeo = new THREE.RingGeometry(0.55, 0.7, 36);
+    const innerMat = new THREE.MeshBasicMaterial({
+      color: 0xe3b859,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const innerRing = new THREE.Mesh(innerGeo, innerMat);
+    innerRing.rotation.x = -Math.PI / 2;
+    innerRing.position.y = 0.045;
+    group.add(innerRing);
+
+    group.visible = false;
+    group.userData = { outerRing, innerRing, outerMat, innerMat };
+    this.sceneManager.scene.add(group);
+    this.locateBeacon = group;
+  }
+
+  /**
+   * Teleport the visitor directly in front of any exhibit in 3D space,
+   * aim the camera straight at the exhibit, and illuminate a pulsing golden beacon + minimap pin.
+   */
+  async locateExhibitIn3D(exhibitId, resumeAfter = true) {
+    const exhibit = EXHIBIT_MAP[exhibitId];
+    if (!exhibit) return;
+    const zone = ZONE_MAP[exhibit.zoneId];
+    if (!zone) return;
+
+    this.controls.setEnabled(false);
+    this.audio.stopNarration();
+
+    const p = exhibit.placement;
+    const b = zone.bounds;
+    const margin = 1.1;
+
+    // Candidate standing offsets facing the exhibit cleanly without colliding with walls or pedestals
+    const candidates = [];
+    if (exhibit.kind === 'frame') {
+      const rot = p.rotY || 0;
+      const nx = Math.sin(rot);
+      const nz = Math.cos(rot);
+      candidates.push({ x: p.x + nx * 2.85, z: p.z + nz * 2.85 });
+      candidates.push({ x: p.x + nx * 2.25, z: p.z + nz * 2.25 });
+    } else {
+      const rad = Math.max(p.pedestalW || 1.8, p.pedestalD || 1.6) * 0.5 + 2.05;
+      const roomCx = (b.minX + b.maxX) / 2;
+      const roomCz = (b.minZ + b.maxZ) / 2;
+      const baseAngle = Math.atan2(roomCz - p.z, roomCx - p.x);
+      const rot = p.rotY || 0;
+      // Prefer front face of pedestal or angle toward room center
+      candidates.push({ x: p.x + Math.sin(rot) * rad, z: p.z + Math.cos(rot) * rad });
+      candidates.push({ x: p.x + Math.cos(baseAngle) * rad, z: p.z + Math.sin(baseAngle) * rad });
+      for (let k = 0; k < 8; k++) {
+        const ang = (k * Math.PI) / 4;
+        candidates.push({ x: p.x + Math.cos(ang) * rad, z: p.z + Math.sin(ang) * rad });
+      }
+    }
+
+    let standX = zone.spawn.x;
+    let standZ = zone.spawn.z;
+    for (const c of candidates) {
+      if (
+        c.x < b.minX + margin ||
+        c.x > b.maxX - margin ||
+        c.z < b.minZ + margin ||
+        c.z > b.maxZ - margin
+      ) {
+        continue;
+      }
+      const res = this.collision.resolveMovement(c.x, c.z, c.x, c.z);
+      if (Math.hypot(res.x - c.x, res.z - c.z) < 0.08) {
+        standX = c.x;
+        standZ = c.z;
+        break;
+      }
+    }
+
+    const dx = p.x - standX;
+    const dz = p.z - standZ;
+    const horizDist = Math.max(0.5, Math.hypot(dx, dz));
+    const yaw = Math.atan2(-dx, -dz);
+    const targetY = exhibit.kind === 'frame' ? (p.y || 2.4) : ((p.pedestalH || 0.8) + 0.65);
+    const pitch = THREE.MathUtils.clamp(
+      Math.atan2(targetY - PLAYER_EYE_HEIGHT, horizDist),
+      -0.42,
+      0.38
+    );
+
+    await this.hud.runFadeTransition(async () => {
+      this.controls.setPose(standX, standZ, yaw, pitch);
+      this.currentZoneId = zone.id;
+      await this.zoneLoader.activateZone(zone.id);
+      this.hud.updateZone(zone, false);
+      this.audio.playChime(587);
+
+      // Show pulsing 3D beacon & minimap marker
+      if (this.locateBeacon) {
+        const bx = exhibit.kind === 'frame' ? p.x + Math.sin(p.rotY || 0) * 0.45 : p.x;
+        const bz = exhibit.kind === 'frame' ? p.z + Math.cos(p.rotY || 0) * 0.45 : p.z;
+        this.locateBeacon.position.set(bx, 0, bz);
+        this.locateBeacon.visible = true;
+        this.locateBeaconUntil = performance.now() + 10000;
+      }
+      this.minimap.setLocatedExhibit(exhibit, 12000);
+    });
+
+    if (resumeAfter && this.hasStarted && !this._isAnyModalOpen()) {
+      this.controls.setEnabled(true);
+      this.hud.showToast(`Đã định vị: ${exhibit.title} (${zone.roman}) — Nhấn E để xem chi tiết`, 4600);
+    }
   }
 
   async teleportToZone(zoneId, resumeAfter = true) {
@@ -367,6 +575,20 @@ class MuseumApp {
       // Gently animate centerpiece sculptural emblem
       for (const m of this.animatedModels) {
         m.rotation.y += dt * 0.25;
+      }
+
+      // Animate 3D exhibit locate beacon when active
+      if (this.locateBeacon && this.locateBeacon.visible) {
+        if (now > this.locateBeaconUntil) {
+          this.locateBeacon.visible = false;
+        } else {
+          const pulse = 0.5 + 0.5 * Math.sin(now * 0.007);
+          const { outerRing, innerRing, outerMat, innerMat } = this.locateBeacon.userData;
+          outerRing.scale.setScalar(0.95 + pulse * 0.3);
+          outerMat.opacity = 0.9 - pulse * 0.4;
+          innerRing.scale.setScalar(1.0 + (1 - pulse) * 0.16);
+          innerMat.opacity = 0.5 + pulse * 0.35;
+        }
       }
 
       if (this.hasStarted) {
