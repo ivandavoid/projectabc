@@ -1,5 +1,6 @@
 import { ZONES, CORRIDORS } from '../config/layout.js';
 import { EXHIBITS } from '../data/exhibits.js';
+import { LEARNING_KIOSKS } from '../world/ExhibitBuilder.js';
 
 /**
  * Architectural 2D Minimap (compact corner HUD + expandable interactive map modal).
@@ -20,10 +21,10 @@ export class Minimap {
     this.isExpanded = false;
     this.locatedExhibit = null;
     this.locatedUntil = 0;
-    this.worldMinX = -40;
+    this.worldMinX = -76;
     this.worldMaxX = 40;
-    this.worldMinZ = -42;
-    this.worldMaxZ = 14;
+    this.worldMinZ = -64;
+    this.worldMaxZ = 42;
 
     this._buildQuickZoneButtons();
     this._bindEvents();
@@ -192,24 +193,38 @@ export class Minimap {
       ctx.fillStyle = isActive ? '#fff8ea' : '#d5c7ae';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = detailed ? '700 15px "Be Vietnam Pro", sans-serif' : '700 10px "Be Vietnam Pro", sans-serif';
-      ctx.fillText(z.roman, p1.x + rw / 2, p1.y + rh / 2 - (detailed ? 9 : 0));
+      ctx.font = detailed ? '700 12px "Be Vietnam Pro", sans-serif' : '700 7.5px "Be Vietnam Pro", sans-serif';
+      const miniLabel = detailed
+        ? z.roman
+        : z.id === 'diorama_1944'
+          ? '1944'
+          : z.id === 'diorama_1946'
+            ? '1946'
+            : z.id === 'zone4b'
+              ? 'IV-B'
+              : z.roman;
+      ctx.fillText(miniLabel, p1.x + rw / 2, p1.y + rh / 2 - (detailed ? 7 : 0));
 
       if (detailed) {
         ctx.fillStyle = '#c9a455';
-        ctx.font = '500 11px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(z.period, p1.x + rw / 2, p1.y + rh / 2 + 12);
+        ctx.font = '500 9.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(z.period, p1.x + rw / 2, p1.y + rh / 2 + 9);
       }
     }
 
-    // Draw exhibit markers in detailed map
+    // Draw exhibit & physical learning kiosk markers in detailed map
     if (detailed) {
       for (const ex of EXHIBITS) {
         const ep = this._worldToCanvas(ex.placement.x, ex.placement.z, cw, ch);
         ctx.fillStyle = ex.kind === 'model3d' ? '#f2c94c' : 'rgba(244,239,230,0.65)';
         ctx.beginPath();
-        ctx.arc(ep.x, ep.y, ex.kind === 'model3d' ? 3.5 : 2.3, 0, Math.PI * 2);
+        ctx.arc(ep.x, ep.y, ex.kind === 'model3d' ? 3.2 : 2.1, 0, Math.PI * 2);
         ctx.fill();
+      }
+      for (const k of LEARNING_KIOSKS) {
+        const kp = this._worldToCanvas(k.placement.x, k.placement.z, cw, ch);
+        ctx.fillStyle = '#56ccf2';
+        ctx.fillRect(kp.x - 3.5, kp.y - 3.5, 7, 7);
       }
     }
 

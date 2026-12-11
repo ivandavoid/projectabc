@@ -7,6 +7,7 @@ import { CollisionSystem } from './engine/CollisionSystem.js';
 import { ZoneLoader } from './engine/ZoneLoader.js';
 import { ArchitectureBuilder } from './world/ArchitectureBuilder.js';
 import { ExhibitBuilder } from './world/ExhibitBuilder.js';
+import { DioramaBuilder } from './world/DioramaBuilder.js';
 import { ControlsManager } from './interaction/ControlsManager.js';
 import { InteractionSystem } from './interaction/InteractionSystem.js';
 import { AudioManager } from './audio/AudioManager.js';
@@ -31,6 +32,7 @@ class MuseumApp {
     this.currentZoneId = 'hall';
     this.lastTimestamp = performance.now();
     this.animatedModels = [];
+    this.flickerLights = [];
     this.locateBeacon = null;
     this.locateBeaconUntil = 0;
 
@@ -49,16 +51,16 @@ class MuseumApp {
         this.hud.showToast(`Một tư liệu ảnh đang dùng bản dự phòng: ${failedExhibit.title}`);
       });
 
-      this.hud.setLoadingProgress(0.38, 'Xây dựng kiến trúc Sảnh chính & 5 Khu triển lãm...');
+      this.hud.setLoadingProgress(0.38, 'Xây dựng kiến trúc Sảnh chính, 5 Khu triển lãm & Không gian tái hiện...');
       const archBuilder = new ArchitectureBuilder(
         this.sceneManager.scene,
         this.textureFactory,
         this.collision,
         this.zoneLoader
       );
-      const zoneLightsMap = archBuilder.build();
+      const { zoneLightsMap, wallOccluders } = archBuilder.build();
 
-      this.hud.setLoadingProgress(0.62, 'Bố trí hiện vật, tranh tư liệu & mô hình 3D tái dựng...');
+      this.hud.setLoadingProgress(0.62, 'Bố trí hiện vật, tranh tư liệu, mô hình 3D & Kiosk ôn tập...');
       const exhibitBuilder = new ExhibitBuilder(
         this.sceneManager.scene,
         this.textureFactory,
@@ -69,7 +71,25 @@ class MuseumApp {
       const { interactables, animatedModels } = exhibitBuilder.build();
       this.animatedModels = animatedModels;
 
-      this.interaction = new InteractionSystem(this.sceneManager.camera, interactables);
+      this.hud.setLoadingProgress(0.72, 'Dựng hai không gian tái hiện lịch sử 1:1 (1944 & 1946)...');
+      const dioramaBuilder = new DioramaBuilder(
+        this.sceneManager.scene,
+        this.textureFactory,
+        this.collision,
+        zoneLightsMap
+      );
+      const dioramaRes = dioramaBuilder.build([
+        EXHIBIT_MAP.diorama_1944_scene,
+        EXHIBIT_MAP.diorama_1946_scene,
+      ]);
+      this.flickerLights = dioramaRes.flickerLights;
+      const allInteractables = [...interactables, ...dioramaRes.interactables];
+
+      this.interaction = new InteractionSystem(
+        this.sceneManager.camera,
+        allInteractables,
+        wallOccluders
+      );
       this._createLocateBeacon();
       this._initUI();
       this._initControls();
@@ -110,7 +130,6 @@ class MuseumApp {
         onEscape: () => this._handleEscape(),
         onToggleTimeline: () => this._toggleTimeline(),
         onToggleMinimap: () => this._toggleMinimap(),
-        onToggleQuiz: () => this._toggleQuiz(),
         onToggleSearch: () => this._toggleSearch(),
         onPointerLockChange: (locked) => {
           this.hud.setPointerLockHint(locked, this.controls.isTouchDevice);
@@ -123,7 +142,7 @@ class MuseumApp {
         onCanvasClick: (x, y) => {
           const picked = this.interaction.pickAtScreenPoint(x, y, this.canvas);
           if (picked) {
-            this._openExhibit(picked);
+            this._activateTarget(picked);
             return true;
           }
           return false;
@@ -140,18 +159,6 @@ class MuseumApp {
       startBtn.addEventListener('click', () => this._startTour());
     }
 
-    const introQuizBtn = document.getElementById('intro-quiz-btn');
-    if (introQuizBtn) {
-      introQuizBtn.addEventListener('click', async () => {
-        this.hasStarted = true;
-        this.audio.startAmbient();
-        this.hud.hideIntroShowHUD(this.controls.isTouchDevice);
-        this.hud.setPointerLockHint(false, this.controls.isTouchDevice);
-        this.controls.setEnabled(false);
-        this.quizModal.open();
-      });
-    }
-
     // Intro quick-zone preview buttons
     document.querySelectorAll('[data-start-zone]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -160,10 +167,7 @@ class MuseumApp {
       });
     });
 
-    // Top HUD buttons
-    const hudQuizBtn = document.getElementById('hud-quiz-btn');
-    if (hudQuizBtn) hudQuizBtn.addEventListener('click', () => this._toggleQuiz());
-
+    // Top HUD buttons (Learning Center is accessible strictly via physical 3D kiosks + [E])
     const hudNarrateBtn = document.getElementById('hud-narrate-btn');
     if (hudNarrateBtn) {
       hudNarrateBtn.addEventListener('click', () => this._toggleZoneNarration());
@@ -225,7 +229,6 @@ class MuseumApp {
       onResume: () => this._resumeExploration(),
       onJumpToZone: (zoneId) => this.teleportToZone(zoneId),
       onOpenSearch: () => this._openSearch(''),
-      onOpenQuiz: () => this._toggleQuiz(),
       onAudioChanged: () => this._syncHudAudioBtn(),
       onQualityChange: (level) => {
         this.sceneManager.applyQuality(level);
@@ -319,15 +322,33 @@ class MuseumApp {
     });
   }
 
-  _toggleQuiz() {
-    if (!this.hasStarted) return;
-    if (this.quizModal.isOpen) {
-      this.quizModal.close();
-    } else {
-      this._closeAllModals();
-      this.controls.setEnabled(false);
-      this.quizModal.open(this.currentZoneId !== 'hall' ? this.currentZoneId : null);
+  _handleInteract() {
+    if (!this.hasStarted || this._isAnyModalOpen()) return;
+    const target = this.interaction.currentTarget;
+    if (target) {
+      this._activateTarget(target);
     }
+  }
+
+  _activateTarget(target) {
+    if (!target) return;
+    if (target.kind === 'kiosk') {
+      this._openKioskQuiz(target);
+    } else {
+      this._openExhibit(target);
+    }
+  }
+
+  _openKioskQuiz(kiosk) {
+    this._closeAllModals();
+    this.controls.setEnabled(false);
+    this.audio.playChime(660);
+    this.quizModal.openFromKiosk(kiosk);
+  }
+
+  _openExhibit(exhibit) {
+    this.controls.setEnabled(false);
+    this.exhibitModal.open(exhibit);
   }
 
   _openSearch(initialQuery = '') {
@@ -344,19 +365,6 @@ class MuseumApp {
     } else {
       this._openSearch('');
     }
-  }
-
-  _handleInteract() {
-    if (!this.hasStarted || this._isAnyModalOpen()) return;
-    const target = this.interaction.currentExhibit;
-    if (target) {
-      this._openExhibit(target);
-    }
-  }
-
-  _openExhibit(exhibit) {
-    this.controls.setEnabled(false);
-    this.exhibitModal.open(exhibit);
   }
 
   _toggleTimeline() {
@@ -558,6 +566,8 @@ class MuseumApp {
       this.currentZoneId = zone.id;
       await this.zoneLoader.activateZone(zone.id);
       this.hud.updateZone(zone, true);
+      // Update ambient mood slightly when entering 1:1 historical spaces
+      this.audio.setZoneAtmosphere(zone.id);
       this.audio.playChime(440);
     });
 
@@ -575,6 +585,14 @@ class MuseumApp {
       // Gently animate centerpiece sculptural emblem
       for (const m of this.animatedModels) {
         m.rotation.y += dt * 0.25;
+      }
+
+      // Subtle atmospheric firelight / twilight streetlamp flicker inside 1944 & 1946 dioramas
+      for (let i = 0; i < this.flickerLights.length; i++) {
+        const fl = this.flickerLights[i];
+        if (fl.light.visible) {
+          fl.light.intensity = fl.base + Math.sin(now * 0.001 * fl.speed + i * 2.1) * 1.1;
+        }
       }
 
       // Animate 3D exhibit locate beacon when active
@@ -601,6 +619,7 @@ class MuseumApp {
           this.currentZoneId = zone.id;
           this.zoneLoader.activateZone(zone.id);
           this.hud.updateZone(zone, true);
+          this.audio.setZoneAtmosphere(zone.id);
           this.audio.playChime(494);
         }
 

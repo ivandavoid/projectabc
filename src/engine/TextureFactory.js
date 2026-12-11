@@ -247,6 +247,63 @@ export class TextureFactory {
         ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(size, i); ctx.stroke();
       }
       roughness = 0.3;
+    } else if (style === 'forest_clearing') {
+      // Natural earthy mountain forest floor with fallen leaves & moss for Tran Hung Dao 1944
+      ctx.fillStyle = '#3b3326';
+      ctx.fillRect(0, 0, size, size);
+      bctx.fillStyle = '#909090';
+      bctx.fillRect(0, 0, size, size);
+      let s = 4412;
+      const rnd = () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+      for (let i = 0; i < 1600; i++) {
+        const rx = rnd() * size;
+        const ry = rnd() * size;
+        const r = 2 + rnd() * 7;
+        const pick = i % 5;
+        ctx.fillStyle =
+          pick === 0
+            ? 'rgba(54, 72, 40, 0.45)'
+            : pick === 1
+              ? 'rgba(84, 68, 46, 0.42)'
+              : pick === 2
+                ? 'rgba(98, 76, 44, 0.36)'
+                : 'rgba(34, 28, 20, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, r, r * 0.55, rnd() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+        bctx.fillStyle = i % 2 === 0 ? '#a8a8a8' : '#6e6e6e';
+        bctx.fillRect(rx, ry, 4, 4);
+      }
+      roughness = 0.92;
+      metalness = 0.0;
+    } else if (style === 'hanoi_street_1946') {
+      // Aged 1946 Hanoi Old Quarter cobblestone & weathered asphalt street surface
+      ctx.fillStyle = '#363432';
+      ctx.fillRect(0, 0, size, size);
+      bctx.fillStyle = '#929292';
+      bctx.fillRect(0, 0, size, size);
+      const step = 64;
+      for (let y = 0; y < size; y += step) {
+        const off = ((y / step) % 2) * 32;
+        for (let x = -32; x < size; x += step) {
+          const shade = ((x + y) / 32) % 3 === 0 ? '#3d3a37' : ((x + y) / 32) % 3 === 1 ? '#32302d' : '#433f3b';
+          ctx.fillStyle = shade;
+          ctx.fillRect(x + off + 2, y + 2, step - 4, step - 4);
+          bctx.strokeStyle = '#3b3b3b';
+          bctx.lineWidth = 3;
+          bctx.strokeRect(x + off + 1, y + 1, step - 2, step - 2);
+        }
+      }
+      // Dusty brick rubble flecks & damp sheen variation
+      ctx.fillStyle = 'rgba(138, 92, 68, 0.14)';
+      for (let i = 0; i < 450; i++) {
+        ctx.fillRect((i * 89) % size, (i * 151) % size, 5, 3);
+      }
+      roughness = 0.78;
+      metalness = 0.04;
     } else {
       // Corridor polished dark stone with subtle sheen
       ctx.fillStyle = '#252220';
@@ -510,24 +567,155 @@ export class TextureFactory {
     ctx.fillStyle = '#7a1419';
     ctx.fillRect(60, 146, 260, 4);
 
-    const list = zones.filter((z) => z.id !== 'hall');
+    const list = zones.filter((z) => z.id !== 'hall' && !z.isDiorama && z.id !== 'zone4b');
     list.forEach((z, i) => {
-      const y = 200 + i * 102;
+      const y = 192 + i * 94;
       ctx.fillStyle = z.theme.mapColor;
-      ctx.fillRect(60, y - 24, 14, 72);
+      ctx.fillRect(60, y - 22, 14, 68);
 
       ctx.fillStyle = '#e0bc68';
-      ctx.font = '700 24px "Be Vietnam Pro", "Segoe UI", sans-serif';
+      ctx.font = '700 23px "Be Vietnam Pro", "Segoe UI", sans-serif';
       ctx.fillText(`${z.roman}  (${z.period})`, 92, y + 2);
 
       ctx.fillStyle = '#f4eee2';
-      ctx.font = '600 26px "Be Vietnam Pro", "Segoe UI", sans-serif';
-      ctx.fillText(z.title, 92, y + 38);
+      ctx.font = '600 25px "Be Vietnam Pro", "Segoe UI", sans-serif';
+      ctx.fillText(z.title, 92, y + 35);
     });
 
+    ctx.fillStyle = '#d4af5a';
+    ctx.font = '600 20px "Be Vietnam Pro", "Segoe UI", sans-serif';
+    ctx.fillText('+ Không gian tái hiện 1:1: Rừng Trần Hưng Đạo (1944), 60 Ngày Đêm Hà Nội (1946), Phòng Campuchia.', 60, h - 42);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = this.maxAnisotropy;
+    return tex;
+  }
+
+  /**
+   * Render embossed gold relief texture for the monumental Ho Chi Minh quote in Sảnh chính.
+   * Paired with 3D extruded bevel geometry and dedicated gallery spotlights.
+   */
+  createQuoteMonumentTexture() {
+    const w = 2048;
+    const h = 420;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#420a0d');
+    grad.addColorStop(0.5, '#641015');
+    grad.addColorStop(1, '#34070a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle radial spotlight glow behind lettering
+    const rad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w * 0.45);
+    rad.addColorStop(0, 'rgba(242, 201, 76, 0.22)');
+    rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Engraved double bronze borders
+    ctx.strokeStyle = '#e5bd60';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(18, 18, w - 36, h - 36);
+    ctx.strokeStyle = 'rgba(229, 189, 96, 0.48)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(34, 34, w - 68, h - 68);
+
+    // Raised 3D gold embossing effect (drop shadow + beveled metallic fill)
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const quote = '“KHÔNG CÓ GÌ QUÝ HƠN ĐỘC LẬP TỰ DO”';
+    ctx.font = '700 84px "Playfair Display", Georgia, serif';
+
+    // Deep relief extrusion shadow layers
+    for (let d = 7; d >= 1; d--) {
+      ctx.fillStyle = d > 3 ? '#260708' : '#7b5518';
+      ctx.fillText(quote, w / 2 + d, 168 + d);
+    }
+    const goldGrad = ctx.createLinearGradient(0, 110, 0, 225);
+    goldGrad.addColorStop(0, '#fff4cc');
+    goldGrad.addColorStop(0.45, '#f2c94c');
+    goldGrad.addColorStop(1, '#b8862b');
+    ctx.fillStyle = goldGrad;
+    ctx.fillText(quote, w / 2, 168);
+
+    // Decorative gold divider under motto
+    ctx.fillStyle = '#e5bd60';
+    ctx.fillRect(w / 2 - 210, 248, 420, 3);
+
+    // Attribution: — HỒ CHÍ MINH
+    const author = '— HỒ CHÍ MINH';
+    ctx.font = '700 48px "Be Vietnam Pro", "Segoe UI", sans-serif';
+    for (let d = 4; d >= 1; d--) {
+      ctx.fillStyle = '#240708';
+      ctx.fillText(author, w / 2 + d, 318 + d);
+    }
+    ctx.fillStyle = '#f8e6b4';
+    ctx.fillText(author, w / 2, 318);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = this.maxAnisotropy;
+    return tex;
+  }
+
+  /**
+   * Render interactive touchscreen UI texture for the physical 3D Learning Center Kiosks.
+   */
+  createKioskScreenTexture(kioskCfg) {
+    const w = 768;
+    const h = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#141922');
+    grad.addColorStop(1, '#0d1118');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Crisp gold-crimson UI border
+    ctx.strokeStyle = '#e2b656';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(14, 14, w - 28, h - 28);
+
+    // Header bar
+    ctx.fillStyle = '#7a1419';
+    ctx.fillRect(26, 26, w - 52, 74);
+    ctx.fillStyle = '#f5d47a';
+    ctx.font = '700 26px "Be Vietnam Pro", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('TRẠM ÔN TẬP & TRẮC NGHIỆM KIẾN THỨC', w / 2, 72);
+
+    // Zone emblem & title
+    ctx.fillStyle = '#e5bd60';
+    ctx.font = '700 28px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(kioskCfg.badge, w / 2, 160);
+
+    ctx.fillStyle = '#f8f2e6';
+    ctx.font = '700 36px "Playfair Display", Georgia, serif';
+    this._drawWrappedText(ctx, kioskCfg.title, w / 2, 224, w - 110, 44, 2);
+
     ctx.fillStyle = '#c8bca6';
-    ctx.font = '400 21px "Be Vietnam Pro", "Segoe UI", sans-serif';
-    ctx.fillText('Lộ trình khuyến nghị: Rẽ trái từ Sảnh chính vào Khu I và đi liên hoàn qua các hành lang.', 60, h - 46);
+    ctx.font = '400 22px "Be Vietnam Pro", sans-serif';
+    this._drawWrappedText(ctx, kioskCfg.subtitle, w / 2, 326, w - 120, 32, 2);
+
+    // Interactive prompt button visual on screen
+    ctx.fillStyle = '#8d1a20';
+    ctx.fillRect(w / 2 - 220, h - 98, 440, 56);
+    ctx.strokeStyle = '#f2c94c';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(w / 2 - 220, h - 98, 440, 56);
+    ctx.fillStyle = '#fff8e6';
+    ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('NHẤN [E] ĐỂ MỞ BÀI TRẮC NGHIỆM', w / 2, h - 62);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;

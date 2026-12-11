@@ -93,9 +93,6 @@
         <button type="button" id="intro-start-btn" class="btn-primary btn-lg">
           Bắt đầu tham quan từ Sảnh chính
         </button>
-        <button type="button" id="intro-quiz-btn" class="btn-secondary btn-lg">
-          Ôn tập & Trắc nghiệm Kiến thức
-        </button>
       </div>
     </div>
   </section>
@@ -124,7 +121,6 @@
           />
           <button type="button" id="hud-search-btn" class="hud-search-btn" title="Mở tìm kiếm nâng cao (F)">Tìm</button>
         </div>
-        <button type="button" id="hud-quiz-btn" class="hud-btn hud-btn-gold" title="Khu vực ôn tập & trắc nghiệm kiến thức (Q)">Ôn tập [Q]</button>
         <button type="button" id="hud-narrate-btn" class="hud-btn" title="Nghe thuyết minh giới thiệu khu vực hiện tại">🎙 Thuyết minh</button>
         <button type="button" id="hud-map-btn" class="hud-btn" title="Mở bản đồ bảo tàng (M)">Bản đồ [M]</button>
         <button type="button" id="hud-timeline-btn" class="hud-btn" title="Mở dòng thời gian lịch sử (T)">Dòng thời gian [T]</button>
@@ -205,6 +201,7 @@
           <div class="stage-toolbar">
             <span id="stage-hint" class="stage-hint">Cuộn hoặc bấm nút để phóng to</span>
             <div class="stage-controls">
+              <button type="button" id="stage-toggle-ref" class="tool-btn hidden" title="Chuyển giữa mô hình 3D và ảnh tư liệu tham khảo">🖼 Ảnh tư liệu</button>
               <button type="button" id="stage-zoom-out" class="tool-btn" title="Thu nhỏ">−</button>
               <button type="button" id="stage-zoom-in" class="tool-btn" title="Phóng to">+</button>
               <button type="button" id="stage-reset" class="tool-btn" title="Đặt lại góc nhìn">1:1</button>
@@ -226,6 +223,14 @@
             <div>
               <dt>Niên đại</dt>
               <dd id="exhibit-date"></dd>
+            </div>
+            <div id="exhibit-person-row" class="hidden">
+              <dt id="exhibit-person-label">Nhân vật liên quan</dt>
+              <dd id="exhibit-person-val"></dd>
+            </div>
+            <div id="exhibit-unit-row" class="hidden">
+              <dt id="exhibit-unit-label">Đơn vị / Nguồn gốc</dt>
+              <dd id="exhibit-unit-val"></dd>
             </div>
             <div>
               <dt>Nguồn gốc & Lưu trữ</dt>
@@ -253,7 +258,10 @@
           <div class="exhibit-narration-box">
             <div class="narration-head">
               <h3>Thuyết minh bảo tàng</h3>
-              <button type="button" id="exhibit-speak-btn" class="btn-secondary btn-sm">▶ Nghe thuyết minh</button>
+              <div class="narration-btn-group">
+                <button type="button" id="exhibit-music-btn" class="btn-secondary btn-sm hidden">🎺 Nghe Tiến quân ca</button>
+                <button type="button" id="exhibit-speak-btn" class="btn-secondary btn-sm">▶ Nghe thuyết minh</button>
+              </div>
             </div>
             <p id="exhibit-narration-text"></p>
           </div>
@@ -284,6 +292,7 @@
         <span><i class="legend-dot player"></i> Vị trí hiện tại</span>
         <span><i class="legend-dot model"></i> Mô hình 3D tái dựng</span>
         <span><i class="legend-dot frame"></i> Tư liệu ảnh / Văn bản / Bản đồ</span>
+        <span><i class="legend-dot kiosk"></i> Kiosk Ôn tập [E]</span>
       </div>
       <div id="map-zone-buttons" class="map-zone-buttons"></div>
     </div>
@@ -319,7 +328,6 @@
         <button type="button" id="pause-resume-btn" class="btn-primary">Tiếp tục tham quan</button>
         <button type="button" id="pause-home-btn" class="btn-secondary">Quay về Sảnh chính</button>
         <button type="button" id="pause-search-btn" class="btn-secondary">Tìm kiếm nội dung</button>
-        <button type="button" id="pause-quiz-btn" class="btn-secondary">Ôn tập & Trắc nghiệm</button>
       </div>
 
       <div class="pause-section">
@@ -357,7 +365,7 @@
       </div>
 
       <div class="pause-controls-help">
-        <strong>Hướng dẫn phím tắt:</strong> WASD / Mũi tên di chuyển · Chuột xoay góc nhìn · E xem hiện vật · F tìm kiếm · Q trắc nghiệm · M bản đồ · T dòng thời gian · ESC tạm dừng.
+        <strong>Hướng dẫn phím tắt:</strong> WASD / Mũi tên di chuyển · Chuột xoay góc nhìn · E tương tác hiện vật &amp; Kiosk ôn tập · F tìm kiếm · M bản đồ · T dòng thời gian · ESC tạm dừng.
       </div>
     </div>
   </div>

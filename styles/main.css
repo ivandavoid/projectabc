@@ -1570,6 +1570,40 @@ button {
   gap: 16px;
 }
 
+.quiz-kiosk-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 15px;
+  background: rgba(122, 20, 25, 0.28);
+  border: 1px solid var(--bronze);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 8px;
+}
+.quiz-kiosk-banner strong {
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+}
+.quiz-kiosk-banner span {
+  color: var(--ivory-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.legend-dot.kiosk {
+  background: #56ccf2;
+  border-radius: 2px;
+}
+.narration-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#exhibit-music-btn.speaking {
+  background: rgba(155, 28, 34, 0.9);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
 .quiz-mode-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

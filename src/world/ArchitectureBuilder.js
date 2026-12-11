@@ -41,6 +41,7 @@ export class ArchitectureBuilder {
     });
 
     this.zoneLightsMap = new Map();
+    this.wallOccluders = [];
   }
 
   build() {
@@ -50,7 +51,10 @@ export class ArchitectureBuilder {
     for (const cor of CORRIDORS) {
       this._buildCorridor(cor);
     }
-    return this.zoneLightsMap;
+    return {
+      zoneLightsMap: this.zoneLightsMap,
+      wallOccluders: this.wallOccluders,
+    };
   }
 
   _buildZone(zone) {
@@ -150,7 +154,7 @@ export class ArchitectureBuilder {
 
     // 4. Special Hall / Zone Architectural Features
     if (zone.id === 'hall') {
-      this._buildMainHallFeatures(group, zone);
+      this._buildMainHallFeatures(group, zone, lights);
     } else {
       this._buildZoneInfoWalls(group, zone);
     }
@@ -195,6 +199,7 @@ export class ArchitectureBuilder {
       mesh.position.set((x1 + x2) / 2, yBottom + sh / 2, (z1 + z2) / 2);
       mesh.receiveShadow = true;
       group.add(mesh);
+      this.wallOccluders.push(mesh);
 
       // Baseboard & crown trim for full-height wall segments
       if (yBottom === 0) {
@@ -286,25 +291,110 @@ export class ArchitectureBuilder {
     group.add(portal);
   }
 
-  _buildMainHallFeatures(group, zone) {
-    // 1. Monumental North Title Banner
+  _buildMainHallFeatures(group, zone, lights) {
+    // 1. Monumental 3D Sculpted Ho Chi Minh Quote Frieze (Top Center North Wall — visible immediately on entry)
+    const quoteGroup = new THREE.Group();
+    quoteGroup.position.set(0, 6.55, -8.76);
+
+    const quoteW = 10.6;
+    const quoteH = 2.05;
+
+    // Stepped obsidian architectural stone plinth
+    const stoneBack = new THREE.Mesh(
+      new THREE.BoxGeometry(quoteW + 0.65, quoteH + 0.48, 0.24),
+      this.sharedDarkTrimMat
+    );
+    stoneBack.position.z = -0.14;
+    quoteGroup.add(stoneBack);
+
+    // Beveled solid gold bronze outer frame
+    const goldFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(quoteW + 0.28, quoteH + 0.24, 0.16),
+      this.sharedBronzeMat
+    );
+    goldFrame.position.z = -0.05;
+    quoteGroup.add(goldFrame);
+
+    // Embossed gold relief plaque with exact quote: “KHÔNG CÓ GÌ QUÝ HƠN ĐỘC LẬP TỰ DO” — HỒ CHÍ MINH
+    const monumentTex = this.textureFactory.createQuoteMonumentTexture();
+    const monumentFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(quoteW, quoteH),
+      new THREE.MeshStandardMaterial({
+        map: monumentTex,
+        roughness: 0.34,
+        metalness: 0.28,
+        emissive: 0x2b1804,
+        emissiveIntensity: 0.35,
+      })
+    );
+    monumentFace.position.z = 0.04;
+    quoteGroup.add(monumentFace);
+
+    // 3D Extruded Gold Stars flanking the ceremonial quote
+    const starShape = new THREE.Shape();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 0.26 : 0.11;
+      const a = (i * Math.PI) / 5 + Math.PI / 2;
+      if (i === 0) starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    starShape.closePath();
+    const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.07, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015 });
+    starGeo.center();
+    const brightGoldMat = new THREE.MeshStandardMaterial({
+      color: 0xf4c842,
+      roughness: 0.22,
+      metalness: 0.85,
+      emissive: 0x4a3208,
+      emissiveIntensity: 0.35,
+    });
+    for (const sx of [-quoteW / 2 - 0.68, quoteW / 2 + 0.68]) {
+      const star = new THREE.Mesh(starGeo, brightGoldMat);
+      star.position.set(sx, 0, 0.06);
+      quoteGroup.add(star);
+    }
+
+    // Overhead brass gallery track + 3 dedicated spotlights illuminating the quote
+    const trackBar = new THREE.Mesh(new THREE.BoxGeometry(quoteW - 0.8, 0.06, 0.08), this.sharedBronzeMat);
+    trackBar.position.set(0, quoteH / 2 + 0.34, 0.72);
+    quoteGroup.add(trackBar);
+
+    for (const lx of [-3.4, 0, 3.4]) {
+      const lampHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.2, 12), this.sharedDarkTrimMat);
+      lampHousing.position.set(lx, quoteH / 2 + 0.24, 0.72);
+      lampHousing.rotation.x = 0.55;
+      quoteGroup.add(lampHousing);
+
+      const spot = new THREE.SpotLight(0xffe6a8, 12, 9.5, Math.PI / 4, 0.55, 1.4);
+      spot.position.set(lx, 7.65, -7.75);
+      const target = new THREE.Object3D();
+      target.position.set(lx * 0.8, 6.45, -8.72);
+      group.add(target);
+      spot.target = target;
+      group.add(spot);
+      if (lights) lights.push(spot);
+    }
+
+    group.add(quoteGroup);
+
+    // 2. Monumental North Title Banner (cleanly framed below the Ho Chi Minh Quote)
     const bannerTex = this.textureFactory.createMainHallBannerTexture();
     const bannerMat = new THREE.MeshStandardMaterial({
       map: bannerTex,
       roughness: 0.42,
       metalness: 0.1,
     });
-    const bannerW = 8.4;
-    const bannerH = 3.5;
+    const bannerW = 7.6;
+    const bannerH = 3.1;
     const banner = new THREE.Mesh(new THREE.PlaneGeometry(bannerW, bannerH), bannerMat);
-    banner.position.set(0, 4.15, -8.84);
+    banner.position.set(0, 3.3, -8.84);
     group.add(banner);
 
     const bannerFrame = new THREE.Mesh(new THREE.BoxGeometry(bannerW + 0.24, bannerH + 0.24, 0.1), this.sharedBronzeMat);
-    bannerFrame.position.set(0, 4.15, -8.9);
+    bannerFrame.position.set(0, 3.3, -8.9);
     group.add(bannerFrame);
 
-    // 2. Right-side 5-Zone Directory Wall Board on North Wall
+    // 3. Right-side Directory Wall Board on North Wall
     const dirTex = this.textureFactory.createDirectoryBoardTexture(ZONES);
     const dirBoard = new THREE.Mesh(
       new THREE.PlaneGeometry(3.1, 2.32),
@@ -317,17 +407,14 @@ export class ArchitectureBuilder {
     dirFrame.position.set(6.2, 2.55, -8.89);
     group.add(dirFrame);
 
-    // 3. South Entrance Wall Quote Plaque
-    const quoteTex = this.textureFactory.createSignTexture(
-      '“KHÔNG CÓ GÌ QUÝ HƠN ĐỘC LẬP, TỰ DO”',
-      'CHỦ TỊCH HỒ CHÍ MINH (17/07/1966)'
-    );
+    // 4. South Entrance Wall Quote Plaque (matching exact text)
+    const quoteTex = this.textureFactory.createQuoteMonumentTexture();
     const quoteMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(6.6, 1.24),
-      new THREE.MeshStandardMaterial({ map: quoteTex, roughness: 0.4 })
+      new THREE.PlaneGeometry(7.8, 1.6),
+      new THREE.MeshStandardMaterial({ map: quoteTex, roughness: 0.36, metalness: 0.2 })
     );
     quoteMesh.rotation.y = Math.PI;
-    quoteMesh.position.set(0, 3.2, 8.85);
+    quoteMesh.position.set(0, 3.4, 8.85);
     group.add(quoteMesh);
 
     // 4. Four Grand Ceremonial Marble & Bronze Columns
@@ -395,6 +482,18 @@ export class ArchitectureBuilder {
       zone4: {
         intro: { x: 18.14, y: 2.35, z: -21.8, rotY: Math.PI / 2 },
         timeline: { x: 18.14, y: 2.35, z: -34.2, rotY: Math.PI / 2 },
+      },
+      zone4b: {
+        intro: { x: 18.14, y: 2.35, z: -53.0, rotY: Math.PI / 2 },
+        timeline: { x: 35.86, y: 2.35, z: -53.0, rotY: -Math.PI / 2 },
+      },
+      diorama_1944: {
+        intro: { x: -33.2, y: 2.35, z: 18.14, rotY: 0 },
+        timeline: { x: -20.8, y: 2.35, z: 18.14, rotY: 0 },
+      },
+      diorama_1946: {
+        intro: { x: -44.14, y: 2.35, z: -20.4, rotY: -Math.PI / 2 },
+        timeline: { x: -44.14, y: 2.35, z: -35.6, rotY: -Math.PI / 2 },
       },
       zone5: {
         intro: { x: 21.4, y: 2.4, z: -9.86, rotY: 0 },
@@ -476,6 +575,7 @@ export class ArchitectureBuilder {
         const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, WALL_THICKNESS), wallMat);
         wall.position.set(cx, h / 2, zWall);
         group.add(wall);
+        this.wallOccluders.push(wall);
         this.collisionSystem.addBox(b.minX, b.maxX, zWall - WALL_THICKNESS / 2, zWall + WALL_THICKNESS / 2, `cor_${cor.id}`);
       }
       // Architectural archway ribs inside corridor
@@ -490,6 +590,7 @@ export class ArchitectureBuilder {
         const wall = new THREE.Mesh(new THREE.BoxGeometry(WALL_THICKNESS, h, d), wallMat);
         wall.position.set(xWall, h / 2, cz);
         group.add(wall);
+        this.wallOccluders.push(wall);
         this.collisionSystem.addBox(xWall - WALL_THICKNESS / 2, xWall + WALL_THICKNESS / 2, b.minZ, b.maxZ, `cor_${cor.id}`);
       }
       for (const rz of [b.minZ + d * 0.33, b.minZ + d * 0.67]) {
