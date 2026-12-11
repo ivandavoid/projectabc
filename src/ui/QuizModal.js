@@ -43,6 +43,7 @@ export class QuizModal {
     this.view = 'lobby'; // 'lobby' | 'active' | 'result'
 
     // Lobby filter state
+    this.lockedKiosk = null; // Physical kiosk context { id, quizZoneId, badge, title }
     this.selectedMode = 'topic'; // 'topic' | 'comprehensive'
     this.selectedZone = 'zone1';
     this.selectedTopic = 'all';
@@ -87,16 +88,27 @@ export class QuizModal {
     }
   }
 
-  open(initialZoneId = null) {
-    if (!this.modal) return;
-    if (initialZoneId && ZONE_INFO_MAP[initialZoneId]) {
-      this.selectedZone = initialZoneId;
+  /**
+   * Open the Learning Center strictly via interaction with a physical 3D Kiosk in the museum.
+   * Scopes the quiz to the kiosk's exhibition zone (or comprehensive 5-era mode for Sảnh chính kiosk).
+   */
+  openFromKiosk(kioskCfg) {
+    if (!this.modal || !kioskCfg) return;
+    this.lockedKiosk = kioskCfg;
+    this.selectedTopic = 'all';
+    this.selectedDifficulty = 'all';
+
+    if (kioskCfg.quizZoneId === 'comprehensive') {
+      this.selectedMode = 'comprehensive';
+      this.selectedZone = 'all';
+    } else if (ZONE_INFO_MAP[kioskCfg.quizZoneId]) {
+      this.selectedMode = 'topic';
+      this.selectedZone = kioskCfg.quizZoneId;
     }
+
     this.isOpen = true;
+    this.view = 'lobby';
     this.modal.classList.remove('hidden');
-    if (this.view !== 'active') {
-      this.view = 'lobby';
-    }
     this._render();
   }
 
@@ -182,49 +194,75 @@ export class QuizModal {
     const wrap = document.createElement('div');
     wrap.className = 'quiz-lobby';
 
-    // Mode Tabs
-    const modeRow = document.createElement('div');
-    modeRow.className = 'quiz-mode-tabs';
+    const isZoneLocked =
+      this.lockedKiosk &&
+      this.lockedKiosk.quizZoneId &&
+      this.lockedKiosk.quizZoneId !== 'comprehensive';
 
-    const topicTab = document.createElement('button');
-    topicTab.type = 'button';
-    topicTab.className = `quiz-mode-tab ${this.selectedMode === 'topic' ? 'active' : ''}`;
-    topicTab.innerHTML = '<strong>Ôn tập theo Giai đoạn & Chủ đề</strong><span>Chọn giai đoạn lịch sử, chủ đề và mức độ câu hỏi</span>';
-    topicTab.addEventListener('click', () => {
-      this.selectedMode = 'topic';
-      this._render();
-    });
+    // Physical Kiosk Context Banner
+    if (this.lockedKiosk) {
+      const banner = document.createElement('div');
+      banner.className = 'quiz-kiosk-banner';
+      const bStrong = document.createElement('strong');
+      bStrong.textContent = `${this.lockedKiosk.badge} — ${this.lockedKiosk.title}`;
+      const bSpan = document.createElement('span');
+      bSpan.textContent = isZoneLocked
+        ? 'Bạn đang sử dụng Trạm Ôn tập vật lý tại khu triển lãm này. Di chuyển tới các khu khác để mở bài trắc nghiệm của khu tương ứng, hoặc tới Trạm Sảnh chính cho Bài kiểm tra Tổng hợp.'
+        : 'Bạn đang sử dụng Trạm Ôn tập Tổng hợp tại Sảnh chính — cho phép làm Bài kiểm tra Tổng hợp cả 5 giai đoạn hoặc chọn ôn tập chuyên sâu từng chủ đề.';
+      banner.appendChild(bStrong);
+      banner.appendChild(bSpan);
+      wrap.appendChild(banner);
+    }
 
-    const compTab = document.createElement('button');
-    compTab.type = 'button';
-    compTab.className = `quiz-mode-tab ${this.selectedMode === 'comprehensive' ? 'active' : ''}`;
-    compTab.innerHTML = '<strong>Bài kiểm tra Tổng hợp (5 Giai đoạn)</strong><span>Đánh giá toàn diện kiến thức lịch sử từ 1945 đến nay</span>';
-    compTab.addEventListener('click', () => {
-      this.selectedMode = 'comprehensive';
-      this._render();
-    });
+    // Mode Tabs (Comprehensive kiosk at Sảnh chính offers both modes; Zone kiosks focus on that zone's quiz)
+    if (!isZoneLocked) {
+      const modeRow = document.createElement('div');
+      modeRow.className = 'quiz-mode-tabs';
 
-    modeRow.appendChild(topicTab);
-    modeRow.appendChild(compTab);
-    wrap.appendChild(modeRow);
+      const topicTab = document.createElement('button');
+      topicTab.type = 'button';
+      topicTab.className = `quiz-mode-tab ${this.selectedMode === 'topic' ? 'active' : ''}`;
+      topicTab.innerHTML = '<strong>Ôn tập theo Giai đoạn & Chủ đề</strong><span>Chọn giai đoạn lịch sử, chủ đề và mức độ câu hỏi</span>';
+      topicTab.addEventListener('click', () => {
+        this.selectedMode = 'topic';
+        this._render();
+      });
+
+      const compTab = document.createElement('button');
+      compTab.type = 'button';
+      compTab.className = `quiz-mode-tab ${this.selectedMode === 'comprehensive' ? 'active' : ''}`;
+      compTab.innerHTML = '<strong>Bài kiểm tra Tổng hợp (5 Giai đoạn)</strong><span>Đánh giá toàn diện kiến thức lịch sử từ 1945 đến nay</span>';
+      compTab.addEventListener('click', () => {
+        this.selectedMode = 'comprehensive';
+        this._render();
+      });
+
+      modeRow.appendChild(topicTab);
+      modeRow.appendChild(compTab);
+      wrap.appendChild(modeRow);
+    }
 
     if (this.selectedMode === 'topic') {
-      // 5 Historical Zones Cards
+      // Zone selector: locked to current kiosk zone when opened from a zone kiosk
       const zoneSection = document.createElement('div');
       zoneSection.className = 'quiz-config-section';
       const zHead = document.createElement('h3');
-      zHead.textContent = '1. Chọn giai đoạn lịch sử';
+      zHead.textContent = isZoneLocked
+        ? 'Giai đoạn lịch sử của Trạm Kiosk hiện tại'
+        : '1. Chọn giai đoạn lịch sử';
       zoneSection.appendChild(zHead);
 
       const zoneGrid = document.createElement('div');
       zoneGrid.className = 'quiz-zone-grid';
 
-      const allZonesOption = [
-        { id: 'all', roman: 'TẤT CẢ', period: '1945–Nay', title: 'Cả 5 giai đoạn lịch sử' },
-        ...QUIZ_ZONES,
-      ];
+      const displayedZones = isZoneLocked
+        ? [ZONE_INFO_MAP[this.lockedKiosk.quizZoneId]]
+        : [
+            { id: 'all', roman: 'TẤT CẢ', period: '1945–Nay', title: 'Cả 5 giai đoạn lịch sử' },
+            ...QUIZ_ZONES,
+          ];
 
-      for (const z of allZonesOption) {
+      for (const z of displayedZones) {
         const count = QUIZ_QUESTIONS.filter((q) => z.id === 'all' || q.zoneId === z.id).length;
         const best = z.id !== 'all' ? this.stats.bestByZone?.[z.id] : null;
         const card = document.createElement('button');
@@ -255,10 +293,12 @@ export class QuizModal {
           card.appendChild(b);
         }
 
-        card.addEventListener('click', () => {
-          this.selectedZone = z.id;
-          this._render();
-        });
+        if (!isZoneLocked) {
+          card.addEventListener('click', () => {
+            this.selectedZone = z.id;
+            this._render();
+          });
+        }
         zoneGrid.appendChild(card);
       }
       zoneSection.appendChild(zoneGrid);
@@ -375,11 +415,12 @@ export class QuizModal {
 
       const countChips = document.createElement('div');
       countChips.className = 'quiz-chip-group';
-      for (const n of [10, 15, 20, 40]) {
+      const totalBank = QUIZ_QUESTIONS.length;
+      for (const n of [10, 15, 20, totalBank]) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `quiz-chip ${this.comprehensiveCount === n ? 'active' : ''}`;
-        btn.textContent = n === 40 ? 'Toàn bộ ngân hàng (40 câu)' : `${n} câu (${n / 5} câu / giai đoạn)`;
+        btn.textContent = n === totalBank ? `Toàn bộ ngân hàng (${totalBank} câu)` : `${n} câu (${n / 5} câu / giai đoạn)`;
         btn.addEventListener('click', () => {
           this.comprehensiveCount = n;
           this._render();

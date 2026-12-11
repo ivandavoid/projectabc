@@ -2,10 +2,84 @@ import * as THREE from 'three';
 import { EXHIBITS } from '../data/exhibits.js';
 import { createArtifactModel } from './ArtifactModels.js';
 
+export const LEARNING_KIOSKS = [
+  {
+    id: 'kiosk_hall',
+    kind: 'kiosk',
+    zoneId: 'hall',
+    quizZoneId: 'comprehensive',
+    badge: 'SẢNH CHÍNH · KIỂM TRA TỔNG HỢP',
+    title: 'Trạm Ôn tập Tổng hợp (5 Giai đoạn)',
+    subtitle: 'Bài kiểm tra tổng hợp kiến thức lịch sử Việt Nam 1945–Nay',
+    placement: { x: -5.2, z: -0.4, rotY: 0.45 },
+  },
+  {
+    id: 'kiosk_zone1',
+    kind: 'kiosk',
+    zoneId: 'zone1',
+    quizZoneId: 'zone1',
+    badge: 'KHU I · 1927 – 9/1945',
+    title: 'Trạm Ôn tập Khu I — Cách mạng tháng Tám',
+    subtitle: 'Đường Kách Mệnh, Tiến quân ca, Tổng khởi nghĩa & Quốc khánh 2/9',
+    placement: { x: -19.6, z: -3.4, rotY: -Math.PI / 2 },
+  },
+  {
+    id: 'kiosk_zone2',
+    kind: 'kiosk',
+    zoneId: 'zone2',
+    quizZoneId: 'zone2',
+    badge: 'KHU II · 1945 – 1954',
+    title: 'Trạm Ôn tập Khu II — Kháng chiến chống Pháp',
+    subtitle: '60 ngày đêm Hà Nội, Biên giới 1950, Điện Biên Phủ & Genève',
+    placement: { x: -19.6, z: -33.8, rotY: -Math.PI / 2 },
+  },
+  {
+    id: 'kiosk_zone3',
+    kind: 'kiosk',
+    zoneId: 'zone3',
+    quizZoneId: 'zone3',
+    badge: 'KHU III · 1954 – 1975',
+    title: 'Trạm Ôn tập Khu III — Kháng chiến chống Mỹ',
+    subtitle: 'Trường Sơn, Tết Mậu Thân 1968, 12 ngày đêm 1972 & 30/4/1975',
+    placement: { x: 8.4, z: -22.2, rotY: -Math.PI / 2 },
+  },
+  {
+    id: 'kiosk_zone4',
+    kind: 'kiosk',
+    zoneId: 'zone4',
+    quizZoneId: 'zone4',
+    badge: 'KHU IV · 1975 – 1989',
+    title: 'Trạm Ôn tập Khu IV — Bảo vệ Tổ quốc',
+    subtitle: 'Biên giới Tây Nam, Biên giới phía Bắc, Trường Sa & Gạc Ma',
+    placement: { x: 33.0, z: -19.8, rotY: Math.PI },
+  },
+  {
+    id: 'kiosk_zone4b',
+    kind: 'kiosk',
+    zoneId: 'zone4b',
+    quizZoneId: 'zone4',
+    badge: 'KHU IV-B · 1978 – 1989',
+    title: 'Trạm Ôn tập Nghĩa vụ Quốc tế & Bảo vệ Tổ quốc',
+    subtitle: 'Quân tình nguyện Việt Nam tại Campuchia & bảo vệ biên giới',
+    placement: { x: 20.4, z: -48.2, rotY: Math.PI * 0.25 },
+  },
+  {
+    id: 'kiosk_zone5',
+    kind: 'kiosk',
+    zoneId: 'zone5',
+    quizZoneId: 'zone5',
+    badge: 'KHU V · 1986 – NAY',
+    title: 'Trạm Ôn tập Khu V — Đổi mới & Hội nhập',
+    subtitle: 'Đại hội VI, hội nhập ASEAN/APEC/WTO & Quốc phòng hiện đại',
+    placement: { x: 19.8, z: 5.4, rotY: Math.PI / 2 },
+  },
+];
+
 /**
  * Populates every museum room with:
- * - Wall-mounted framed historical photographs, archival documents, and maps (with bronze frames, glass sheen, and caption plaques)
- * - Pedestal-mounted custom 3D reconstructed artifact models (with optional glass vitrines, caption lecterns, and subtle rotation)
+ * - Wall-mounted framed historical photographs, archival documents, and maps
+ * - Pedestal-mounted custom 3D reconstructed artifact models
+ * - Physical 3D Learning Center Kiosks inside each exhibition hall
  * - Registers raycastable interactable targets, collision boxes, and lazy-loaded artwork textures with ZoneLoader.
  */
 export class ExhibitBuilder {
@@ -57,6 +131,11 @@ export class ExhibitBuilder {
       } else if (exhibit.kind === 'model3d') {
         this._buildModelPedestal(exhibit);
       }
+    }
+
+    // Place physical 3D Learning Center Kiosks inside Sảnh chính and all exhibition zones
+    for (const kiosk of LEARNING_KIOSKS) {
+      this._buildLearningKiosk(kiosk);
     }
 
     // Register all zones' frame textures + lights into ZoneLoader
@@ -233,6 +312,130 @@ export class ExhibitBuilder {
     const effD = Math.abs(pw * Math.sin(rot)) + Math.abs(pd * Math.cos(rot)) + 0.24;
     this.collisionSystem.addCenteredBox(p.x, p.z, effW, effD, `pedestal_${exhibit.id}`);
 
+    this.root.add(group);
+  }
+
+  /**
+   * Build a physical 3D Learning Center Kiosk terminal inside an exhibition hall.
+   * Visitors must walk close to the kiosk, aim at it, and press [E] to launch that zone's quiz.
+   */
+  _buildLearningKiosk(kiosk) {
+    const p = kiosk.placement;
+    const group = new THREE.Group();
+    group.name = `Kiosk_${kiosk.id}`;
+    group.position.set(p.x, 0, p.z);
+    group.rotation.y = p.rotY || 0;
+
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: 0x1a1e24,
+      roughness: 0.36,
+      metalness: 0.65,
+    });
+    const crimsonAccentMat = new THREE.MeshStandardMaterial({
+      color: 0x7c151b,
+      roughness: 0.42,
+      metalness: 0.2,
+    });
+
+    // Weighted stepped stone/bronze floor base
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.1, 0.78), this.goldTrimMat);
+    base.position.y = 0.05;
+    base.receiveShadow = true;
+    group.add(base);
+
+    const lowerPlinth = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.14, 0.66), steelMat);
+    lowerPlinth.position.y = 0.17;
+    group.add(lowerPlinth);
+
+    // Ergonomic kiosk body column
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.02, 0.42), steelMat);
+    body.position.set(0, 0.74, -0.04);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    group.add(body);
+
+    // Crimson & gold vertical front fascia strip
+    const fascia = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.88, 0.03), crimsonAccentMat);
+    fascia.position.set(0, 0.72, 0.18);
+    group.add(fascia);
+
+    const trimLeft = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.96, 0.44), this.goldTrimMat);
+    trimLeft.position.set(-0.29, 0.74, -0.04);
+    group.add(trimLeft);
+    const trimRight = trimLeft.clone();
+    trimRight.position.x = 0.29;
+    group.add(trimRight);
+
+    // Slanted touchscreen console head (angled 38° ergonomically toward standing visitor)
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 1.32, 0.04);
+    headGroup.rotation.x = -0.62;
+
+    const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.62, 0.08), this.goldTrimMat);
+    bezel.castShadow = true;
+    headGroup.add(bezel);
+
+    const innerHousing = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.56, 0.09), steelMat);
+    headGroup.add(innerHousing);
+
+    const screenTex = this.textureFactory.createKioskScreenTexture(kiosk);
+    const screenMat = new THREE.MeshStandardMaterial({
+      map: screenTex,
+      roughness: 0.25,
+      metalness: 0.05,
+      emissive: 0x382d1a,
+      emissiveMap: screenTex,
+      emissiveIntensity: 0.62,
+    });
+    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.52), screenMat);
+    screenPlane.position.z = 0.05;
+    headGroup.add(screenPlane);
+    group.add(headGroup);
+
+    // Overhead tall wayfinding pylon arch + glowing gold "TRẠM ÔN TẬP" crown bar
+    const mastL = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.028, 1.15, 10), this.goldTrimMat);
+    mastL.position.set(-0.42, 1.65, -0.18);
+    group.add(mastL);
+    const mastR = mastL.clone();
+    mastR.position.x = 0.42;
+    group.add(mastR);
+
+    const crownSign = new THREE.Mesh(
+      new THREE.BoxGeometry(0.92, 0.22, 0.07),
+      crimsonAccentMat
+    );
+    crownSign.position.set(0, 2.24, -0.18);
+    group.add(crownSign);
+
+    const crownTextTex = this.textureFactory.createSignTexture('KIOSK ÔN TẬP · [E]');
+    const crownFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.86, 0.17),
+      new THREE.MeshStandardMaterial({
+        map: crownTextTex,
+        emissive: 0x3b2c12,
+        emissiveIntensity: 0.5,
+      })
+    );
+    crownFace.position.set(0, 2.24, -0.14);
+    group.add(crownFace);
+
+    const crownBack = crownFace.clone();
+    crownBack.rotation.y = Math.PI;
+    crownBack.position.z = -0.22;
+    group.add(crownBack);
+
+    // Unified raycast hitbox for [E] and tap interaction
+    const hitBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.04, 2.35, 0.92),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hitBox.position.y = 1.18;
+    hitBox.userData = { kioskId: kiosk.id, target: kiosk, highlightTarget: bezel };
+    group.add(hitBox);
+    this.interactables.push(hitBox);
+
+    // AABB collision so visitor cannot walk through the kiosk
+    this.collisionSystem.addCenteredBox(p.x, p.z, 1.02, 0.88, `kiosk_${kiosk.id}`);
     this.root.add(group);
   }
 }

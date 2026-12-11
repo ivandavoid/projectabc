@@ -1,45 +1,77 @@
 import * as THREE from 'three';
 
 /**
- * Raycast & proximity exhibit targeting system.
- * Highlights the exhibit directly in front of the visitor (within museum viewing range)
- * and supports both reticle-aimed [E]/button interaction and direct pointer clicks.
+ * Raycast & proximity exhibit + physical Learning Kiosk targeting system.
+ * - Enforces line-of-sight wall occlusion so visitors can NEVER interact through walls.
+ * - Enforces strict interaction range (<= 3.6m for physical kiosks, <= 4.8m for exhibits).
+ * - Highlights the aimed exhibit or kiosk and supports both reticle-aimed [E] and direct click/tap.
  */
 export class InteractionSystem {
-  constructor(camera, interactables, maxDistance = 5.4) {
+  constructor(camera, interactables, wallOccluders = [], maxDistance = 4.8) {
     this.camera = camera;
     this.interactables = interactables;
+    this.wallOccluders = wallOccluders;
     this.maxDistance = maxDistance;
+    this.kioskMaxDistance = 3.6;
 
     this.raycaster = new THREE.Raycaster();
-    this.raycaster.far = maxDistance;
+    this.raycaster.far = maxDistance + 1.5;
     this.center = new THREE.Vector2(0, 0);
 
-    this.currentExhibit = null;
+    this.currentTarget = null;
     this.currentHighlightMesh = null;
     this.savedEmissiveHex = 0x000000;
   }
 
-  update() {
-    this.raycaster.setFromCamera(this.center, this.camera);
-    const hits = this.raycaster.intersectObjects(this.interactables, false);
+  /** Backward-compatible getter */
+  get currentExhibit() {
+    return this.currentTarget;
+  }
 
-    let nextExhibit = null;
-    let nextHighlight = null;
+  _resolveRaycastTarget(ndc, extraRange = 0) {
+    this.raycaster.setFromCamera(ndc, this.camera);
 
-    if (hits.length > 0 && hits[0].distance <= this.maxDistance) {
-      const ud = hits[0].object.userData;
-      if (ud && ud.exhibit) {
-        nextExhibit = ud.exhibit;
-        nextHighlight = ud.highlightTarget || null;
+    // 1. Measure nearest solid wall distance along the ray to prevent through-wall interaction
+    let nearestWallDist = Infinity;
+    if (this.wallOccluders && this.wallOccluders.length > 0) {
+      const wallHits = this.raycaster.intersectObjects(this.wallOccluders, false);
+      if (wallHits.length > 0) {
+        nearestWallDist = wallHits[0].distance;
       }
     }
 
-    if (nextExhibit !== this.currentExhibit) {
+    // 2. Raycast against interactable exhibits & physical kiosks
+    const hits = this.raycaster.intersectObjects(this.interactables, false);
+    for (let i = 0; i < hits.length; i++) {
+      const hit = hits[i];
+      // Wall blocks line of sight -> cannot interact through wall
+      if (hit.distance >= nearestWallDist - 0.04) {
+        return null;
+      }
+      const ud = hit.object.userData;
+      const target = ud && (ud.target || ud.exhibit);
+      if (!target) continue;
+
+      const limit =
+        (target.kind === 'kiosk' ? this.kioskMaxDistance : this.maxDistance) + extraRange;
+      if (hit.distance <= limit) {
+        return { target, highlightTarget: ud.highlightTarget || null };
+      }
+      // Since hits are sorted by distance, anything further is also out of range
+      return null;
+    }
+    return null;
+  }
+
+  update() {
+    const resolved = this._resolveRaycastTarget(this.center, 0);
+    const nextTarget = resolved ? resolved.target : null;
+    const nextHighlight = resolved ? resolved.highlightTarget : null;
+
+    if (nextTarget !== this.currentTarget) {
       this._clearHighlight();
-      this.currentExhibit = nextExhibit;
+      this.currentTarget = nextTarget;
       if (nextHighlight && nextHighlight.material && nextHighlight.material.emissive) {
-        // Clone shared gold material on first highlight to avoid lighting every frame at once
         if (!nextHighlight.userData._uniqueMat) {
           nextHighlight.material = nextHighlight.material.clone();
           nextHighlight.userData._uniqueMat = true;
@@ -50,11 +82,12 @@ export class InteractionSystem {
       }
     }
 
-    return this.currentExhibit;
+    return this.currentTarget;
   }
 
   /**
    * Direct click/tap raycast from screen coordinates (used when pointer lock is inactive).
+   * Respects the exact same wall-occlusion and interaction distance bounds.
    */
   pickAtScreenPoint(clientX, clientY, domElement) {
     const rect = domElement.getBoundingClientRect();
@@ -62,12 +95,8 @@ export class InteractionSystem {
       ((clientX - rect.left) / rect.width) * 2 - 1,
       -((clientY - rect.top) / rect.height) * 2 + 1
     );
-    this.raycaster.setFromCamera(ndc, this.camera);
-    const hits = this.raycaster.intersectObjects(this.interactables, false);
-    if (hits.length > 0 && hits[0].distance <= this.maxDistance + 1.4) {
-      return hits[0].object.userData?.exhibit || null;
-    }
-    return null;
+    const resolved = this._resolveRaycastTarget(ndc, 0.35);
+    return resolved ? resolved.target : null;
   }
 
   _clearHighlight() {

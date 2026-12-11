@@ -117,10 +117,6 @@ export class ControlsManager {
         if (this.callbacks.onToggleMinimap) this.callbacks.onToggleMinimap();
         return;
       }
-      if (e.code === 'KeyQ') {
-        if (this.callbacks.onToggleQuiz) this.callbacks.onToggleQuiz();
-        return;
-      }
       if (e.code === 'KeyF' || e.code === 'Slash') {
         e.preventDefault();
         if (this.callbacks.onToggleSearch) this.callbacks.onToggleSearch();

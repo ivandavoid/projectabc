@@ -64,11 +64,14 @@ export class HUDManager {
     if (this.zoneTitle) this.zoneTitle.textContent = zone.title;
 
     const guides = {
-      hall: 'Chỉ dẫn: Rẽ trái (hướng Tây) vào Khu I để bắt đầu hành trình 1945–Nay',
-      zone1: 'Chỉ dẫn: Khám phá hiện vật rồi đi hướng Bắc qua hành lang sang Khu II (1945–1954)',
-      zone2: 'Chỉ dẫn: Đi hướng Đông qua hành lang sang Khu III (1954–1975)',
-      zone3: 'Chỉ dẫn: Đi hướng Đông qua hành lang sang Khu IV (Sau năm 1975)',
-      zone4: 'Chỉ dẫn: Đi hướng Nam qua hành lang sang Khu V (1986–Nay)',
+      hall: 'Chỉ dẫn: Rẽ trái (hướng Tây) vào Khu I · Đến Kiosk Ôn tập nhấn [E] để làm bài tổng hợp',
+      zone1: 'Chỉ dẫn: Hướng Nam vào Rừng Trần Hưng Đạo (1944) · Hướng Bắc sang Khu II (1945–1954)',
+      diorama_1944: 'Không gian tái hiện 1:1 (22/12/1944) · Đi bộ vòng quanh quan sát · Hướng Bắc trở về Khu I',
+      zone2: 'Chỉ dẫn: Hướng Tây vào Hoạt cảnh 60 Ngày Đêm Hà Nội (1946) · Hướng Đông sang Khu III',
+      diorama_1946: 'Không gian phố cổ Hà Nội 1:1 (12/1946) · Đi bộ dọc chiến lũy · Hướng Đông trở về Khu II',
+      zone3: 'Chỉ dẫn: Khám phá Renault Juvaquatre, Xe tăng 843, MiG-21 · Hướng Đông sang Khu IV',
+      zone4: 'Chỉ dẫn: Hướng Bắc vào Phòng Nghĩa vụ Quốc tế Campuchia · Hướng Nam sang Khu V',
+      zone4b: 'Phòng Nghĩa vụ Quốc tế Campuchia (1978–1989) · Hướng Nam trở về Khu IV',
       zone5: 'Chỉ dẫn: Đi hướng Tây qua hành lang để trở về Sảnh chính',
     };
     if (this.zoneGuide) this.zoneGuide.textContent = guides[zone.id] || '';
@@ -85,22 +88,29 @@ export class HUDManager {
     }
   }
 
-  updateInteractionTarget(exhibit) {
-    if (exhibit) {
+  updateInteractionTarget(target) {
+    if (target) {
       if (this.reticle) this.reticle.classList.add('active');
       if (this.promptBox) {
         this.promptBox.classList.remove('hidden');
-        this.promptTitle.textContent = exhibit.title;
-        this.promptSub.textContent = `${exhibit.authenticity} · ${exhibit.date}`;
+        if (target.kind === 'kiosk') {
+          this.promptTitle.textContent = target.title;
+          this.promptSub.textContent = `Trạm ôn tập kiến thức (${target.badge}) · Nhấn E để làm bài trắc nghiệm`;
+        } else {
+          this.promptTitle.textContent = target.title;
+          this.promptSub.textContent = `${target.authenticity} · ${target.date}`;
+        }
       }
       if (this.mobileInteractBtn) {
         this.mobileInteractBtn.classList.add('ready');
+        this.mobileInteractBtn.textContent = target.kind === 'kiosk' ? 'Mở Trạm ôn tập' : 'Xem hiện vật';
       }
     } else {
       if (this.reticle) this.reticle.classList.remove('active');
       if (this.promptBox) this.promptBox.classList.add('hidden');
       if (this.mobileInteractBtn) {
         this.mobileInteractBtn.classList.remove('ready');
+        this.mobileInteractBtn.textContent = 'Xem hiện vật';
       }
     }
   }
