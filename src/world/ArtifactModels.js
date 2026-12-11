@@ -51,6 +51,18 @@ export function createArtifactModel(modelType) {
       return buildCauNhatTanModel();
     case 'tau_ngam_kilo':
       return buildTauNgamKiloModel();
+    case 'canon_ft_pistol':
+      return buildCanonFtAndPistolModel();
+    case 'polpot_compass':
+      return buildPolPotCompassModel();
+    case 'typewriter_341':
+      return buildTypewriter341Model();
+    case 'renault_juvaquatre':
+      return buildRenaultJuvaquatreModel();
+    case 'duong_kach_menh':
+      return buildDuongKachMenhModel();
+    case 'tien_quan_ca':
+      return buildTienQuanCaModel();
     default:
       return buildFallbackSculpture();
   }
@@ -1648,6 +1660,1023 @@ function buildTauNgamKiloModel() {
   propHub.rotation.z = Math.PI / 2;
   propHub.position.set(-1.26, 0.32, 0);
   g.add(propHub);
+
+  return g;
+}
+
+/**
+ * 23. Súng ngắn (hiện vật tĩnh bảo tàng) và Máy ảnh film Canon FT — Trung úy Triệu Xuân Hòa
+ * Tiểu đoàn Trinh sát 47, Phòng Quân báo Mặt trận 479 (2/1978 – 7/1989)
+ */
+function buildCanonFtAndPistolModel() {
+  const g = new THREE.Group();
+
+  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x3b1216, roughness: 0.9, metalness: 0.02 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xc89d47, roughness: 0.28, metalness: 0.82 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8dce0, roughness: 0.22, metalness: 0.88 });
+  const leatherBlackMat = new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: 0.72, metalness: 0.08 });
+  const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x26292e, roughness: 0.42, metalness: 0.72 });
+  const lensGlassMat = new THREE.MeshStandardMaterial({ color: 0x16293d, roughness: 0.08, metalness: 0.4 });
+  const woodGripMat = new THREE.MeshStandardMaterial({ color: 0x5c3620, roughness: 0.62, metalness: 0.06 });
+  const holsterMat = new THREE.MeshStandardMaterial({ color: 0x4b2f1c, roughness: 0.75, metalness: 0.05 });
+
+  // Museum velvet display tray
+  const trayBase = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.045, 0.72), brassMat);
+  trayBase.position.y = 0.0225;
+  g.add(trayBase);
+  const velvet = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.025, 0.66), velvetMat);
+  velvet.position.y = 0.052;
+  g.add(velvet);
+
+  // --- LEFT SIDE: Classic 1966 Canon FT 35mm Film SLR Camera ---
+  const cam = new THREE.Group();
+  cam.position.set(-0.27, 0.065, 0.04);
+  cam.rotation.y = 0.16;
+
+  // Main black leatherette chassis body
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.14), leatherBlackMat);
+  body.position.y = 0.125;
+  body.castShadow = true;
+  cam.add(body);
+
+  // Satin-chrome top & bottom plates (signature Canon FT look)
+  const topPlate = new THREE.Mesh(new THREE.BoxGeometry(0.425, 0.045, 0.146), chromeMat);
+  topPlate.position.y = 0.235;
+  cam.add(topPlate);
+  const botPlate = new THREE.Mesh(new THREE.BoxGeometry(0.425, 0.026, 0.146), chromeMat);
+  botPlate.position.y = 0.015;
+  cam.add(botPlate);
+
+  // Angular pentaprism viewfinder housing + front CANON FT badge
+  const prismShape = new THREE.Shape();
+  prismShape.moveTo(-0.095, 0);
+  prismShape.lineTo(0.095, 0);
+  prismShape.lineTo(0.065, 0.085);
+  prismShape.lineTo(-0.065, 0.085);
+  prismShape.closePath();
+  const prismGeo = new THREE.ExtrudeGeometry(prismShape, { depth: 0.15, bevelEnabled: false });
+  prismGeo.center();
+  const prism = new THREE.Mesh(prismGeo, chromeMat);
+  prism.position.set(0, 0.292, -0.005);
+  cam.add(prism);
+
+  // Crisp CANON FT nameplate texture on front of pentaprism
+  const plateCanvas = document.createElement('canvas');
+  plateCanvas.width = 256;
+  plateCanvas.height = 64;
+  const pctx = plateCanvas.getContext('2d');
+  pctx.fillStyle = '#1c1d20';
+  pctx.fillRect(0, 0, 256, 64);
+  pctx.fillStyle = '#e5e8ec';
+  pctx.font = '700 34px Georgia, serif';
+  pctx.textAlign = 'center';
+  pctx.fillText('Canon FT', 128, 44);
+  const plateTex = new THREE.CanvasTexture(plateCanvas);
+  plateTex.colorSpace = THREE.SRGBColorSpace;
+  const nameplate = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.11, 0.032),
+    new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.35 })
+  );
+  nameplate.position.set(0, 0.285, 0.072);
+  cam.add(nameplate);
+
+  // Canon FL 50mm multi-step detachable lens barrel
+  const mountRing = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.092, 0.032, 28), chromeMat);
+  mountRing.rotation.x = Math.PI / 2;
+  mountRing.position.set(0, 0.135, 0.084);
+  cam.add(mountRing);
+
+  const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.084, 0.125, 28), darkMetalMat);
+  lensBarrel.rotation.x = Math.PI / 2;
+  lensBarrel.position.set(0, 0.135, 0.155);
+  lensBarrel.castShadow = true;
+  cam.add(lensBarrel);
+
+  const focusRing = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.086, 0.026, 28), chromeMat);
+  focusRing.rotation.x = Math.PI / 2;
+  focusRing.position.set(0, 0.135, 0.185);
+  cam.add(focusRing);
+
+  const frontRim = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.082, 0.022, 28), darkMetalMat);
+  frontRim.rotation.x = Math.PI / 2;
+  frontRim.position.set(0, 0.135, 0.222);
+  cam.add(frontRim);
+
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.012, 24), lensGlassMat);
+  glass.rotation.x = Math.PI / 2;
+  glass.position.set(0, 0.135, 0.228);
+  cam.add(glass);
+
+  // Top controls: rewind crank (left), shutter dial + film advance lever (right)
+  const rewindKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.034, 0.036, 18), chromeMat);
+  rewindKnob.position.set(-0.155, 0.275, 0);
+  cam.add(rewindKnob);
+
+  const shutterDial = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.026, 18), darkMetalMat);
+  shutterDial.position.set(0.115, 0.27, 0.01);
+  cam.add(shutterDial);
+
+  const windLever = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.012, 0.022), chromeMat);
+  windLever.position.set(0.165, 0.272, -0.02);
+  windLever.rotation.y = 0.28;
+  cam.add(windLever);
+
+  const shutterBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.028, 14), chromeMat);
+  shutterBtn.position.set(0.16, 0.278, 0.026);
+  cam.add(shutterBtn);
+
+  // Coiled 35mm film canister resting beside camera
+  const filmCan = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.085, 18), brassMat);
+  filmCan.position.set(-0.26, 0.045, 0.16);
+  cam.add(filmCan);
+
+  g.add(cam);
+
+  // --- RIGHT SIDE: Static Historical Sidearm Silhouette on Brass Museum Cradles (non-functional artifact) ---
+  const pistolGroup = new THREE.Group();
+  pistolGroup.position.set(0.28, 0.065, 0.02);
+  pistolGroup.rotation.y = -0.18;
+
+  // Two brass display cradles supporting the static museum piece
+  for (const cx of [-0.12, 0.1]) {
+    const cradlePost = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.12, 10), brassMat);
+    cradlePost.position.set(cx, 0.06, 0);
+    pistolGroup.add(cradlePost);
+    const cradleFork = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.022, 0.055), brassMat);
+    cradleFork.position.set(cx, 0.12, 0);
+    pistolGroup.add(cradleFork);
+  }
+
+  // Static sculpted historical service sidearm profile (solid blued-steel silhouette + wooden grip)
+  const slide = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.056, 0.044), darkMetalMat);
+  slide.position.set(0.0, 0.21, 0);
+  slide.castShadow = true;
+  pistolGroup.add(slide);
+
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.036, 0.042), darkMetalMat);
+  frame.position.set(-0.02, 0.168, 0);
+  pistolGroup.add(frame);
+
+  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.15, 0.048), woodGripMat);
+  grip.position.set(-0.125, 0.105, 0);
+  grip.rotation.z = -0.24;
+  grip.castShadow = true;
+  pistolGroup.add(grip);
+
+  const guard = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 18, Math.PI), darkMetalMat);
+  guard.position.set(-0.02, 0.145, 0);
+  guard.rotation.z = Math.PI;
+  pistolGroup.add(guard);
+
+  // Vintage stitched brown leather holster resting flat behind the cradles
+  const holster = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.048, 0.14), holsterMat);
+  holster.position.set(0.02, 0.026, -0.17);
+  holster.rotation.y = 0.12;
+  pistolGroup.add(holster);
+
+  g.add(pistolGroup);
+  return g;
+}
+
+/**
+ * 24. La bàn thu được từ quân Pol Pot (Người thu được: Đồng chí Nguyễn Minh, 01/05/1978)
+ */
+function buildPolPotCompassModel() {
+  const g = new THREE.Group();
+
+  const walnutMat = new THREE.MeshStandardMaterial({ color: 0x362317, roughness: 0.55, metalness: 0.08 });
+  const oliveMetal = new THREE.MeshStandardMaterial({ color: 0x3b4430, roughness: 0.48, metalness: 0.55 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xc69c47, roughness: 0.3, metalness: 0.82 });
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xeaf4ff,
+    roughness: 0.06,
+    metalness: 0.0,
+    transparent: true,
+    opacity: 0.24,
+  });
+
+  // Angled museum wooden display stand
+  const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.05, 0.62), walnutMat);
+  standBase.position.y = 0.025;
+  g.add(standBase);
+
+  const cradle = new THREE.Group();
+  cradle.position.set(0, 0.18, 0.02);
+  cradle.rotation.x = 0.48; // Tilted toward viewer so compass rose is immediately readable
+
+  // Main folding military lensatic compass lower housing
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.07, 0.42), oliveMetal);
+  body.castShadow = true;
+  cradle.add(body);
+
+  // Milled rotating brass azimuth bezel
+  const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.172, 0.045, 36), brassMat);
+  bezel.position.set(0, 0.048, 0.01);
+  cradle.add(bezel);
+
+  // High-DPI vintage military compass dial CanvasTexture
+  const dc = document.createElement('canvas');
+  dc.width = 512;
+  dc.height = 512;
+  const ctx = dc.getContext('2d');
+  ctx.fillStyle = '#151814';
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = '#d4c89e';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(256, 256, 232, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Degree tick marks around outer ring
+  for (let deg = 0; deg < 360; deg += 5) {
+    const rad = (deg * Math.PI) / 180;
+    const rOuter = 228;
+    const rInner = deg % 30 === 0 ? 196 : deg % 10 === 0 ? 208 : 217;
+    ctx.strokeStyle = deg % 90 === 0 ? '#f2c94c' : '#cfc49e';
+    ctx.lineWidth = deg % 30 === 0 ? 4 : 2;
+    ctx.beginPath();
+    ctx.moveTo(256 + Math.sin(rad) * rInner, 256 - Math.cos(rad) * rInner);
+    ctx.lineTo(256 + Math.sin(rad) * rOuter, 256 - Math.cos(rad) * rOuter);
+    ctx.stroke();
+  }
+
+  // Cardinal labels N / E / S / W
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 48px Georgia, serif';
+  ctx.fillStyle = '#e04f4f';
+  ctx.fillText('N', 256, 98);
+  ctx.fillStyle = '#efe6cb';
+  ctx.fillText('S', 256, 416);
+  ctx.fillText('E', 414, 256);
+  ctx.fillText('W', 98, 256);
+
+  // Subtle compass rose cross
+  ctx.strokeStyle = 'rgba(212, 175, 90, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(256, 136);
+  ctx.lineTo(256, 376);
+  ctx.moveTo(136, 256);
+  ctx.lineTo(376, 256);
+  ctx.stroke();
+
+  const dialTex = new THREE.CanvasTexture(dc);
+  dialTex.colorSpace = THREE.SRGBColorSpace;
+  const dialFace = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.15, 0.15, 0.012, 36),
+    new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.45 })
+  );
+  dialFace.rotation.y = Math.PI / 2;
+  dialFace.position.set(0, 0.068, 0.01);
+  cradle.add(dialFace);
+
+  // Physical 3D magnetic needle (red North tip + ivory South tail + brass center cap)
+  const northNeedle = new THREE.Mesh(
+    new THREE.ConeGeometry(0.018, 0.115, 4),
+    new THREE.MeshStandardMaterial({ color: 0xc93030, roughness: 0.35 })
+  );
+  northNeedle.rotation.x = -Math.PI / 2;
+  northNeedle.position.set(0, 0.08, -0.045);
+  cradle.add(northNeedle);
+
+  const southNeedle = new THREE.Mesh(
+    new THREE.ConeGeometry(0.016, 0.105, 4),
+    new THREE.MeshStandardMaterial({ color: 0xded5be, roughness: 0.4 })
+  );
+  southNeedle.rotation.x = Math.PI / 2;
+  southNeedle.position.set(0, 0.08, 0.06);
+  cradle.add(southNeedle);
+
+  const pivotPin = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.018, 12), brassMat);
+  pivotPin.position.set(0, 0.082, 0.01);
+  cradle.add(pivotPin);
+
+  // Protective glass crystal
+  const crystal = new THREE.Mesh(new THREE.CylinderGeometry(0.154, 0.154, 0.01, 32), glassMat);
+  crystal.position.set(0, 0.09, 0.01);
+  cradle.add(crystal);
+
+  // Open hinged sighting cover lid with vertical sighting wire
+  const lid = new THREE.Group();
+  lid.position.set(0, 0.035, -0.21);
+  lid.rotation.x = -1.25;
+
+  const lidLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.022, 0.34), oliveMetal);
+  lidLeft.position.set(-0.11, 0, -0.17);
+  lid.add(lidLeft);
+  const lidRight = lidLeft.clone();
+  lidRight.position.x = 0.11;
+  lid.add(lidRight);
+  const lidTop = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.022, 0.08), oliveMetal);
+  lidTop.position.set(0, 0, -0.31);
+  lid.add(lidTop);
+  const sightWire = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.24, 6), brassMat);
+  sightWire.rotation.x = Math.PI / 2;
+  sightWire.position.set(0, 0.004, -0.17);
+  lid.add(sightWire);
+  cradle.add(lid);
+
+  // Brass thumb loop at bottom hinge
+  const thumbLoop = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.009, 8, 20), brassMat);
+  thumbLoop.rotation.x = Math.PI / 2;
+  thumbLoop.position.set(0, 0.01, 0.265);
+  cradle.add(thumbLoop);
+
+  g.add(cradle);
+  return g;
+}
+
+/**
+ * 25. Máy đánh chữ cơ Đoàn 341, Quân khu 4 (Nghĩa vụ quốc tế Campuchia, 1979–1989)
+ */
+function buildTypewriter341Model() {
+  const g = new THREE.Group();
+
+  const bodyEnamel = new THREE.MeshStandardMaterial({ color: 0x3b423c, roughness: 0.44, metalness: 0.42 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1d2022, roughness: 0.42, metalness: 0.65 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8dce0, roughness: 0.2, metalness: 0.88 });
+  const keyCapMat = new THREE.MeshStandardMaterial({ color: 0xeae1cf, roughness: 0.45, metalness: 0.06 });
+  const rubberMat = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.85, metalness: 0.05 });
+
+  // Cast iron base chassis
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.12, 0.72), bodyEnamel);
+  base.position.set(0, 0.08, 0.02);
+  base.castShadow = true;
+  g.add(base);
+
+  // Rubber feet
+  for (const sx of [-0.36, 0.36]) {
+    for (const sz of [-0.28, 0.3]) {
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.032, 0.025, 12), rubberMat);
+      foot.position.set(sx, 0.0125, sz);
+      g.add(foot);
+    }
+  }
+
+  // Upper rear hood enclosing ribbon spools & typebar basket
+  const rearHood = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.22, 0.36), bodyEnamel);
+  rearHood.position.set(0, 0.23, -0.15);
+  rearHood.castShadow = true;
+  g.add(rearHood);
+
+  // Side wing cheeks framing the keyboard deck
+  for (const sx of [-0.39, 0.39]) {
+    const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.42), bodyEnamel);
+    cheek.position.set(sx, 0.17, 0.16);
+    g.add(cheek);
+  }
+
+  // Semicircular typebar basket & ribbon guide
+  const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.025, 24, 1, false, 0, Math.PI), darkMetal);
+  basket.position.set(0, 0.26, -0.02);
+  basket.rotation.y = Math.PI;
+  g.add(basket);
+
+  // Carriage & black rubber platen roller
+  const carriageBar = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.075, 0.12), darkMetal);
+  carriageBar.position.set(0, 0.36, -0.2);
+  g.add(carriageBar);
+
+  const platen = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.94, 24), rubberMat);
+  platen.rotation.z = Math.PI / 2;
+  platen.position.set(0, 0.405, -0.2);
+  platen.castShadow = true;
+  g.add(platen);
+
+  // Left & right platen turn knobs
+  for (const sx of [-0.53, 0.53]) {
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.06, 18), darkMetal);
+    knob.rotation.z = Math.PI / 2;
+    knob.position.set(sx, 0.405, -0.2);
+    g.add(knob);
+  }
+
+  // Chrome paper bail bar & carriage return lever
+  const paperBail = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.88, 10), chromeMat);
+  paperBail.rotation.z = Math.PI / 2;
+  paperBail.position.set(0, 0.445, -0.155);
+  g.add(paperBail);
+
+  const retLever = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.018, 0.22), chromeMat);
+  retLever.position.set(-0.43, 0.445, -0.09);
+  retLever.rotation.y = 0.22;
+  g.add(retLever);
+
+  // Vintage typed dispatch paper emerging from platen roller
+  const docC = document.createElement('canvas');
+  docC.width = 512;
+  docC.height = 512;
+  const dctx = docC.getContext('2d');
+  dctx.fillStyle = '#efe4c8';
+  dctx.fillRect(0, 0, 512, 512);
+  dctx.fillStyle = '#242220';
+  dctx.font = '700 26px "Courier New", monospace';
+  dctx.textAlign = 'center';
+  dctx.fillText('ĐOÀN 341 — QUÂN KHU 4', 256, 78);
+  dctx.font = '600 20px "Courier New", monospace';
+  dctx.fillText('NHIỆM VỤ QUỐC TẾ TẠI CAMPUCHIA', 256, 118);
+  dctx.fillText('GIAI ĐOẠN 1979 – 1989', 256, 152);
+  dctx.fillRect(96, 174, 320, 2);
+  dctx.textAlign = 'left';
+  dctx.font = '400 17px "Courier New", monospace';
+  for (let line = 0; line < 7; line++) {
+    dctx.fillStyle = 'rgba(36, 34, 32, 0.65)';
+    dctx.fillRect(58, 212 + line * 32, 360 - (line % 3) * 45, 7);
+  }
+  const docTex = new THREE.CanvasTexture(docC);
+  docTex.colorSpace = THREE.SRGBColorSpace;
+  const paper = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.46, 0.44),
+    new THREE.MeshStandardMaterial({ map: docTex, roughness: 0.88, side: THREE.DoubleSide })
+  );
+  paper.position.set(0, 0.61, -0.25);
+  paper.rotation.x = -0.22;
+  g.add(paper);
+
+  // 4 stepped rows of mechanical round keys + long spacebar
+  const keyGeo = new THREE.CylinderGeometry(0.022, 0.024, 0.018, 12);
+  const rows = [
+    { count: 10, y: 0.215, z: 0.045 },
+    { count: 10, y: 0.19, z: 0.115 },
+    { count: 9, y: 0.165, z: 0.185 },
+    { count: 9, y: 0.142, z: 0.255 },
+  ];
+  for (const r of rows) {
+    const startX = -((r.count - 1) * 0.064) / 2;
+    for (let i = 0; i < r.count; i++) {
+      const k = new THREE.Mesh(keyGeo, keyCapMat);
+      k.position.set(startX + i * 0.064, r.y, r.z);
+      g.add(k);
+    }
+  }
+  const spaceBar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.02, 0.036), darkMetal);
+  spaceBar.position.set(0, 0.125, 0.325);
+  g.add(spaceBar);
+
+  return g;
+}
+
+/**
+ * 26. Mô hình xe ô tô Renault Juvaquatre màu trắng sữa (Tết Mậu Thân, đêm 31/01/1968)
+ * Xe của đồng chí Nguyễn Tấn Miêng chở đội Biệt động 6 tiến công Bộ Tổng tham mưu ngụy.
+ * Tỷ lệ xác minh theo nguyên mẫu Renault Juvaquatre 4 cửa (dài 3,72m × rộng 1,40m × cao 1,52m).
+ */
+function buildRenaultJuvaquatreModel() {
+  const g = new THREE.Group();
+
+  // Authentic cream-white ("màu trắng sữa") enamel per Bảo tàng Lịch sử Quân sự Việt Nam
+  const creamPaint = new THREE.MeshStandardMaterial({ color: 0xeee6d3, roughness: 0.3, metalness: 0.18 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdce0e5, roughness: 0.16, metalness: 0.92 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x1a2833, roughness: 0.12, metalness: 0.65 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: 0.88, metalness: 0.04 });
+  const trimDark = new THREE.MeshStandardMaterial({ color: 0x242322, roughness: 0.55, metalness: 0.35 });
+  const lampGlass = new THREE.MeshStandardMaterial({
+    color: 0xfff6d6,
+    emissive: 0x6b5824,
+    emissiveIntensity: 0.4,
+    roughness: 0.12,
+  });
+  const tailRed = new THREE.MeshStandardMaterial({ color: 0xa81c22, roughness: 0.25, emissive: 0x35080a, emissiveIntensity: 0.3 });
+
+  // Vehicle faces +X, scaled ~0.78:1 for generous museum pedestal showcase (length ~2.88m)
+  // Chassis underside & running boards
+  const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.14, 0.94), trimDark);
+  chassis.position.set(0, 0.28, 0);
+  g.add(chassis);
+
+  for (const sz of [-0.54, 0.54]) {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.16), trimDark);
+    board.position.set(-0.02, 0.24, sz);
+    g.add(board);
+  }
+
+  // Main sculpted lower body + curved fastback rear profile (ExtrudeGeometry side silhouette!)
+  const bodyProfile = new THREE.Shape();
+  bodyProfile.moveTo(-1.32, 0.3);
+  bodyProfile.lineTo(1.26, 0.3);
+  // Upright curved nose & sloping crocodile hood
+  bodyProfile.quadraticCurveTo(1.34, 0.52, 1.24, 0.72);
+  bodyProfile.lineTo(0.56, 0.82);
+  // Sloped windshield & rounded 1938-52 Juvaquatre roof + fastback rear
+  bodyProfile.lineTo(0.32, 1.18);
+  bodyProfile.quadraticCurveTo(-0.18, 1.25, -0.78, 1.14);
+  bodyProfile.quadraticCurveTo(-1.26, 0.95, -1.36, 0.52);
+  bodyProfile.closePath();
+
+  const bodyGeo = new THREE.ExtrudeGeometry(bodyProfile, {
+    depth: 0.96,
+    bevelEnabled: true,
+    bevelThickness: 0.05,
+    bevelSize: 0.04,
+    bevelSegments: 3,
+  });
+  bodyGeo.translate(0, 0, -0.48);
+  const bodyMesh = new THREE.Mesh(bodyGeo, creamPaint);
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  g.add(bodyMesh);
+
+  // Tapered classic narrow engine hood crown
+  const hoodCrown = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.12, 0.62), creamPaint);
+  hoodCrown.position.set(0.88, 0.76, 0);
+  hoodCrown.rotation.z = -0.14;
+  g.add(hoodCrown);
+
+  // Iconic vertical chrome radiator grille bars + Renault diamond badge on front nose (+X)
+  const grilleFrame = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.38, 0.44), chromeMat);
+  grilleFrame.position.set(1.31, 0.52, 0);
+  g.add(grilleFrame);
+
+  for (let gz = -0.18; gz <= 0.18; gz += 0.045) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 0.014), trimDark);
+    slat.position.set(1.32, 0.52, gz);
+    g.add(slat);
+  }
+
+  // Windshield & rear window + 4 side cabin windows (4-door saloon)
+  const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.33, 0.84), glassMat);
+  windshield.position.set(0.45, 0.99, 0);
+  windshield.rotation.z = 0.58;
+  g.add(windshield);
+
+  const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.25, 0.72), glassMat);
+  rearGlass.position.set(-1.02, 0.99, 0);
+  rearGlass.rotation.z = -0.78;
+  g.add(rearGlass);
+
+  for (const sz of [-0.525, 0.525]) {
+    // Front door window
+    const winF = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.26, 0.02), glassMat);
+    winF.position.set(0.08, 0.97, sz);
+    g.add(winF);
+    // Rear door window
+    const winR = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.25, 0.02), glassMat);
+    winR.position.set(-0.46, 0.96, sz);
+    g.add(winR);
+    // Chrome side body beltline trim strip
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.024, 0.025), chromeMat);
+    belt.position.set(-0.02, 0.77, sz + (sz > 0 ? 0.01 : -0.01));
+    g.add(belt);
+    // Chrome door handles
+    for (const hx of [0.22, -0.26]) {
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.016, 0.03), chromeMat);
+      handle.position.set(hx, 0.71, sz + (sz > 0 ? 0.02 : -0.02));
+      g.add(handle);
+    }
+  }
+
+  // Teardrop sculpted fenders (front & rear) + 4 vintage wheels with cream hubcaps & chrome center caps
+  const wheelPositions = [
+    [0.84, 0.24, -0.54],
+    [0.84, 0.24, 0.54],
+    [-0.84, 0.24, -0.54],
+    [-0.84, 0.24, 0.54],
+  ];
+  for (const [wx, wy, wz] of wheelPositions) {
+    // Sculpted arched wheel fender framing the top half of each tire cleanly
+    const fender = new THREE.Mesh(
+      new THREE.TorusGeometry(0.295, 0.068, 12, 24, Math.PI),
+      creamPaint
+    );
+    fender.position.set(wx, wy + 0.01, wz * 0.96);
+    fender.castShadow = true;
+    g.add(fender);
+
+    // Inner dark wheel well backing so fender arch looks solid
+    const well = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.26, 0.26, 0.12, 20),
+      trimDark
+    );
+    well.rotation.x = Math.PI / 2;
+    well.position.set(wx, wy + 0.01, wz * 0.86);
+    g.add(well);
+
+    // Tire
+    const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.14, 24), tireMat);
+    tire.rotation.x = Math.PI / 2;
+    tire.position.set(wx, wy, wz);
+    tire.castShadow = true;
+    g.add(tire);
+
+    // Cream painted rim + chrome center hubcap
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.148, 20), creamPaint);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(wx, wy, wz);
+    g.add(rim);
+
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.16, 16), chromeMat);
+    hub.rotation.x = Math.PI / 2;
+    hub.position.set(wx, wy, wz);
+    g.add(hub);
+  }
+
+  // Twin round vintage headlamps integrated into front fenders (iconic Juvaquatre feature!)
+  for (const sz of [-0.43, 0.43]) {
+    const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.088, 0.16, 18), creamPaint);
+    housing.rotation.z = Math.PI / 2;
+    housing.position.set(1.22, 0.54, sz);
+    g.add(housing);
+
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.076, 0.012, 8, 18), chromeMat);
+    bezel.rotation.y = Math.PI / 2;
+    bezel.position.set(1.3, 0.54, sz);
+    g.add(bezel);
+
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 16), lampGlass);
+    lens.rotation.z = Math.PI / 2;
+    lens.position.set(1.3, 0.54, sz);
+    g.add(lens);
+
+    // Small rear round ruby taillights
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 14), tailRed);
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(-1.35, 0.48, sz * 0.92);
+    g.add(tail);
+  }
+
+  // Chrome front & rear bumpers with vertical overrider guards
+  for (const bx of [1.4, -1.42]) {
+    const bumper = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.075, 1.14), chromeMat);
+    bumper.position.set(bx, 0.28, 0);
+    g.add(bumper);
+    for (const oz of [-0.28, 0.28]) {
+      const guard = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.04), chromeMat);
+      guard.position.set(bx, 0.3, oz);
+      g.add(guard);
+    }
+  }
+
+  return g;
+}
+
+/**
+ * 27. Tác phẩm "Đường Kách Mệnh" của Nguyễn Ái Quốc (Quảng Châu, 1927 — Bảo vật Quốc gia)
+ */
+function buildDuongKachMenhModel() {
+  const g = new THREE.Group();
+
+  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x5c1116, roughness: 0.88, metalness: 0.04 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xc89d47, roughness: 0.28, metalness: 0.82 });
+  const pageMat = new THREE.MeshStandardMaterial({ color: 0xe6d8b8, roughness: 0.82, metalness: 0.02 });
+  const coverBackMat = new THREE.MeshStandardMaterial({ color: 0xd4c196, roughness: 0.85, metalness: 0.02 });
+
+  // Velvet museum base pad
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.04, 0.72), velvetMat);
+  pad.position.y = 0.02;
+  g.add(pad);
+
+  // Brass display easel supporting the book at a crisp readable reading angle
+  const easelBase = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.025, 0.34), brassMat);
+  easelBase.position.set(-0.14, 0.052, 0.02);
+  g.add(easelBase);
+  const easelLip = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.025), brassMat);
+  easelLip.position.set(-0.14, 0.072, 0.175);
+  g.add(easelLip);
+
+  // High-DPI reconstructed 1927 lithograph cover of "ĐƯỜNG KÁCH MỆNH"
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 720;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#dfd0ab';
+  ctx.fillRect(0, 0, 512, 720);
+  // Subtle aged paper fibers & foxing
+  for (let i = 0; i < 400; i++) {
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(130,104,64,0.08)' : 'rgba(92,70,38,0.06)';
+    ctx.fillRect((i * 79) % 512, (i * 113) % 720, 6, 4);
+  }
+  ctx.strokeStyle = '#362718';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(26, 26, 460, 668);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(38, 38, 436, 644);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#241910';
+  ctx.font = '700 44px Georgia, serif';
+  ctx.fillText('ĐƯỜNG', 256, 146);
+  ctx.font = '700 50px Georgia, serif';
+  ctx.fillText('KÁCH MỆNH', 256, 212);
+
+  // Classic horizontal rule + globe/rising sun emblem motif
+  ctx.fillStyle = '#5c2018';
+  ctx.fillRect(110, 248, 292, 3);
+  ctx.strokeStyle = '#362718';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(256, 360, 68, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(256, 360, 34, 68, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(188, 360);
+  ctx.lineTo(324, 360);
+  ctx.stroke();
+
+  ctx.fillStyle = '#241910';
+  ctx.font = '600 24px Georgia, serif';
+  ctx.fillText('NGUYỄN ÁI QUỐC', 256, 495);
+  ctx.font = '400 20px Georgia, serif';
+  ctx.fillText('Bộ Tuyên truyền Hội Liên hiệp', 256, 558);
+  ctx.fillText('các dân tộc bị áp bức ấn hành', 256, 588);
+  ctx.font = '700 24px Georgia, serif';
+  ctx.fillText('1927', 256, 642);
+
+  const coverTex = new THREE.CanvasTexture(c);
+  coverTex.colorSpace = THREE.SRGBColorSpace;
+
+  const bookGroup = new THREE.Group();
+  bookGroup.position.set(-0.14, 0.28, 0.02);
+  bookGroup.rotation.x = -0.34;
+  bookGroup.rotation.y = 0.18;
+
+  // Book block (pages)
+  const pages = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.49, 0.055), pageMat);
+  pages.castShadow = true;
+  bookGroup.add(pages);
+
+  // Front cover with lithograph texture
+  const frontCover = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.356, 0.496),
+    new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.78 })
+  );
+  frontCover.position.z = 0.03;
+  bookGroup.add(frontCover);
+
+  // Stitched left spine
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.498, 0.062), coverBackMat);
+  spine.position.x = -0.176;
+  bookGroup.add(spine);
+  g.add(bookGroup);
+
+  // Companion open-page reading facsimile on right side of display tray
+  const openGroup = new THREE.Group();
+  openGroup.position.set(0.24, 0.07, 0.08);
+  openGroup.rotation.y = -0.22;
+
+  const openC = document.createElement('canvas');
+  openC.width = 512;
+  openC.height = 384;
+  const octx = openC.getContext('2d');
+  octx.fillStyle = '#e8dbb9';
+  octx.fillRect(0, 0, 512, 384);
+  octx.fillStyle = '#c4b187';
+  octx.fillRect(253, 0, 6, 384);
+  octx.fillStyle = '#2d2218';
+  octx.font = '700 20px Georgia, serif';
+  octx.fillText('TƯ CÁCH MỘT NGƯỜI', 24, 52);
+  octx.fillText('KÁCH MỆNH', 58, 78);
+  octx.fillText('KÁCH MỆNH LÀ GÌ?', 284, 52);
+  for (let i = 0; i < 9; i++) {
+    octx.fillStyle = 'rgba(45, 34, 24, 0.58)';
+    octx.fillRect(24, 108 + i * 26, 200 - (i % 3) * 24, 6);
+    octx.fillRect(284, 86 + i * 28, 198 - ((i + 1) % 3) * 22, 6);
+  }
+  const openTex = new THREE.CanvasTexture(openC);
+  openTex.colorSpace = THREE.SRGBColorSpace;
+
+  const openBook = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.032, 0.28), pageMat);
+  openBook.castShadow = true;
+  openGroup.add(openBook);
+  const openTop = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.37, 0.27),
+    new THREE.MeshStandardMaterial({ map: openTex, roughness: 0.85 })
+  );
+  openTop.rotation.x = -Math.PI / 2;
+  openTop.position.y = 0.017;
+  openGroup.add(openTop);
+  g.add(openGroup);
+
+  return g;
+}
+
+/**
+ * 28. Bản nhạc "Tiến quân ca" (Văn Cao, 1944) & Bộ kèn đồng Ban nhạc Giải phóng quân (2/9/1945)
+ */
+function buildTienQuanCaModel() {
+  const g = new THREE.Group();
+
+  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x5c1116, roughness: 0.86, metalness: 0.04 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xdcb04b, roughness: 0.2, metalness: 0.9 });
+  const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.52, metalness: 0.1 });
+  const pearlMat = new THREE.MeshStandardMaterial({ color: 0xf7f2e4, roughness: 0.25, metalness: 0.1 });
+  const drumRedMat = new THREE.MeshStandardMaterial({ color: 0x8d181e, roughness: 0.45, metalness: 0.15 });
+  const drumHeadMat = new THREE.MeshStandardMaterial({ color: 0xede2c6, roughness: 0.72, metalness: 0.02 });
+
+  // Velvet ceremonial base cloth
+  const basePad = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.04, 0.96), velvetMat);
+  basePad.position.y = 0.02;
+  g.add(basePad);
+
+  // --- CENTER: Wooden & Brass Music Stand holding "Tiến quân ca" musical score ---
+  const standBase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.04, 18), brassMat);
+  standBase.position.set(0, 0.06, -0.06);
+  g.add(standBase);
+  const standPole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.56, 12), brassMat);
+  standPole.position.set(0, 0.34, -0.06);
+  g.add(standPole);
+
+  const deskGroup = new THREE.Group();
+  deskGroup.position.set(0, 0.62, -0.02);
+  deskGroup.rotation.x = -0.45;
+
+  const deskBoard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.44, 0.024), darkWoodMat);
+  deskBoard.castShadow = true;
+  deskGroup.add(deskBoard);
+  const deskLip = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.032, 0.045), brassMat);
+  deskLip.position.set(0, -0.21, 0.025);
+  deskGroup.add(deskLip);
+
+  // High-resolution musical score CanvasTexture for Tiến quân ca (Văn Cao, 1944)
+  const sc = document.createElement('canvas');
+  sc.width = 640;
+  sc.height = 480;
+  const sctx = sc.getContext('2d');
+  sctx.fillStyle = '#efe5ca';
+  sctx.fillRect(0, 0, 640, 480);
+  sctx.strokeStyle = '#6b4c24';
+  sctx.lineWidth = 4;
+  sctx.strokeRect(14, 14, 612, 452);
+
+  sctx.textAlign = 'center';
+  sctx.fillStyle = '#1d1610';
+  sctx.font = '700 38px Georgia, serif';
+  sctx.fillText('TIẾN QUÂN CA', 320, 64);
+  sctx.font = 'italic 21px Georgia, serif';
+  sctx.fillText('Nhạc và lời: Văn Cao (11/1944) · Quốc ca Việt Nam', 320, 98);
+
+  // Draw 4 crisp musical staves with notes, barlines, and opening lyrics
+  const lyrics = [
+    'Đoàn quân Việt Nam đi, chung lòng cứu quốc...',
+    'Bước chân dồn vang trên đường gập ghềnh xa...',
+    'Cờ in máu chiến thắng mang hồn nước...',
+    'Súng ngoài xa chen khúc quân hành ca...',
+  ];
+  for (let st = 0; st < 4; st++) {
+    const sy = 140 + st * 80;
+    sctx.strokeStyle = '#33281e';
+    sctx.lineWidth = 1.5;
+    for (let l = 0; l < 5; l++) {
+      sctx.beginPath();
+      sctx.moveTo(42, sy + l * 7);
+      sctx.lineTo(598, sy + l * 7);
+      sctx.stroke();
+    }
+    // Bar lines
+    for (const bx of [42, 225, 412, 598]) {
+      sctx.beginPath();
+      sctx.moveTo(bx, sy);
+      sctx.lineTo(bx, sy + 28);
+      sctx.stroke();
+    }
+    // Stylized musical notes along staff
+    sctx.fillStyle = '#1b140e';
+    for (let n = 0; n < 12; n++) {
+      const nx = 76 + n * 44;
+      const ny = sy + ((n * 7 + st * 5) % 24);
+      sctx.beginPath();
+      sctx.ellipse(nx, ny, 5.5, 4, -0.35, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.fillRect(nx + 4, ny - 22, 1.8, 22);
+    }
+    sctx.textAlign = 'left';
+    sctx.font = 'italic 16px Georgia, serif';
+    sctx.fillStyle = '#3e2d1e';
+    sctx.fillText(lyrics[st], 54, sy + 49);
+  }
+  const scoreTex = new THREE.CanvasTexture(sc);
+  scoreTex.colorSpace = THREE.SRGBColorSpace;
+
+  const sheet = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.56, 0.4),
+    new THREE.MeshStandardMaterial({ map: scoreTex, roughness: 0.78 })
+  );
+  sheet.position.z = 0.015;
+  deskGroup.add(sheet);
+  g.add(deskGroup);
+
+  // --- LEFT: Historical Brass Trumpet / Cornet (LatheGeometry bell + piston valves) ---
+  const trumpet = new THREE.Group();
+  trumpet.position.set(-0.5, 0.16, 0.14);
+  trumpet.rotation.y = 0.42;
+  trumpet.rotation.z = 0.16;
+
+  // Bell profile via LatheGeometry
+  const bellPts = [
+    new THREE.Vector2(0.014, 0),
+    new THREE.Vector2(0.016, 0.12),
+    new THREE.Vector2(0.025, 0.22),
+    new THREE.Vector2(0.048, 0.29),
+    new THREE.Vector2(0.095, 0.34),
+  ];
+  const bellGeo = new THREE.LatheGeometry(bellPts, 24);
+  const bell = new THREE.Mesh(bellGeo, brassMat);
+  bell.rotation.z = -Math.PI / 2;
+  bell.position.x = 0.06;
+  bell.castShadow = true;
+  trumpet.add(bell);
+
+  // Leadpipe & coiled lower tubing loop
+  const pipeTop = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.42, 12), brassMat);
+  pipeTop.rotation.z = Math.PI / 2;
+  pipeTop.position.set(-0.14, 0.025, 0);
+  trumpet.add(pipeTop);
+
+  const pipeBot = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.34, 12), brassMat);
+  pipeBot.rotation.z = Math.PI / 2;
+  pipeBot.position.set(-0.08, -0.045, 0);
+  trumpet.add(pipeBot);
+
+  const bendFront = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.011, 10, 16, Math.PI), brassMat);
+  bendFront.rotation.z = -Math.PI / 2;
+  bendFront.position.set(0.08, -0.01, 0);
+  trumpet.add(bendFront);
+
+  const bendBack = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.011, 10, 16, Math.PI), brassMat);
+  bendBack.rotation.z = Math.PI / 2;
+  bendBack.position.set(-0.24, -0.01, 0);
+  trumpet.add(bendBack);
+
+  // 3 Piston valves with pearl buttons
+  for (const vx of [-0.07, -0.03, 0.01]) {
+    const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 12), brassMat);
+    valve.position.set(vx, 0.005, 0);
+    trumpet.add(valve);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.014, 12), pearlMat);
+    cap.position.set(vx, 0.068, 0);
+    trumpet.add(cap);
+  }
+  // Mouthpiece
+  const mp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.009, 0.055, 14), brassMat);
+  mp.rotation.z = Math.PI / 2;
+  mp.position.set(-0.36, 0.025, 0);
+  trumpet.add(mp);
+
+  // Low stand supporting the trumpet
+  const tStand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.04, 0.13, 12), darkWoodMat);
+  tStand.position.set(-0.5, 0.09, 0.14);
+  g.add(tStand);
+  g.add(trumpet);
+
+  // --- RIGHT FRONT: Brass French Horn (Coiled Military Band Horn) ---
+  const horn = new THREE.Group();
+  horn.position.set(0.48, 0.27, 0.08);
+  horn.rotation.y = -0.45;
+
+  const coilOuter = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.016, 12, 32), brassMat);
+  coilOuter.castShadow = true;
+  horn.add(coilOuter);
+  const coilInner = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.012, 10, 28), brassMat);
+  horn.add(coilInner);
+
+  const hornBell = new THREE.Mesh(bellGeo, brassMat);
+  hornBell.scale.setScalar(1.25);
+  hornBell.position.set(0.14, -0.14, 0.02);
+  hornBell.rotation.z = -2.1;
+  hornBell.castShadow = true;
+  horn.add(hornBell);
+
+  const hStand = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.05, 0.14, 12), darkWoodMat);
+  hStand.position.set(0.48, 0.09, 0.08);
+  g.add(hStand);
+  g.add(horn);
+
+  // --- FRONT RIGHT-CENTER: Ceremonial Marching Snare Drum & Crossed Drumsticks ---
+  const drum = new THREE.Group();
+  drum.position.set(0.0, 0.16, 0.28);
+
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.22, 24), drumRedMat);
+  shell.castShadow = true;
+  drum.add(shell);
+  const topRim = new THREE.Mesh(new THREE.TorusGeometry(0.152, 0.012, 10, 24), brassMat);
+  topRim.rotation.x = Math.PI / 2;
+  topRim.position.y = 0.11;
+  drum.add(topRim);
+  const botRim = topRim.clone();
+  botRim.position.y = -0.11;
+  drum.add(botRim);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.146, 0.146, 0.01, 24), drumHeadMat);
+  head.position.y = 0.11;
+  drum.add(head);
+
+  // Brass tension rods around shell
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.22, 6), brassMat);
+    rod.position.set(Math.cos(a) * 0.156, 0, Math.sin(a) * 0.156);
+    drum.add(rod);
+  }
+  // Crossed wooden drumsticks resting on top drumhead
+  for (const ang of [0.45, -0.45]) {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.005, 0.34, 8), darkWoodMat);
+    stick.rotation.z = Math.PI / 2;
+    stick.rotation.y = ang;
+    stick.position.set(0, 0.125, 0);
+    drum.add(stick);
+  }
+  g.add(drum);
 
   return g;
 }

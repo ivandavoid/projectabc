@@ -298,5 +298,75 @@
     "width": 960,
     "height": 640,
     "bytes": 156996
+  },
+  "z1_duong_kach_menh_1927.jpg": {
+    "wikiTitle": "File:Duong Kach Menh (Original).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duong_Kach_Menh_(Original).jpg",
+    "license": "Public domain",
+    "artist": "Nguyễn Ái Quốc (ấn hành tại Quảng Châu, 1927 · lưu giữ tại Bảo tàng Lịch sử Quốc gia)",
+    "date": "1927",
+    "width": 1280,
+    "height": 960,
+    "bytes": 110384
+  },
+  "z1_tien_quan_ca_sheet.png": {
+    "wikiTitle": "File:S.R. Viet Nam national anthem sheet music.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:S.R._Viet_Nam_national_anthem_sheet_music.png",
+    "license": "Public domain",
+    "artist": "Nhạc sĩ Văn Cao (sáng tác tháng 11/1944)",
+    "date": "1944",
+    "width": 588,
+    "height": 720,
+    "bytes": 71185
+  },
+  "diorama_1944_vnttgpq.jpg": {
+    "wikiTitle": "File:Vo Nguyen Giap, Vietminh forces, 1944.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vo_Nguyen_Giap,_Vietminh_forces,_1944.jpg",
+    "license": "Public domain",
+    "artist": "Ảnh tư liệu lịch sử thành lập Đội Việt Nam Tuyên truyền Giải phóng quân",
+    "date": "22/12/1944",
+    "width": 2655,
+    "height": 1852,
+    "bytes": 615890
+  },
+  "diorama_1946_hanoi.jpg": {
+    "wikiTitle": "File:Cảm tử quân ôm bom ba càng chiến đấu trên đường phố Hà Nội (1946).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A3m_t%E1%BB%AD_qu%C3%A2n_%C3%B4m_bom_ba_c%C3%A0ng_chi%E1%BA%BFn_%C4%91%E1%BA%A5u_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_ph%E1%BB%91_H%C3%A0_N%E1%BB%99i_(1946).jpg",
+    "license": "Public domain",
+    "artist": "Tư liệu lịch sử 60 ngày đêm bảo vệ Thủ đô Hà Nội",
+    "date": "12/1946",
+    "width": 640,
+    "height": 452,
+    "bytes": 98489
+  },
+  "z3_tet_1968_saigon.jpg": {
+    "wikiTitle": "File:A deserted street in Saigon during the Tet fighting.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_deserted_street_in_Saigon_during_the_Tet_fighting.jpg",
+    "license": "Public domain",
+    "artist": "Tư liệu lịch sử Tết Mậu Thân 1968 tại Sài Gòn",
+    "date": "1968",
+    "width": 1339,
+    "height": 1036,
+    "bytes": 211130
+  },
+  "z3_renault_juvaquatre_ref.jpg": {
+    "wikiTitle": "File:Renault Juvaquatre (15905406724).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renault_Juvaquatre_(15905406724).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Wikimedia Commons contributor (Ảnh tham khảo kiểu xe Renault Juvaquatre)",
+    "date": "Tham khảo kiểu dáng cổ điển",
+    "width": 1280,
+    "height": 924,
+    "bytes": 140797
+  },
+  "z4_canon_ft_ref.jpg": {
+    "wikiTitle": "File:Canon FT-QL.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_FT-QL.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Wikimedia Commons contributor (Ảnh tham khảo kiểu máy ảnh Canon FT QL)",
+    "date": "Tham khảo kiểu dáng cổ điển",
+    "width": 1024,
+    "height": 685,
+    "bytes": 290430
   }
 }

@@ -88,7 +88,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rencontre_au_Grand_Op%C3%A9ra_de_Hano%C3%AF_le_17_ao%C3%BBt_1945.jpg',
     image: './assets/images/z1_opera_17_8_1945.jpg',
     aspect: 960 / 583,
-    placement: { x: -22.5, y: 2.35, z: 9.86, rotY: Math.PI, width: 2.9 },
+    placement: { x: -21.6, y: 2.35, z: 9.86, rotY: Math.PI, width: 2.9 },
     description:
       'Chiều ngày 17/8/1945, cuộc mít tinh do Tổng hội viên chức tổ chức tại Quảng trường Nhà hát Lớn Hà Nội đã nhanh chóng biến thành cuộc biểu tình ủng hộ Mặt trận Việt Minh. Cờ đỏ sao vàng được thả xuống từ ban công Nhà hát Lớn, cán bộ Việt Minh diễn thuyết kêu gọi nhân dân đứng lên giành chính quyền.',
     significance:
@@ -109,7 +109,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C3%ADt_tinh_ch%C3%A0o_m%E1%BB%ABng_C%C3%A1ch_m%E1%BA%A1ng_Th%C3%A1ng_T%C3%A1m_n%C4%83m_1945_th%C3%A0nh_c%C3%B4ng_t%E1%BA%A1i_Nh%C3%A0_h%C3%A1t_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i.jpg',
     image: './assets/images/z1_hanoi_19_8_1945.jpg',
     aspect: 960 / 519,
-    placement: { x: -27.5, y: 2.35, z: 9.86, rotY: Math.PI, width: 3.1 },
+    placement: { x: -21.6, y: 2.35, z: -9.86, rotY: 0, width: 3.0 },
     description:
       'Sáng ngày 19/8/1945, hàng chục vạn nhân dân nội, ngoại thành Hà Nội mang cờ đỏ sao vàng, biểu ngữ tập trung trước Nhà hát Lớn rồi chia thành nhiều mũi tiến chiếm Phủ Khâm sai Bắc Bộ (Bắc Bộ Phủ), Tòa Thị chính, Trại Bảo an binh và các công sở trọng yếu.',
     significance:
@@ -298,7 +298,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:L%E1%BB%9Di_k%C3%AAu_g%E1%BB%8Di_to%C3%A0n_qu%E1%BB%91c_kh%C3%A1ng_chi%E1%BA%BFn_c%E1%BB%A7a_Ch%E1%BB%A7_t%E1%BB%8Bch_H%E1%BB%93_Ch%C3%AD_Minh_ng%C3%A0y_19-12-1946.jpg',
     image: './assets/images/z2_loi_keu_goi_1946.jpg',
     aspect: 960 / 746,
-    placement: { x: -35.86, y: 2.38, z: -22.2, rotY: Math.PI / 2, width: 2.6 },
+    placement: { x: -35.86, y: 2.38, z: -21.5, rotY: Math.PI / 2, width: 2.6 },
     description:
       'Trước hành động gây hấn và tối hậu thư ngang ngược của thực dân Pháp tại Hà Nội, ngày 19/12/1946 Chủ tịch Hồ Chí Minh viết Lời kêu gọi Toàn quốc kháng chiến tại làng Vạn Phúc (Hà Đông) với lời hiệu triệu bất hủ: "Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ."',
     significance:
@@ -319,7 +319,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C3%A1o-%C4%91%C3%A0i_L%C3%A1ng,_n%C6%A1i_b%E1%BA%AFn_ph%C3%A1t_ph%C3%A1o-l%E1%BB%87nh_m%E1%BB%9F-%C4%91%E1%BA%A7u_To%C3%A0n-qu%E1%BB%91c_Kh%C3%A1ng-chi%E1%BA%BFn_1946.jpg',
     image: './assets/images/z2_phao_dai_lang_1946.jpg',
     aspect: 960 / 541,
-    placement: { x: -35.86, y: 2.38, z: -28.0, rotY: Math.PI / 2, width: 2.9 },
+    placement: { x: -18.14, y: 2.38, z: -22.2, rotY: -Math.PI / 2, width: 2.9 },
     description:
       'Đúng 20 giờ 03 phút tối 19/12/1946, sau khi điện toàn thành phố Hà Nội vụt tắt, các khẩu pháo cao xạ 75mm tại Pháo đài Láng đã bắn những loạt đạn đầu tiên vào các vị trí quân Pháp trong thành Hà Nội, mở đầu 60 ngày đêm chiến đấu quả cảm "Quyết tử để Tổ quốc quyết sinh" của quân dân Thủ đô.',
     significance:
@@ -718,7 +718,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nh%C3%A0_m%E1%BB%93_Ba_Ch%C3%BAc_-_12814238283.jpg',
     image: './assets/images/z4_ba_chuc_1978.jpg',
     aspect: 960 / 638,
-    placement: { x: 22.0, y: 2.38, z: -37.86, rotY: 0, width: 2.7 },
+    placement: { x: 21.2, y: 2.38, z: -37.86, rotY: 0, width: 2.7 },
     description:
       'Từ tháng 5/1975 đến cuối năm 1978, tập đoàn Khmer Đỏ (Pol Pot – Ieng Sary) liên tục xua quân xâm lấn toàn tuyến biên giới Tây Nam Việt Nam, tàn sát dã man đồng bào vùng biên, điển hình là vụ thảm sát 3.157 thường dân vô tội tại xã Ba Chúc (An Giang) tháng 4/1978.',
     significance:
@@ -728,7 +728,7 @@ export const EXHIBITS = [
   },
   {
     id: 'z4_southwest_map',
-    zoneId: 'zone4',
+    zoneId: 'zone4b',
     kind: 'frame',
     category: 'Bản đồ quân sự lịch sử',
     authenticity: 'Bản đồ diễn biến chiến dịch lịch sử',
@@ -739,7 +739,7 @@ export const EXHIBITS = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vietnamese_invasion_of_Cambodia.png',
     image: './assets/images/z4_southwest_map.png',
     aspect: 960 / 867,
-    placement: { x: 27.0, y: 2.4, z: -37.86, rotY: 0, width: 2.4 },
+    placement: { x: 27.0, y: 2.5, z: -59.86, rotY: 0, width: 2.8 },
     description:
       'Thực hiện quyền tự vệ chính đáng và đáp lời kêu gọi khẩn thiết của Mặt trận Đoàn kết Dân tộc Cứu nước Campuchia, từ cuối tháng 12/1978 quân tình nguyện Việt Nam đã đánh tan lực lượng xâm lược của Khmer Đỏ, phối hợp cùng lực lượng cách mạng Campuchia giải phóng thủ đô Phnom Penh ngày 7/1/1979.',
     significance:
@@ -1099,6 +1099,316 @@ export const EXHIBITS = [
       'Khẳng định bước phát triển nhảy vọt về xây dựng Hải quân nhân dân Việt Nam hiện đại, củng cố sức mạnh răn đe hòa bình và bảo vệ vững chắc chủ quyền biển đảo.',
     narration:
       'Mô hình 3D tái dựng tàu ngầm Kilo 636 số hiệu 182 Hà Nội của Lữ đoàn Tàu ngầm 189 — dấu mốc quan trọng trong tiến trình hiện đại hóa Hải quân nhân dân Việt Nam bảo vệ vững chắc chủ quyền biển đảo.',
+  },
+
+  // =========================================================================
+  // BỔ SUNG HIỆN VẬT LỊCH SỬ CÁCH MẠNG (KHU I)
+  // =========================================================================
+  {
+    id: 'z1_duong_kach_menh_orig',
+    zoneId: 'zone1',
+    kind: 'frame',
+    category: 'Ảnh hiện vật Bảo vật Quốc gia',
+    authenticity: 'Ảnh chụp hiện vật gốc (Bảo vật Quốc gia)',
+    title: 'Ảnh tư liệu ấn phẩm gốc "Đường Kách Mệnh" của Nguyễn Ái Quốc (1927)',
+    date: 'Năm 1927 (Công nhận Bảo vật Quốc gia đợt I năm 2012)',
+    origin: 'Bảo tàng Lịch sử Quốc gia Việt Nam · Lưu trữ Wikimedia Commons',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duong_Kach_Menh_(Original).jpg',
+    image: './assets/images/z1_duong_kach_menh_1927.jpg',
+    aspect: 1280 / 960,
+    placement: { x: -32.4, y: 2.38, z: -9.86, rotY: 0, width: 2.6 },
+    description:
+      'Ảnh chụp ấn bản gốc tác phẩm "Đường Kách Mệnh" do lãnh tụ Nguyễn Ái Quốc biên soạn, Bộ Tuyên truyền của Hội Liên hiệp các dân tộc bị áp bức ở Á Đông in thạch bản tại Quảng Châu (Trung Quốc) năm 1927.',
+    significance:
+      'Văn kiện lý luận nền tảng chuẩn bị trực tiếp về chính trị, tư tưởng và tổ chức cho sự ra đời của Đảng Cộng sản Việt Nam (1930) và thắng lợi của Cách mạng tháng Tám (1945).',
+    narration:
+      'Đây là ảnh tư liệu ấn bản gốc tác phẩm Đường Kách Mệnh do lãnh tụ Nguyễn Ái Quốc xuất bản năm 1927 tại Quảng Châu, được công nhận là Bảo vật Quốc gia và lưu giữ tại Bảo tàng Lịch sử Quốc gia.',
+  },
+  {
+    id: 'model_duong_kach_menh',
+    zoneId: 'zone1',
+    kind: 'model3d',
+    modelType: 'duong_kach_menh',
+    category: 'Ấn phẩm cách mạng tái dựng 3D trong tủ kính',
+    authenticity: 'Mô hình 3D tái dựng minh họa (từ Bảo vật Quốc gia)',
+    title: 'Tác phẩm "Đường Kách Mệnh" của Nguyễn Ái Quốc (Mô hình 3D tái dựng)',
+    date: 'Xuất bản năm 1927 tại Quảng Châu, Trung Quốc',
+    personLabel: 'Tác giả',
+    personValue: 'Lãnh tụ Nguyễn Ái Quốc (Hồ Chí Minh)',
+    unitLabel: 'Đơn vị xuất bản',
+    unitValue: 'Bộ Tuyên truyền Hội Liên hiệp các dân tộc bị áp bức ở Á Đông',
+    origin: 'Tái dựng minh họa từ Bảo vật Quốc gia lưu giữ tại Bảo tàng Lịch sử Quốc gia Việt Nam',
+    license: 'Mô hình 3D tái dựng · Ảnh gốc đính kèm: Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duong_Kach_Menh_(Original).jpg',
+    referenceImage: './assets/images/z1_duong_kach_menh_1927.jpg',
+    referenceCaption: 'Ảnh chụp tư liệu ấn bản gốc Đường Kách Mệnh (1927, Public domain)',
+    placement: { x: -31.8, y: 0, z: -5.4, rotY: 0.55, pedestalW: 1.5, pedestalD: 1.2, pedestalH: 0.92, glassCase: true },
+    description:
+      'Mô hình 3D tái dựng hình dáng ấn phẩm "Đường Kách Mệnh" khổ nhỏ gọn in thạch bản năm 1927 cùng bản trang mở, tập hợp các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện chính trị ở Quảng Châu (1925–1927), truyền bá bí mật về Việt Nam.',
+    significance:
+      'Đặt nền móng tư tưởng cách mạng giải phóng dân tộc theo con đường cách mạng vô sản, nêu rõ tư cách một người cách mạng và lực lượng nòng cốt của cách mạng Việt Nam.',
+    narration:
+      'Mô hình 3D tái dựng cuốn sách Đường Kách Mệnh của lãnh tụ Nguyễn Ái Quốc xuất bản năm 1927 tại Quảng Châu. Tác phẩm có khổ nhỏ gọn để dễ bí mật truyền bá về nước, là văn kiện nền tảng mở đường cho Cách mạng Việt Nam.',
+  },
+  {
+    id: 'model_tien_quan_ca',
+    zoneId: 'zone1',
+    kind: 'model3d',
+    modelType: 'tien_quan_ca',
+    category: 'Tác phẩm âm nhạc & Nhạc cụ quân nhạc tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa',
+    title: 'Bản nhạc "Tiến quân ca" (Văn Cao) & Bộ kèn đồng Ban nhạc Giải phóng quân',
+    date: 'Sáng tác tháng 11/1944 · Cử hành Quốc ca ngày 02/09/1945',
+    personLabel: 'Tác giả / Đơn vị cử hành',
+    personValue: 'Nhạc sĩ Văn Cao · Ban nhạc Giải phóng quân (đ/c Đinh Ngọc Liên phụ trách)',
+    unitLabel: 'Địa điểm lịch sử',
+    unitValue: 'Quốc dân Đại hội Tân Trào (16/8/1945) & Quảng trường Ba Đình (2/9/1945)',
+    origin: 'Tái dựng theo bản nhạc Quốc ca (Văn Cao) và bộ kèn đồng 20 chiếc lưu giữ tại Bảo tàng Lịch sử Quân sự Việt Nam',
+    license: 'Mô hình 3D tái dựng · Bản nhạc & Thu âm QĐNDVN: Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:S.R._Viet_Nam_national_anthem_sheet_music.png',
+    referenceImage: './assets/images/z1_tien_quan_ca_sheet.png',
+    referenceCaption: 'Bản nhạc in chính thức Tiến quân ca — Quốc ca Việt Nam (Public domain)',
+    musicAudio: './assets/audio/tien_quan_ca_pavn.mp3',
+    musicLabel: 'Nghe bản quân nhạc Tiến quân ca',
+    placement: { x: -31.8, y: 0, z: 0.4, rotY: 1.4, pedestalW: 1.9, pedestalD: 1.35, pedestalH: 0.82 },
+    description:
+      'Mô hình 3D tái dựng giá nhạc trưng bày bản nhạc "Tiến quân ca" do nhạc sĩ Văn Cao sáng tác tháng 11/1944 cùng các nhạc cụ quân nhạc lịch sử (kèn trumpet đồng, kèn horn đồng và trống hành quân) gợi nhớ bộ kèn đồng 20 chiếc của Ban nhạc Giải phóng quân đã cử hành Quốc ca trong Lễ Độc lập ngày 2/9/1945.',
+    significance:
+      'Được Quốc dân Đại hội Tân Trào (16/8/1945) và Chủ tịch Hồ Chí Minh lựa chọn làm Quốc ca nước Việt Nam Dân chủ Cộng hòa, trở thành khúc tráng ca hiệu triệu triệu trái tim Việt Nam suốt các cuộc kháng chiến và xây dựng đất nước.',
+    narration:
+      'Bản nhạc Tiến quân ca do nhạc sĩ Văn Cao sáng tác cuối năm 1944 đã được chọn làm Quốc ca nước Việt Nam. Ngày 2 tháng 9 năm 1945, giai điệu hùng tráng này vang lên qua bộ kèn đồng của Ban nhạc Giải phóng quân giữa Quảng trường Ba Đình lịch sử.',
+  },
+
+  // =========================================================================
+  // BỔ SUNG HIỆN VẬT TẾT MẬU THÂN 1968 (KHU III)
+  // =========================================================================
+  {
+    id: 'z3_tet_1968_saigon',
+    zoneId: 'zone3',
+    kind: 'frame',
+    category: 'Ảnh tư liệu lịch sử gốc',
+    authenticity: 'Tư liệu ảnh lịch sử gốc',
+    title: 'Đường phố Sài Gòn trong cuộc Tổng tiến công và nổi dậy Tết Mậu Thân (1968)',
+    date: 'Tháng 01 – 02/1968',
+    origin: 'Sài Gòn · Ảnh tư liệu lịch sử 1968 (Wikimedia Commons)',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_deserted_street_in_Saigon_during_the_Tet_fighting.jpg',
+    image: './assets/images/z3_tet_1968_saigon.jpg',
+    aspect: 1339 / 1036,
+    placement: { x: 9.86, y: 2.4, z: -33.8, rotY: -Math.PI / 2, width: 2.6 },
+    description:
+      'Đêm 30 rạng sáng 31/01/1968 (mùng 1–2 Tết Mậu Thân), quân và dân miền Nam đồng loạt tổng tiến công vào hàng loạt đô thị và cơ quan đầu não tại Sài Gòn như Dinh Độc Lập, Tòa Đại sứ Mỹ, Đài Phát thanh và Bộ Tổng tham mưu quân đội Sài Gòn.',
+    significance:
+      'Đòn tiến công chiến lược tạo bước ngoặt quyết định của cuộc kháng chiến chống Mỹ, làm lung lay ý chí xâm lược của Hoa Kỳ và buộc Mỹ phải chấp nhận đàm phán tại Hội nghị Paris.',
+    narration:
+      'Ảnh tư liệu ghi lại bối cảnh đường phố Sài Gòn trong những ngày Tổng tiến công và nổi dậy Tết Mậu Thân 1968 — bước ngoặt chiến lược buộc Hoa Kỳ phải xuống thang chiến tranh và ngồi vào bàn đàm phán Paris.',
+  },
+  {
+    id: 'model_renault_juvaquatre',
+    zoneId: 'zone3',
+    kind: 'model3d',
+    modelType: 'renault_juvaquatre',
+    category: 'Phương tiện lịch sử tái dựng 3D',
+    authenticity: 'Mô hình 3D tái dựng minh họa (từ hiện vật gốc Bảo tàng LSQSVN)',
+    title: 'Xe ô tô Renault Juvaquatre — Biệt động 6 tiến công Bộ Tổng tham mưu ngụy (31/01/1968)',
+    date: 'Đêm 31/01/1968 (Tổng tiến công Tết Mậu Thân)',
+    personLabel: 'Chủ xe / Chiến sĩ sử dụng',
+    personValue: 'Đồng chí Nguyễn Tấn Miêng (Chiến sĩ Biệt động Sài Gòn)',
+    unitLabel: 'Đơn vị & Nhiệm vụ',
+    unitValue: 'Đội Biệt động 6 — tiến công Bộ Tổng tham mưu quân đội Sài Gòn',
+    origin: 'Tái dựng theo nguyên mẫu xe Renault Juvaquatre màu trắng sữa trưng bày tại Bảo tàng Lịch sử Quân sự Việt Nam',
+    license: 'Mô hình 3D tái dựng · Ảnh tham khảo kiểu xe: CC BY 2.0',
+    sourceUrl: 'https://vietnamnet.vn/biet-dong-sai-gon-renault-juvaquatre-71167.html',
+    referenceImage: './assets/images/z3_renault_juvaquatre_ref.jpg',
+    referenceCaption: 'Ảnh tham khảo kiểu dáng xe cổ Renault Juvaquatre (CC BY 2.0 — không phải ảnh chụp chiếc xe gốc tại Sài Gòn)',
+    placement: { x: -5.4, y: 0, z: -32.8, rotY: 0.42, pedestalW: 3.45, pedestalD: 1.85, pedestalH: 0.56 },
+    description:
+      'Mô hình 3D tái dựng chiếc xe du lịch 4 cửa cổ điển Renault Juvaquatre màu trắng sữa (chiều dài nguyên mẫu 3,72m, hãng Renault Pháp). Đêm 31/01/1968 trong cuộc Tổng tiến công Tết Mậu Thân, đồng chí Nguyễn Tấn Miêng đã lái chiếc xe này chở đội Biệt động 6 từ Ấp Mới (Gò Vấp) bí mật áp sát và tiến công Bộ Tổng tham mưu ngụy.',
+    significance:
+      'Minh chứng sống động cho sự mưu trí, dũng cảm tuyệt vời của lực lượng Biệt động Sài Gòn — biến những phương tiện dân sự quen thuộc ngay giữa lòng địch thành mũi nhọn tiến công vào cơ quan đầu não đối phương.',
+    narration:
+      'Mô hình 3D tái dựng chiếc xe Renault Juvaquatre màu trắng sữa của đồng chí Nguyễn Tấn Miêng. Đêm 31 tháng 1 năm 1968, trong Chiến dịch Tết Mậu Thân, chiếc xe đã chở đội Biệt động 6 bí mật thâm nhập và tiến công Bộ Tổng tham mưu quân đội Sài Gòn.',
+  },
+
+  // =========================================================================
+  // PHÒNG NGHĨA VỤ QUỐC TẾ TẠI CAMPUCHIA (KHU IV-B · 1978–1989)
+  // =========================================================================
+  {
+    id: 'model_canon_ft_pistol',
+    zoneId: 'zone4b',
+    kind: 'model3d',
+    modelType: 'canon_ft_pistol',
+    category: 'Hiện vật quân báo tái dựng 3D trong tủ kính',
+    authenticity: 'Mô hình 3D phục dựng tĩnh minh họa',
+    title: 'Súng ngắn (mô hình tĩnh) và Máy ảnh film Canon FT — Trung úy Triệu Xuân Hòa',
+    date: '02/1978 – 07/1989',
+    personLabel: 'Người sử dụng',
+    personValue: 'Trung úy Triệu Xuân Hòa',
+    unitLabel: 'Đơn vị',
+    unitValue: 'Tiểu đoàn Trinh sát 47, Phòng Quân báo Mặt trận 479',
+    origin: 'Hồ sơ hiện vật nghĩa vụ quốc tế tại Campuchia · Ảnh tham khảo Canon FT: Wikimedia Commons (CC BY 2.0)',
+    license: 'Mô hình 3D phục dựng tĩnh · Ảnh tham khảo máy ảnh: CC BY 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Canon_FT-QL.jpg',
+    referenceImage: './assets/images/z4_canon_ft_ref.jpg',
+    referenceCaption: 'Ảnh tham khảo kiểu dáng máy ảnh film cổ điển Canon FT QL (CC BY 2.0 — minh họa hình dáng thiết bị)',
+    placement: { x: 22.4, y: 0, z: -53.2, rotY: 0, pedestalW: 1.7, pedestalD: 1.25, pedestalH: 0.94, glassCase: true },
+    description:
+      'Tủ kính trưng bày mô hình phục dựng tĩnh súng ngắn (không có cơ cấu vận hành) và máy ảnh film cơ cổ điển Canon FT do Trung úy Triệu Xuân Hòa — cán bộ Tiểu đoàn Trinh sát 47, Phòng Quân báo Mặt trận 479 — sử dụng trong giai đoạn 2/1978 – 7/1989 khi thực hiện nhiệm vụ quốc tế tại Campuchia.',
+    significance:
+      'Ghi dấu những đóng góp thầm lặng mà đặc biệt quan trọng của lực lượng trinh sát, quân báo Mặt trận 479 trong việc nắm địch, bảo vệ biên giới Tây Nam và hỗ trợ nhân dân Campuchia khôi phục đất nước.',
+    narration:
+      'Trong tủ kính là mô hình phục dựng tĩnh súng ngắn và máy ảnh film Canon FT của Trung úy Triệu Xuân Hòa, Tiểu đoàn Trinh sát 47, Phòng Quân báo Mặt trận 479, gắn liền với nhiệm vụ quốc tế tại Campuchia từ tháng 2 năm 1978 đến tháng 7 năm 1989.',
+  },
+  {
+    id: 'model_polpot_compass',
+    zoneId: 'zone4b',
+    kind: 'model3d',
+    modelType: 'polpot_compass',
+    category: 'Hiện vật chiến lợi phẩm tái dựng 3D trong tủ kính',
+    authenticity: 'Mô hình 3D phục dựng minh họa (chưa có ảnh chụp hiện vật gốc)',
+    title: 'La bàn thu được từ quân Pol Pot (01/05/1978)',
+    date: '01/05/1978',
+    personLabel: 'Người thu được hiện vật',
+    personValue: 'Đồng chí Nguyễn Minh (người thu được từ quân Pol Pot, không phải chủ sở hữu hay người sử dụng)',
+    unitLabel: 'Nguồn gốc hiện vật',
+    unitValue: 'Thu được từ quân Pol Pot ngày 01/05/1978',
+    origin: 'Hồ sơ hiện vật bảo tàng · Ghi chú: Không bổ sung suy diễn về hoàn cảnh thu giữ ngoài thông tin đã xác minh',
+    license: 'Mô hình 3D phục dựng minh họa',
+    sourceUrl: '',
+    placement: { x: 27.0, y: 0, z: -53.2, rotY: 0, pedestalW: 1.45, pedestalD: 1.25, pedestalH: 0.94, glassCase: true },
+    description:
+      'Mô hình 3D phục dựng chiếc la bàn quân sự có nguồn gốc thu được từ quân Pol Pot vào ngày 01/05/1978. Đồng chí Nguyễn Minh là người trực tiếp thu được hiện vật này. Hiện vật mang giá trị tư liệu lịch sử gắn với cuộc chiến đấu bảo vệ biên giới Tây Nam và làm nghĩa vụ quốc tế.',
+    significance:
+      'Chứng tích vật chất xác thực phản ánh giai đoạn chiến đấu quyết liệt năm 1978 chống các cuộc xâm lấn của quân Pol Pot, góp phần lưu giữ ký ức lịch sử chân thực.',
+    narration:
+      'Đây là mô hình phục dựng chiếc la bàn thu được từ quân Pol Pot ngày 1 tháng 5 năm 1978. Hồ sơ hiện vật ghi rõ đồng chí Nguyễn Minh là người thu được hiện vật này, lưu giữ như một chứng tích tư liệu lịch sử.',
+  },
+  {
+    id: 'model_typewriter_341',
+    zoneId: 'zone4b',
+    kind: 'model3d',
+    modelType: 'typewriter_341',
+    category: 'Hiện vật công tác văn thư tái dựng 3D trong tủ kính',
+    authenticity: 'Mô hình 3D phục dựng minh họa (chưa có ảnh chụp hiện vật gốc)',
+    title: 'Máy đánh chữ cơ — Đoàn 341, Quân khu 4 (1979–1989)',
+    date: 'Giai đoạn 1979 – 1989',
+    personLabel: 'Đơn vị sử dụng',
+    personValue: 'Đoàn 341, Quân khu 4',
+    unitLabel: 'Bối cảnh lịch sử',
+    unitValue: 'Sử dụng trong thời gian làm nghĩa vụ quốc tế tại Campuchia (1979–1989)',
+    origin: 'Hồ sơ hiện vật nghĩa vụ quốc tế tại Campuchia — Đoàn 341, Quân khu 4',
+    license: 'Mô hình 3D phục dựng minh họa',
+    sourceUrl: '',
+    placement: { x: 31.6, y: 0, z: -53.2, rotY: 0, pedestalW: 1.65, pedestalD: 1.25, pedestalH: 0.94, glassCase: true },
+    description:
+      'Mô hình 3D phục dựng chiếc máy đánh chữ cơ cổ điển của Đoàn 341, Quân khu 4, được sử dụng để soạn thảo chỉ thị, báo cáo, tài liệu công tác trong thời gian thực hiện nhiệm vụ quốc tế giúp nhân dân Campuchia giai đoạn 1979–1989.',
+    significance:
+      'Phản ánh hoạt động chỉ huy, tuyên truyền và công tác hành chính – quân sự nghiêm túc của Quân tình nguyện Việt Nam trong suốt thập kỷ giúp bạn xây dựng chính quyền và hồi sinh đất nước.',
+    narration:
+      'Mô hình phục dựng chiếc máy đánh chữ cơ của Đoàn 341, Quân khu 4, gắn liền với công tác tham mưu và văn thư của đơn vị trong thời gian làm nghĩa vụ quốc tế tại Campuchia giai đoạn 1979 đến 1989.',
+  },
+
+  // =========================================================================
+  // TƯ LIỆU GỐC TRONG HAI KHÔNG GIAN TÁI HIỆN 1:1 (1944 & 1946)
+  // =========================================================================
+  {
+    id: 'diorama_1944_orig_photo',
+    zoneId: 'diorama_1944',
+    kind: 'frame',
+    category: 'Ảnh tư liệu lịch sử gốc',
+    authenticity: 'Tư liệu ảnh lịch sử gốc (22/12/1944)',
+    title: 'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (22/12/1944)',
+    date: '22/12/1944',
+    personLabel: 'Chỉ huy tuyên bố thành lập',
+    personValue: 'Đồng chí Võ Nguyên Giáp · 34 chiến sĩ (Hoàng Sâm Đội trưởng, Xích Thắng Chính trị viên)',
+    unitLabel: 'Địa điểm lịch sử',
+    unitValue: 'Khu rừng Trần Hưng Đạo, châu Nguyên Bình, tỉnh Cao Bằng',
+    origin: 'Ảnh tư liệu lịch sử 22/12/1944 · Wikimedia Commons & Chuyên đề Báo Nhân Dân',
+    license: 'Public domain',
+    sourceUrl: 'https://special.nhandan.vn/thanh-lap-doi-VN-tuyen-truyen-giai-phong-quan/index.html',
+    image: './assets/images/diorama_1944_vnttgpq.jpg',
+    aspect: 2655 / 1852,
+    placement: { x: -27.0, y: 2.55, z: 37.84, rotY: Math.PI, width: 3.4 },
+    description:
+      'Ảnh tư liệu lịch sử ghi lại khoảnh khắc 34 chiến sĩ đầu tiên của Đội Việt Nam Tuyên truyền Giải phóng quân xếp hàng nghiêm trang dưới lá cờ đỏ sao vàng nghe đồng chí Võ Nguyên Giáp đọc Chỉ thị thành lập Đội ngày 22/12/1944 tại khu rừng Trần Hưng Đạo, tỉnh Cao Bằng. Không gian xung quanh bạn là mô hình tái dựng 3D (không phải hiện vật gốc) mô phỏng lại sự kiện lịch sử này.',
+    significance:
+      'Đánh dấu sự ra đời của đội quân chủ lực đầu tiên — tiền thân của Quân đội nhân dân Việt Nam. Ngay sau ngày thành lập, Đội đánh thắng liên tiếp hai đồn Phai Khắt (25/12) và Nà Ngần (26/12/1944).',
+    narration:
+      'Ngày 22 tháng 12 năm 1944, tại khu rừng Trần Hưng Đạo, huyện Nguyên Bình, tỉnh Cao Bằng, đồng chí Võ Nguyên Giáp tuyên bố thành lập Đội Việt Nam Tuyên truyền Giải phóng quân gồm 34 chiến sĩ — tiền thân của Quân đội nhân dân Việt Nam anh hùng.',
+  },
+  {
+    id: 'diorama_1946_orig_photo',
+    zoneId: 'diorama_1946',
+    kind: 'frame',
+    category: 'Ảnh tư liệu lịch sử gốc',
+    authenticity: 'Tư liệu ảnh lịch sử gốc (12/1946)',
+    title: 'Chiến sĩ Thủ đô chiến đấu bảo vệ Hà Nội trong 60 ngày đêm (12/1946)',
+    date: '19/12/1946 – 17/02/1947',
+    personLabel: 'Lực lượng tham gia',
+    personValue: 'Trung đoàn Thủ đô, Tự vệ chiến đấu và nhân dân Liên khu I Hà Nội',
+    unitLabel: 'Địa điểm',
+    unitValue: 'Khu phố cổ Hà Nội (Hàng Đào, Hàng Ngang, Đồng Xuân, Bắc Bộ Phủ...)',
+    origin: 'Ảnh tư liệu 60 ngày đêm bảo vệ Thủ đô Hà Nội · Wikimedia Commons',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:C%E1%BA%A3m_t%E1%BB%AD_qu%C3%A2n_%C3%B4m_bom_ba_c%C3%A0ng_chi%E1%BA%BFn_%C4%91%E1%BA%A5u_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_ph%E1%BB%91_H%C3%A0_N%E1%BB%99i_(1946).jpg',
+    image: './assets/images/diorama_1946_hanoi.jpg',
+    aspect: 640 / 452,
+    placement: { x: -48.8, y: 2.4, z: -41.84, rotY: 0, width: 2.8 },
+    description:
+      'Ảnh tư liệu lịch sử ghi lại hình ảnh chiến sĩ cảm tử quân Hà Nội chiến đấu trên đường phố Thủ đô mùa đông 1946. Không gian phố cổ 1:1 xung quanh bạn tái dựng bối cảnh chiến lũy, nhà phố cổ, đường ray tàu điện và tinh thần "Quyết tử cho Tổ quốc quyết sinh" suốt 60 ngày đêm bảo vệ Thủ đô.',
+    significance:
+      'Giam chân và tiêu hao sinh lực quân Pháp suốt hai tháng đầu Toàn quốc kháng chiến, tạo thời gian quý báu để Trung ương Đảng, Chính phủ và cơ quan đầu não di chuyển an toàn lên chiến khu Việt Bắc.',
+    narration:
+      'Suốt 60 ngày đêm mùa đông năm 1946 đến đầu năm 1947, quân và dân Hà Nội đã dựng chiến lũy ngay trên các tuyến phố cổ, kiên cường chiến đấu với tinh thần Quyết tử cho Tổ quốc quyết sinh.',
+  },
+  {
+    id: 'diorama_1944_scene',
+    zoneId: 'diorama_1944',
+    kind: 'diorama',
+    category: 'Không gian tái dựng lịch sử 3D (tỷ lệ 1:1)',
+    authenticity: 'Mô hình 3D tái dựng lịch sử (không phải ảnh chụp hay hiện vật gốc)',
+    title: 'Không gian tái dựng: Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (22/12/1944)',
+    date: '22/12/1944',
+    personLabel: 'Chỉ huy & Thành viên',
+    personValue: 'Đồng chí Võ Nguyên Giáp tuyên bố thành lập; 34 chiến sĩ (Hoàng Sâm Đội trưởng, Xích Thắng Chính trị viên, Hoàng Văn Thái phụ trách kế hoạch – tình báo)',
+    unitLabel: 'Địa điểm lịch sử',
+    unitValue: 'Khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo, châu Nguyên Bình, tỉnh Cao Bằng',
+    origin: 'Tái dựng 3D dựa theo tư liệu chuyên đề Báo Nhân Dân & Viện Lịch sử Quân sự Việt Nam',
+    license: 'Mô hình 3D tái dựng minh họa · Ảnh tư liệu tham khảo: Public domain',
+    sourceUrl: 'https://special.nhandan.vn/thanh-lap-doi-VN-tuyen-truyen-giai-phong-quan/index.html',
+    image: './assets/images/diorama_1944_vnttgpq.jpg',
+    placement: { x: -27.0, y: 1.0, z: 22.5, rotY: Math.PI },
+    description:
+      'Thực hiện Chỉ thị của Lãnh tụ Hồ Chí Minh với tư tưởng "chính trị trọng hơn quân sự", ngày 22/12/1944 tại khu rừng Trần Hưng Đạo (Cao Bằng), đồng chí Võ Nguyên Giáp tuyên bố thành lập Đội Việt Nam Tuyên truyền Giải phóng quân gồm 34 chiến sĩ biên chế thành 3 tiểu đội. Sau buổi lễ, Đội ăn bữa cơm nhạt không rau, không muối rồi tiến công đánh thắng hai đồn Phai Khắt (25/12) và Nà Ngần (26/12/1944).',
+    significance:
+      'Sự ra đời của đội quân chủ lực kiểu mới — tiền thân của Quân đội nhân dân Việt Nam. Ngày 22/12 hằng năm trở thành Ngày thành lập Quân đội nhân dân Việt Nam và Ngày hội Quốc phòng toàn dân.',
+    narration:
+      'Bạn đang đứng giữa không gian tái dựng 3D tỷ lệ 1 chia 1 Khu rừng Trần Hưng Đạo, tỉnh Cao Bằng ngày 22 tháng 12 năm 1944 — nơi 34 chiến sĩ Đội Việt Nam Tuyên truyền Giải phóng quân tuyên thệ thành lập dưới lá cờ đỏ sao vàng.',
+  },
+  {
+    id: 'diorama_1946_scene',
+    zoneId: 'diorama_1946',
+    kind: 'diorama',
+    category: 'Không gian tái dựng lịch sử 3D (tỷ lệ 1:1)',
+    authenticity: 'Mô hình 3D tái dựng bối cảnh lịch sử (không phải hiện vật gốc)',
+    title: 'Không gian tái dựng: Hoạt cảnh 60 ngày đêm bảo vệ Thủ đô Hà Nội (1946–1947)',
+    date: '19/12/1946 – 17/02/1947',
+    personLabel: 'Lực lượng chiến đấu',
+    personValue: 'Trung đoàn Thủ đô, Tự vệ chiến đấu và nhân dân Liên khu I Hà Nội',
+    unitLabel: 'Khu vực tái hiện',
+    unitValue: 'Tuyến phố cổ Hà Nội (Hàng Đào, Hàng Ngang, Đồng Xuân) & Chiến lũy đường phố',
+    origin: 'Tái dựng không gian 3D tỷ lệ 1:1 theo tư liệu lịch sử 60 ngày đêm bảo vệ Thủ đô',
+    license: 'Mô hình 3D tái dựng minh họa · Ảnh tư liệu tham khảo: Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:C%E1%BA%A3m_t%E1%BB%AD_qu%C3%A2n_%C3%B4m_bom_ba_c%C3%A0ng_chi%E1%BA%BFn_%C4%91%E1%BA%A5u_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_ph%E1%BB%91_H%C3%A0_N%E1%BB%99i_(1946).jpg',
+    image: './assets/images/diorama_1946_hanoi.jpg',
+    placement: { x: -48.6, y: 1.0, z: -24.0, rotY: Math.PI * 0.72 },
+    description:
+      'Không gian 3D tỷ lệ 1:1 tái hiện một tuyến phố cổ Hà Nội mùa đông năm 1946 với dãy nhà 2 tầng mái ngói cửa chớp xanh, đường ray tàu điện, chiến lũy dựng từ bao cát, bàn ghế, xe gỗ và đội hình chiến sĩ bảo vệ từng góc phố. Người tham quan có thể đi bộ dọc vỉa hè qua hai bên chiến lũy để quan sát toàn cảnh.',
+    significance:
+      '60 ngày đêm "Quyết tử cho Tổ quốc quyết sinh" đã làm phá sản âm mưu đánh nhanh thắng nhanh của thực dân Pháp, bảo vệ an toàn cuộc rút lui chiến lược của Chính phủ và nhân dân lên chiến khu Việt Bắc.',
+    narration:
+      'Không gian phố cổ Hà Nội tỷ lệ 1 chia 1 tái hiện 60 ngày đêm lịch sử từ 19 tháng 12 năm 1946 đến 17 tháng 2 năm 1947, khi quân dân Liên khu Một và Trung đoàn Thủ đô biến từng góc phố thành chiến lũy bất khuất.',
   },
 ];
 

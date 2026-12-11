@@ -38,18 +38,18 @@ export const SEARCH_ZONES = [
 ];
 
 export const SEARCH_SUGGESTIONS = [
-  'Tuyên ngôn Độc lập',
+  'Đường Kách Mệnh',
+  'Tiến quân ca',
+  'Rừng Trần Hưng Đạo',
+  '60 ngày đêm Hà Nội',
   'Điện Biên Phủ',
-  'Chủ tịch Hồ Chí Minh',
+  'Renault Juvaquatre',
   'Xe tăng 843',
-  'Hiệp định Paris',
+  'Canon FT',
+  'La bàn Pol Pot',
+  'Đoàn 341',
   'Gạc Ma',
-  'Trường Sa',
-  'Đường Trường Sơn',
   'Đổi mới 1986',
-  'MiG-21',
-  'Nhà giàn DK1',
-  'Cầu Hiền Lương',
 ];
 
 /**
@@ -63,6 +63,8 @@ const MODEL_PREVIEW_IMAGE = {
   model_an_kiem: './assets/images/z1_hue_thoai_vi.jpg',
   model_co_do_sao_vang: './assets/images/z1_hanoi_19_8_1945.jpg',
   model_may_in_cuu_quoc: './assets/images/z1_opera_17_8_1945.jpg',
+  model_duong_kach_menh: './assets/images/z1_duong_kach_menh_1927.jpg',
+  model_tien_quan_ca: './assets/images/z1_tien_quan_ca_sheet.png',
   model_phao_105mm: './assets/images/z2_dien_bien_phu_flag.jpg',
   model_xe_dap_tho: './assets/images/z2_dien_bien_phu_flag.jpg',
   model_bom_ba_cang: './assets/images/z2_phao_dai_lang_1946.jpg',
@@ -71,14 +73,24 @@ const MODEL_PREVIEW_IMAGE = {
   model_sam2: './assets/images/z3_b52_hanoi_1972.jpg',
   model_xe_tai_truong_son: './assets/images/z3_truong_son_map.jpg',
   model_mig21_4324: './assets/images/z3_b52_hanoi_1972.jpg',
+  model_renault_juvaquatre: './assets/images/z3_renault_juvaquatre_ref.jpg',
   model_cot_moc_truong_sa: './assets/images/z4_truong_sa_marker.jpg',
   model_cot_moc_bien_gioi: './assets/images/z4_north_1979_map.png',
   model_nha_gian_dk1: './assets/images/z4_truong_sa_marker.jpg',
   model_gac_ma_monument: './assets/images/z4_gac_ma_memorial.jpg',
+  model_canon_ft_pistol: './assets/images/z4_canon_ft_ref.jpg',
+  model_polpot_compass: './assets/images/z4_southwest_map.png',
+  model_typewriter_341: './assets/images/z4_southwest_map.png',
   model_tau_011: './assets/images/z5_navy_011.jpg',
   model_hoi_nhap: './assets/images/z5_apec_2017.jpg',
   model_cau_nhat_tan: './assets/images/z5_nhat_tan_bridge.jpg',
   model_tau_ngam_kilo: './assets/images/z5_navy_011.jpg',
+};
+
+const ZONE_GROUP_MAP = {
+  diorama_1944: 'zone1',
+  diorama_1946: 'zone2',
+  zone4b: 'zone4',
 };
 
 /**
@@ -284,6 +296,84 @@ const ENTITY_RECORDS = [
       'Cầu dây văng 5 trụ tháp biểu trưng cho 5 cửa ô Hà Nội, công trình giao thông trọng điểm thời kỳ Đổi mới và Công nghiệp hóa, Hiện đại hóa.',
     keywords: 'Cau Nhat Tan song Hong Ha Noi 5 tru thap ha tang hien dai 2015',
   },
+  {
+    id: 'person_van_cao',
+    type: 'person',
+    typeLabel: 'Nhân vật lịch sử',
+    zoneId: 'zone1',
+    exhibitId: 'model_tien_quan_ca',
+    title: 'Nhạc sĩ Văn Cao — Tác giả Tiến quân ca (Quốc ca Việt Nam)',
+    date: 'Tháng 11/1944 · Quốc khánh 02/09/1945',
+    image: './assets/images/z1_tien_quan_ca_sheet.png',
+    description:
+      'Tác giả bản nhạc Tiến quân ca (11/1944), được Quốc dân Đại hội Tân Trào chọn làm Quốc ca nước Việt Nam Dân chủ Cộng hòa và cử hành bằng bộ kèn đồng ngày 2/9/1945.',
+    keywords: 'Van Cao Tien quan ca Quoc ca ken dong Ban nhac Giai phong quan 1944 1945',
+  },
+  {
+    id: 'person_nguyen_tan_mieng',
+    type: 'person',
+    typeLabel: 'Nhân vật lịch sử',
+    zoneId: 'zone3',
+    exhibitId: 'model_renault_juvaquatre',
+    title: 'Đồng chí Nguyễn Tấn Miêng & Đội Biệt động 6 (Xe Renault Juvaquatre)',
+    date: 'Đêm 31/01/1968 · Tết Mậu Thân',
+    image: './assets/images/z3_renault_juvaquatre_ref.jpg',
+    description:
+      'Chiến sĩ Biệt động Sài Gòn đã dùng chiếc xe Renault Juvaquatre chở đội Biệt động 6 tiến công Bộ Tổng tham mưu ngụy đêm 31/01/1968.',
+    keywords: 'Nguyen Tan Mieng Biet dong 6 Renault Juvaquatre Tet Mau Than 1968 Bo Tong tham muu',
+  },
+  {
+    id: 'person_trieu_xuan_hoa',
+    type: 'person',
+    typeLabel: 'Nhân vật lịch sử',
+    zoneId: 'zone4b',
+    exhibitId: 'model_canon_ft_pistol',
+    title: 'Trung úy Triệu Xuân Hòa — Tiểu đoàn Trinh sát 47, Mặt trận 479',
+    date: '02/1978 – 07/1989',
+    image: './assets/images/z4_canon_ft_ref.jpg',
+    description:
+      'Người sử dụng súng ngắn và máy ảnh film Canon FT trong thời gian thực hiện nhiệm vụ quốc tế tại Campuchia (Phòng Quân báo Mặt trận 479).',
+    keywords: 'Trieu Xuan Hoa Canon FT sung ngan Tieu doan Trinh sat 47 Mat tran 479 Campuchia',
+  },
+  {
+    id: 'person_nguyen_minh_compass',
+    type: 'person',
+    typeLabel: 'Hồ sơ hiện vật lịch sử',
+    zoneId: 'zone4b',
+    exhibitId: 'model_polpot_compass',
+    title: 'Đồng chí Nguyễn Minh — Người thu được chiếc La bàn từ quân Pol Pot',
+    date: '01/05/1978',
+    image: './assets/images/z4_southwest_map.png',
+    description:
+      'Ghi nhận đồng chí Nguyễn Minh là người trực tiếp thu được hiện vật La bàn từ quân Pol Pot ngày 01/05/1978.',
+    keywords: 'Nguyen Minh la ban Pol Pot 1/5/1978 thu duoc Campuchia bien gioi Tay Nam',
+  },
+  {
+    id: 'place_rung_tran_hung_dao',
+    type: 'place',
+    typeLabel: 'Địa danh lịch sử',
+    zoneId: 'diorama_1944',
+    exhibitId: 'diorama_1944_scene',
+    title: 'Khu rừng Trần Hưng Đạo (Nguyên Bình, Cao Bằng) — 22/12/1944',
+    date: '22/12/1944',
+    image: './assets/images/diorama_1944_vnttgpq.jpg',
+    description:
+      'Nơi diễn ra Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (34 chiến sĩ) — tiền thân Quân đội nhân dân Việt Nam.',
+    keywords: 'rung Tran Hung Dao Nguyen Binh Cao Bang 22/12/1944 Doi Viet Nam Tuyen truyen Giai phong quan 34 chien si Vo Nguyen Giap',
+  },
+  {
+    id: 'place_hanoi_60_ngay_dem',
+    type: 'place',
+    typeLabel: 'Địa danh & Hoạt cảnh 1:1',
+    zoneId: 'diorama_1946',
+    exhibitId: 'diorama_1946_scene',
+    title: 'Phố cổ Hà Nội — Hoạt cảnh 60 ngày đêm bảo vệ Thủ đô (1946–1947)',
+    date: '19/12/1946 – 17/02/1947',
+    image: './assets/images/diorama_1946_hanoi.jpg',
+    description:
+      'Không gian phố cổ tỷ lệ 1:1 tái hiện tuyến chiến lũy Hàng Đào, Hàng Ngang, Đồng Xuân và tinh thần "Quyết tử cho Tổ quốc quyết sinh".',
+    keywords: '60 ngay dem bao ve Thu do Ha Noi 1946 Trung doan Thu do chien luy Lien khu I',
+  },
 ];
 
 let cachedIndex = null;
@@ -300,19 +390,23 @@ export function getSearchIndex() {
   for (const ex of EXHIBITS) {
     const zone = ZONE_MAP[ex.zoneId];
     const isModel = ex.kind === 'model3d';
+    const isDiorama = ex.kind === 'diorama';
     const catLower = (ex.category || '').toLowerCase();
     const isDocument =
       !isModel &&
+      !isDiorama &&
       (catLower.includes('tài liệu') ||
         catLower.includes('văn bản') ||
         catLower.includes('bản đồ'));
 
-    const searchType = isModel ? 'model3d' : isDocument ? 'document' : 'exhibit';
+    const searchType = isModel ? 'model3d' : isDiorama ? 'place' : isDocument ? 'document' : 'exhibit';
     const typeLabel = isModel
       ? 'Mô hình 3D tái dựng'
-      : isDocument
-        ? 'Văn bản & Bản đồ gốc'
-        : 'Ảnh & Tư liệu gốc';
+      : isDiorama
+        ? 'Không gian tái hiện 1:1'
+        : isDocument
+          ? 'Văn bản & Bản đồ gốc'
+          : 'Ảnh & Tư liệu gốc';
 
     records.push({
       id: `ex_${ex.id}`,
@@ -320,17 +414,18 @@ export function getSearchIndex() {
       typeLabel,
       isModel3D: isModel,
       zoneId: ex.zoneId,
+      zoneGroup: ZONE_GROUP_MAP[ex.zoneId] || ex.zoneId,
       zoneLabel: zone ? `${zone.roman} · ${zone.period}` : ex.zoneId,
       exhibitId: ex.id,
       title: ex.title,
       date: ex.date,
       image: ex.image || MODEL_PREVIEW_IMAGE[ex.id] || './assets/images/hall_ba_dinh.jpg',
       description: ex.description,
-      extraText: `${ex.category} ${ex.origin} ${ex.significance} ${ex.narration || ''}`,
+      extraText: `${ex.category} ${ex.personValue || ''} ${ex.unitValue || ''} ${ex.origin} ${ex.significance} ${ex.narration || ''}`,
       normTitle: normalizeVietnamese(ex.title),
       normDate: normalizeVietnamese(ex.date),
       normBody: normalizeVietnamese(
-        `${ex.category} ${ex.description} ${ex.significance} ${ex.origin} ${zone?.title || ''} ${zone?.period || ''}`
+        `${ex.category} ${ex.personValue || ''} ${ex.unitValue || ''} ${ex.description} ${ex.significance} ${ex.origin} ${zone?.title || ''} ${zone?.period || ''}`
       ),
     });
   }
@@ -370,6 +465,7 @@ export function getSearchIndex() {
       typeLabel: ent.typeLabel,
       isModel3D: false,
       zoneId: ent.zoneId,
+      zoneGroup: ZONE_GROUP_MAP[ent.zoneId] || ent.zoneId,
       zoneLabel: zone ? `${zone.roman} · ${zone.period}` : ent.zoneId,
       exhibitId: ent.exhibitId,
       title: ent.title,
@@ -399,7 +495,7 @@ export function searchMuseumContent({ query = '', zoneId = 'all', type = 'all' }
   const matches = [];
 
   for (const item of index) {
-    if (zoneId !== 'all' && item.zoneId !== zoneId) continue;
+    if (zoneId !== 'all' && item.zoneId !== zoneId && item.zoneGroup !== zoneId) continue;
     if (type !== 'all' && item.type !== type) continue;
 
     if (tokens.length === 0) {

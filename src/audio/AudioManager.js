@@ -21,6 +21,9 @@ export class AudioManager {
 
     this._narrationToken = 0;
     this._narrationAudio = null;
+    this._musicAudio = null;
+    this.isPlayingMusic = false;
+    this._musicListeners = new Set();
     this._speechFallbackTimer = null;
     this._speechListeners = new Set();
     this._muteListeners = new Set();
@@ -37,8 +40,22 @@ export class AudioManager {
     if (typeof fn === 'function') this._speechListeners.add(fn);
   }
 
+  addMusicStateListener(fn) {
+    if (typeof fn === 'function') this._musicListeners.add(fn);
+  }
+
   addMuteListener(fn) {
     if (typeof fn === 'function') this._muteListeners.add(fn);
+  }
+
+  _emitMusicState(playing) {
+    this.isPlayingMusic = playing;
+    this._updateAmbientGain();
+    for (const fn of this._musicListeners) {
+      try {
+        fn(playing);
+      } catch (_) {}
+    }
   }
 
   _emitSpeechState(speaking, narrationId = this.currentNarrationId, status = speaking ? 'playing' : 'idle') {
@@ -75,8 +92,8 @@ export class AudioManager {
 
   _updateAmbientGain() {
     if (!this.ambientGain || !this.ctx) return;
-    // Duck ambient soundscape smoothly while Vietnamese voice narration is speaking
-    const duckFactor = this.isSpeaking ? 0.14 : 1.0;
+    // Duck ambient soundscape smoothly while voice narration or historical music is playing
+    const duckFactor = this.isSpeaking || this.isPlayingMusic ? 0.12 : 1.0;
     const target = Math.max(0.0001, this.ambientVolume * 0.42 * duckFactor);
     this.ambientGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.18);
   }
@@ -94,6 +111,7 @@ export class AudioManager {
     filter.type = 'lowpass';
     filter.frequency.value = 260;
     filter.connect(this.ambientGain);
+    this._ambientFilter = filter;
 
     const freqs = [73.42, 110.0, 146.83, 220.0];
     freqs.forEach((f, idx) => {
@@ -121,8 +139,12 @@ export class AudioManager {
     if (this._narrationAudio) {
       this._narrationAudio.muted = this.muted;
     }
+    if (this._musicAudio) {
+      this._musicAudio.muted = this.muted;
+    }
     if (this.muted) {
       this.stopNarration();
+      this.stopMusic();
     }
     for (const fn of this._muteListeners) {
       try {
@@ -134,6 +156,22 @@ export class AudioManager {
   setAmbientVolume(v) {
     this.ambientVolume = Math.max(0, Math.min(1, v));
     this._updateAmbientGain();
+  }
+
+  /**
+   * Subtly adapt low-pass filter timbre when entering the 1944 forest clearing or 1946 Hanoi winter night.
+   */
+  setZoneAtmosphere(zoneId) {
+    if (!this._ambientFilter || !this.ctx) return;
+    const targetFreq =
+      zoneId === 'diorama_1944'
+        ? 410
+        : zoneId === 'diorama_1946'
+          ? 185
+          : zoneId === 'zone4b'
+            ? 230
+            : 260;
+    this._ambientFilter.frequency.setTargetAtTime(targetFreq, this.ctx.currentTime, 0.45);
   }
 
   setNarrationVolume(v) {
@@ -187,6 +225,7 @@ export class AudioManager {
     }
     this._ensureContext();
 
+    this.stopMusic();
     this.stopNarration();
     const token = ++this._narrationToken;
 
@@ -340,5 +379,59 @@ export class AudioManager {
     }
 
     this._emitSpeechState(false, null, 'idle');
+  }
+
+  /**
+   * Play historical musical recording (e.g., PAVN band recording of "Tiến quân ca").
+   */
+  async playMusic(url) {
+    if (!url) return false;
+    if (this.muted) this.setMuted(false);
+    this._ensureContext();
+    this.stopNarration();
+    this.stopMusic();
+
+    try {
+      const audio = new Audio(url);
+      audio.volume = Math.min(1, this.narrationVolume * 0.85);
+      audio.muted = this.muted;
+      this._musicAudio = audio;
+
+      audio.addEventListener('ended', () => {
+        if (this._musicAudio === audio) {
+          this._musicAudio = null;
+          this._emitMusicState(false);
+        }
+      });
+      audio.addEventListener('error', () => {
+        if (this._musicAudio === audio) {
+          this._musicAudio = null;
+          this._emitMusicState(false);
+        }
+      });
+
+      await audio.play();
+      this._emitMusicState(true);
+      return true;
+    } catch (_) {
+      this._musicAudio = null;
+      this._emitMusicState(false);
+      return false;
+    }
+  }
+
+  stopMusic() {
+    if (this._musicAudio) {
+      try {
+        this._musicAudio.pause();
+        this._musicAudio.currentTime = 0;
+        this._musicAudio.removeAttribute('src');
+        this._musicAudio.load();
+      } catch (_) {}
+      this._musicAudio = null;
+    }
+    if (this.isPlayingMusic) {
+      this._emitMusicState(false);
+    }
   }
 }

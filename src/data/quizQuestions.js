@@ -808,4 +808,122 @@ export const QUIZ_QUESTIONS = [
     source: 'Tư liệu kiến trúc – hạ tầng – đô thị · Khu V',
     exhibitId: 'z5_hcmc_skyline',
   },
+
+  // =========================================================================
+  // CÂU HỎI BỔ SUNG GẮN VỚI CÁC HIỆN VẬT & KHÔNG GIAN TÁI HIỆN MỚI
+  // =========================================================================
+  {
+    id: 'q1_09',
+    zoneId: 'zone1',
+    topic: 'van_kien',
+    difficulty: 'medium',
+    type: 'single',
+    question: 'Tác phẩm "Đường Kách Mệnh" (1927) — Bảo vật Quốc gia đặt nền móng tư tưởng cho Cách mạng Việt Nam — do ai biên soạn và ấn hành lần đầu ở đâu?',
+    options: [
+      'Nguyễn Ái Quốc biên soạn, ấn hành lần đầu tại Quảng Châu (Trung Quốc) năm 1927',
+      'Trần Phú biên soạn, ấn hành tại Hương Cảng năm 1930',
+      'Trường Chinh biên soạn, ấn hành tại Hà Nội năm 1941',
+      'Phạm Văn Đồng biên soạn, ấn hành tại Tân Trào năm 1945',
+    ],
+    correctIndices: [0],
+    explanation:
+      'Tác phẩm "Đường Kách Mệnh" tập hợp các bài giảng của Nguyễn Ái Quốc, do Bộ Tuyên truyền của Hội Liên hiệp các dân tộc bị áp bức ở Á Đông ấn hành tại Quảng Châu năm 1927 và được công nhận là Bảo vật Quốc gia năm 2012.',
+    source: 'Ảnh tư liệu gốc & Mô hình 3D Đường Kách Mệnh · Bảo tàng Lịch sử Quốc gia / Khu I',
+    exhibitId: 'model_duong_kach_menh',
+  },
+  {
+    id: 'q1_10',
+    zoneId: 'zone1',
+    topic: 'hien_vat_bieu_tuong',
+    difficulty: 'easy',
+    type: 'single',
+    question: 'Bản nhạc "Tiến quân ca" được chọn làm Quốc ca nước Việt Nam Dân chủ Cộng hòa và cử hành ngày 02/09/1945 là sáng tác của nhạc sĩ nào?',
+    options: [
+      'Nhạc sĩ Lưu Hữu Phước',
+      'Nhạc sĩ Văn Cao',
+      'Nhạc sĩ Đỗ Nhuận',
+      'Nhạc sĩ Hoàng Việt',
+    ],
+    correctIndices: [1],
+    explanation:
+      'Nhạc sĩ Văn Cao sáng tác "Tiến quân ca" vào tháng 11/1944; bài hát được Quốc dân Đại hội Tân Trào (16/8/1945) chọn làm Quốc ca và được Ban nhạc Giải phóng quân cử hành bằng bộ kèn đồng tại Quảng trường Ba Đình ngày 02/09/1945.',
+    source: 'Bản nhạc Tiến quân ca & Mô hình Bộ kèn đồng Ban nhạc Giải phóng quân · Khu I',
+    exhibitId: 'model_tien_quan_ca',
+  },
+  {
+    id: 'q1_11',
+    zoneId: 'zone1',
+    topic: 'su_kien',
+    difficulty: 'easy',
+    type: 'multiple',
+    question: 'Chọn TẤT CẢ các thông tin lịch sử chính xác về Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân:',
+    options: [
+      'Thành lập ngày 22/12/1944 tại khu rừng Trần Hưng Đạo, châu Nguyên Bình, tỉnh Cao Bằng',
+      'Ban đầu gồm 34 chiến sĩ biên chế thành 3 tiểu đội do đồng chí Võ Nguyên Giáp tuyên bố thành lập',
+      'Là tiền thân của Quân đội nhân dân Việt Nam và lập hai chiến công đầu tại Phai Khắt, Nà Ngần',
+      'Thành lập ngày 02/09/1945 tại Quảng trường Ba Đình, Hà Nội',
+    ],
+    correctIndices: [0, 1, 2],
+    explanation:
+      'Thực hiện Chỉ thị của Lãnh tụ Hồ Chí Minh, ngày 22/12/1944 tại rừng Trần Hưng Đạo (Cao Bằng), đồng chí Võ Nguyên Giáp tuyên bố thành lập Đội Việt Nam Tuyên truyền Giải phóng quân gồm 34 chiến sĩ — tiền thân của Quân đội nhân dân Việt Nam.',
+    source: 'Không gian tái dựng 1:1 Rừng Trần Hưng Đạo & Chuyên đề Báo Nhân Dân',
+    exhibitId: 'diorama_1944_scene',
+  },
+  {
+    id: 'q2_09',
+    zoneId: 'zone2',
+    topic: 'su_kien',
+    difficulty: 'medium',
+    type: 'single',
+    question: 'Cuộc chiến đấu 60 ngày đêm bảo vệ Thủ đô Hà Nội (19/12/1946 – 17/02/1947) gắn liền với lực lượng chủ lực nào và lời thề bất tử nào?',
+    options: [
+      'Trung đoàn Thủ đô (Liên khu I) với tinh thần "Quyết tử cho Tổ quốc quyết sinh"',
+      'Đại đoàn 308 tiến công đồn Đông Khê',
+      'Đoàn 559 mở đường Trường Sơn',
+      'Lữ đoàn Xe tăng 203 tiến vào Sài Gòn',
+    ],
+    correctIndices: [0],
+    explanation:
+      'Quân và dân Liên khu I cùng Trung đoàn Thủ đô đã dựng chiến lũy ngay trên các tuyến phố cổ Hà Nội, chiến đấu anh dũng suốt 60 ngày đêm giam chân địch để cơ quan đầu não kháng chiến rút an toàn lên Việt Bắc.',
+    source: 'Không gian tái hiện 60 Ngày Đêm Bảo Vệ Thủ Đô 1946 · Khu II',
+    exhibitId: 'diorama_1946_scene',
+  },
+  {
+    id: 'q3_09',
+    zoneId: 'zone3',
+    topic: 'hien_vat_bieu_tuong',
+    difficulty: 'medium',
+    type: 'single',
+    question: 'Trong đêm 31/01/1968 (Tổng tiến công Tết Mậu Thân), chiếc xe ô tô Renault Juvaquatre của đồng chí Nguyễn Tấn Miêng đã thực hiện nhiệm vụ lịch sử nào?',
+    options: [
+      'Chở đội Biệt động 6 tiến công Bộ Tổng tham mưu quân đội Sài Gòn',
+      'Chở đạn pháo 105mm lên mặt trận Điện Biên Phủ',
+      'Dẫn đầu đoàn xe tải ZIL-157 trên tuyến Đường Trường Sơn',
+      'Húc đổ cổng chính Dinh Độc Lập trưa 30/04/1975',
+    ],
+    correctIndices: [0],
+    explanation:
+      'Đêm 31/01/1968, chiến sĩ Biệt động Sài Gòn Nguyễn Tấn Miêng đã lái chiếc Renault Juvaquatre màu trắng sữa chở đội Biệt động 6 bí mật áp sát và tiến công Bộ Tổng tham mưu ngụy. Hiện vật gốc đang trưng bày tại Bảo tàng Lịch sử Quân sự Việt Nam.',
+    source: 'Mô hình 3D Xe Renault Juvaquatre · Bảo tàng Lịch sử Quân sự Việt Nam / Khu III',
+    exhibitId: 'model_renault_juvaquatre',
+  },
+  {
+    id: 'q4_09',
+    zoneId: 'zone4',
+    topic: 'hien_vat_bieu_tuong',
+    difficulty: 'medium',
+    type: 'multiple',
+    question: 'Chọn TẤT CẢ các thông tin chính xác về những hiện vật thời kỳ làm nghĩa vụ quốc tế tại Campuchia đang trưng bày tại Phòng Khu IV-B:',
+    options: [
+      'Súng ngắn và máy ảnh film Canon FT do Trung úy Triệu Xuân Hòa (Tiểu đoàn Trinh sát 47, Phòng Quân báo Mặt trận 479) sử dụng giai đoạn 2/1978–7/1989',
+      'Chiếc La bàn có nguồn gốc thu được từ quân Pol Pot ngày 01/05/1978, người thu được là đồng chí Nguyễn Minh',
+      'Máy đánh chữ cơ do Đoàn 341, Quân khu 4 sử dụng trong thời gian làm nghĩa vụ quốc tế tại Campuchia giai đoạn 1979–1989',
+      'Chiếc xe Renault Juvaquatre của đội Biệt động 6 năm 1968',
+    ],
+    correctIndices: [0, 1, 2],
+    explanation:
+      'Cả ba hiện vật (súng ngắn & máy ảnh Canon FT của Trung úy Triệu Xuân Hòa; la bàn do đồng chí Nguyễn Minh thu được từ quân Pol Pot ngày 1/5/1978; máy đánh chữ của Đoàn 341, Quân khu 4) đều là hiện vật thời kỳ làm nghĩa vụ quốc tế tại Campuchia. Xe Renault Juvaquatre thuộc Khu III (Tết Mậu Thân 1968).',
+    source: 'Phòng Nghĩa vụ Quốc tế tại Campuchia · Khu IV-B',
+    exhibitId: 'model_canon_ft_pistol',
+  },
 ];

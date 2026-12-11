@@ -22,6 +22,12 @@ export class ExhibitModal {
     this.categoryEl = document.getElementById('exhibit-category');
     this.titleEl = document.getElementById('exhibit-title');
     this.dateEl = document.getElementById('exhibit-date');
+    this.personRowEl = document.getElementById('exhibit-person-row');
+    this.personLabelEl = document.getElementById('exhibit-person-label');
+    this.personValEl = document.getElementById('exhibit-person-val');
+    this.unitRowEl = document.getElementById('exhibit-unit-row');
+    this.unitLabelEl = document.getElementById('exhibit-unit-label');
+    this.unitValEl = document.getElementById('exhibit-unit-val');
     this.originEl = document.getElementById('exhibit-origin');
     this.licenseEl = document.getElementById('exhibit-license');
     this.sourceLinkEl = document.getElementById('exhibit-source-link');
@@ -29,6 +35,7 @@ export class ExhibitModal {
     this.sigEl = document.getElementById('exhibit-significance');
     this.narrationEl = document.getElementById('exhibit-narration-text');
     this.speakBtn = document.getElementById('exhibit-speak-btn');
+    this.musicBtn = document.getElementById('exhibit-music-btn');
 
     // Media stage elements
     this.imageStage = document.getElementById('exhibit-image-stage');
@@ -36,6 +43,7 @@ export class ExhibitModal {
     this.imageErrorEl = document.getElementById('exhibit-img-error');
     this.modelStage = document.getElementById('exhibit-model-stage');
     this.modelCanvas = document.getElementById('exhibit-model-canvas');
+    this.toggleRefBtn = document.getElementById('stage-toggle-ref');
     this.zoomInBtn = document.getElementById('stage-zoom-in');
     this.zoomOutBtn = document.getElementById('stage-zoom-out');
     this.zoomResetBtn = document.getElementById('stage-reset');
@@ -44,6 +52,7 @@ export class ExhibitModal {
 
     this.isOpen = false;
     this.currentExhibit = null;
+    this.showingRefImage = false;
 
     // Image zoom/pan state
     this.imgScale = 1;
@@ -112,10 +121,36 @@ export class ExhibitModal {
       }
     });
 
+    if (this.musicBtn) {
+      this.musicBtn.addEventListener('click', async () => {
+        if (!this.currentExhibit || !this.currentExhibit.musicAudio) return;
+        if (this.audioManager.isPlayingMusic) {
+          this.audioManager.stopMusic();
+        } else {
+          await this.audioManager.playMusic(this.currentExhibit.musicAudio);
+        }
+      });
+    }
+
+    this.audioManager.addMusicStateListener((playing) => {
+      if (!this.musicBtn || !this.currentExhibit?.musicAudio) return;
+      const baseLabel = this.currentExhibit.musicLabel || 'Nghe bản nhạc';
+      this.musicBtn.textContent = playing ? '■ Dừng bản nhạc' : `🎺 ${baseLabel}`;
+      this.musicBtn.classList.toggle('speaking', playing);
+    });
+
+    if (this.toggleRefBtn) {
+      this.toggleRefBtn.addEventListener('click', () => {
+        if (!this.currentExhibit || this.currentExhibit.kind !== 'model3d' || !this.currentExhibit.referenceImage) return;
+        this.showingRefImage = !this.showingRefImage;
+        this._syncModelVsRefStage();
+      });
+    }
+
     // Zoom & Reset buttons (work for both Image and 3D Viewer)
     if (this.zoomInBtn) {
       this.zoomInBtn.addEventListener('click', () => {
-        if (this.currentExhibit?.kind === 'model3d') {
+        if (this.currentExhibit?.kind === 'model3d' && !this.showingRefImage) {
           this.viewerDistance = Math.max(1.5, this.viewerDistance - 0.45);
         } else {
           this._setImageZoom(this.imgScale + 0.35);
@@ -124,7 +159,7 @@ export class ExhibitModal {
     }
     if (this.zoomOutBtn) {
       this.zoomOutBtn.addEventListener('click', () => {
-        if (this.currentExhibit?.kind === 'model3d') {
+        if (this.currentExhibit?.kind === 'model3d' && !this.showingRefImage) {
           this.viewerDistance = Math.min(6.5, this.viewerDistance + 0.45);
         } else {
           this._setImageZoom(this.imgScale - 0.35);
@@ -133,7 +168,7 @@ export class ExhibitModal {
     }
     if (this.zoomResetBtn) {
       this.zoomResetBtn.addEventListener('click', () => {
-        if (this.currentExhibit?.kind === 'model3d') {
+        if (this.currentExhibit?.kind === 'model3d' && !this.showingRefImage) {
           this.viewerRotY = 0.5;
           this.viewerRotX = 0.24;
           this.viewerDistance = 3.2;
@@ -247,7 +282,9 @@ export class ExhibitModal {
     if (!exhibit || !this.modal) return;
     this.currentExhibit = exhibit;
     this.isOpen = true;
+    this.showingRefImage = false;
     this.audioManager.stopNarration();
+    this.audioManager.stopMusic();
     this.audioManager.playChime(587);
 
     // Populate metadata safely using textContent
@@ -257,6 +294,26 @@ export class ExhibitModal {
     this.categoryEl.textContent = exhibit.category;
     this.titleEl.textContent = exhibit.title;
     this.dateEl.textContent = exhibit.date;
+
+    if (this.personRowEl) {
+      if (exhibit.personValue) {
+        this.personRowEl.classList.remove('hidden');
+        this.personLabelEl.textContent = exhibit.personLabel || 'Nhân vật liên quan';
+        this.personValEl.textContent = exhibit.personValue;
+      } else {
+        this.personRowEl.classList.add('hidden');
+      }
+    }
+    if (this.unitRowEl) {
+      if (exhibit.unitValue) {
+        this.unitRowEl.classList.remove('hidden');
+        this.unitLabelEl.textContent = exhibit.unitLabel || 'Đơn vị / Nguồn gốc';
+        this.unitValEl.textContent = exhibit.unitValue;
+      } else {
+        this.unitRowEl.classList.add('hidden');
+      }
+    }
+
     this.originEl.textContent = exhibit.origin;
     this.licenseEl.textContent = exhibit.license;
     this.descEl.textContent = exhibit.description;
@@ -266,6 +323,16 @@ export class ExhibitModal {
     if (this.speakBtn) {
       this.speakBtn.textContent = '▶ Nghe thuyết minh';
       this.speakBtn.classList.remove('speaking');
+    }
+
+    if (this.musicBtn) {
+      if (exhibit.musicAudio) {
+        this.musicBtn.classList.remove('hidden');
+        this.musicBtn.classList.remove('speaking');
+        this.musicBtn.textContent = `🎺 ${exhibit.musicLabel || 'Nghe bản nhạc'}`;
+      } else {
+        this.musicBtn.classList.add('hidden');
+      }
     }
 
     if (exhibit.sourceUrl && /^https:\/\//i.test(exhibit.sourceUrl)) {
@@ -280,16 +347,14 @@ export class ExhibitModal {
     if (this.infoCol) this.infoCol.scrollTop = 0;
 
     if (isModel) {
-      this.imageStage.classList.add('hidden');
-      this.modelStage.classList.remove('hidden');
-      if (this.autoRotateBtn) {
-        this.autoRotateBtn.classList.remove('hidden');
-        this.autoRotateBtn.classList.add('active');
+      if (this.toggleRefBtn) {
+        this.toggleRefBtn.classList.toggle('hidden', !exhibit.referenceImage);
+        this.toggleRefBtn.textContent = '🖼 Ảnh tư liệu';
       }
-      if (this.stageHint) this.stageHint.textContent = 'Kéo để xoay mô hình 3D · Cuộn hoặc bấm +/- để thu phóng';
-      this._open3DViewer(exhibit.modelType);
+      this._syncModelVsRefStage();
     } else {
       this._stop3DViewer();
+      if (this.toggleRefBtn) this.toggleRefBtn.classList.add('hidden');
       this.modelStage.classList.add('hidden');
       this.imageStage.classList.remove('hidden');
       if (this.autoRotateBtn) this.autoRotateBtn.classList.add('hidden');
@@ -305,11 +370,48 @@ export class ExhibitModal {
     }
   }
 
+  _syncModelVsRefStage() {
+    const exhibit = this.currentExhibit;
+    if (!exhibit) return;
+    if (this.showingRefImage && exhibit.referenceImage) {
+      this._stop3DViewer();
+      this.modelStage.classList.add('hidden');
+      this.imageStage.classList.remove('hidden');
+      if (this.autoRotateBtn) this.autoRotateBtn.classList.add('hidden');
+      if (this.toggleRefBtn) this.toggleRefBtn.textContent = '🧊 Xem mô hình 3D';
+      if (this.stageHint) {
+        this.stageHint.textContent = exhibit.referenceCaption || 'Ảnh tư liệu tham khảo · Cuộn hoặc bấm +/- để phóng to';
+      }
+      this.imgScale = 1;
+      this.imgOffsetX = 0;
+      this.imgOffsetY = 0;
+      this._applyImageTransform();
+      if (this.imageErrorEl) this.imageErrorEl.classList.add('hidden');
+      this.imageEl.classList.remove('hidden');
+      this.imageEl.alt = exhibit.referenceCaption || exhibit.title;
+      this.imageEl.src = exhibit.referenceImage;
+    } else {
+      this.imageStage.classList.add('hidden');
+      this.modelStage.classList.remove('hidden');
+      if (this.toggleRefBtn && exhibit.referenceImage) {
+        this.toggleRefBtn.textContent = '🖼 Ảnh tư liệu';
+      }
+      if (this.autoRotateBtn) {
+        this.autoRotateBtn.classList.remove('hidden');
+        this.autoRotateBtn.classList.add('active');
+      }
+      if (this.stageHint) this.stageHint.textContent = 'Kéo để xoay mô hình 3D · Cuộn hoặc bấm +/- để thu phóng';
+      this._open3DViewer(exhibit.modelType);
+    }
+  }
+
   close() {
     if (!this.isOpen) return;
     this.isOpen = false;
     this.currentExhibit = null;
+    this.showingRefImage = false;
     this.audioManager.stopNarration();
+    this.audioManager.stopMusic();
     this._stop3DViewer();
     if (this.modal) this.modal.classList.add('hidden');
     if (this.onClose) this.onClose();
